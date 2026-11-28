@@ -180,44 +180,60 @@ $`a(s)`$ 是参考线高程，$`\beta(s)`$ 是横断面的有符号倾角。「�
 
 ![Wolfram 超高过渡圆弯三维图，青色线标出零横坡断面](figures/road-surface-polar.png)
 
-在「极坐标」（`polar coordinates`）中，把极点放在圆心，取中线半径 $`R=85\,\mathrm m`$，半径 $`\rho`$ 从内侧的 $`77`$ 米变到外侧的 $`93`$ 米，角度 $`0\le\theta\le80/R`$，以弧度计。中线里程是 $`s=R\theta`$。路面点的第三坐标仍是 $`\mathcal H`$：
+把「极坐标」（`polar coordinates`）的原点放在圆心。道路中线半径 $`R`$ 为 85 米，内缘和外缘的半径分别为 77 米和 93 米。角度 $`\theta`$ 以弧度计，从零增加到 $`80/R`$，对应中线里程 $`s=R\theta`$。
+
+**水平位置与路面高程**
 
 ```math
-(X,Y,\mathcal H)=\bigl(\rho\cos\theta,\rho\sin\theta,\mathcal H_{\rm pol}(\rho,\theta)\bigr),
-\qquad
+(X,Y)=(\rho\cos\theta,\rho\sin\theta).
+```
+
+```math
 \mathcal H_{\rm pol}(\rho,\theta)=100-0.006R\theta+
 \left(-0.02+\frac{R\theta}{2000}\right)(\rho-R).
 ```
 
-固定 $`\theta`$，沿半径从内缘走向外缘，每增加一米的高程变化是 $`\partial_\rho\mathcal H_{\rm pol}`$。固定 $`\rho`$，沿道路向前走，角度增量 $`d\theta`$ 对应的**水平弧长**是 $`\rho\,d\theta`$。极坐标中，两个单位方向的变化率因而是
+**横坡**沿半径向外测量。固定角度时，半径每增加一米，就横向走一米。
 
 ```math
-S_{\rm across}=\partial_\rho\mathcal H_{\rm pol}=-0.02+\frac{R\theta}{2000},
-\qquad
+S_{\rm across}=\partial_\rho\mathcal H_{\rm pol}=-0.02+\frac{R\theta}{2000}.
+```
+
+**纵坡**沿圆弧向前测量。固定半径时，角度增量 $`d\theta`$ 对应的水平弧长为 $`\rho\,d\theta`$，因此要把对角度的偏导除以半径。
+
+```math
 S_{\rm along}=\frac1\rho\partial_\theta\mathcal H_{\rm pol}
 =\frac{-0.006R+\frac{R}{2000}(\rho-R)}{\rho}.
 ```
 
-在 $`s=40\,\mathrm m`$ 的青色横断面上，所有半径处的高程都是 $`99.76\,\mathrm m`$，因此横坡为零。沿着各自的圆弧方向，内缘、中线和外缘的纵坡却分别约为 $`-1.10\%`$、$`-0.60\%`$ 和 $`-0.18\%`$。在交互图把纵向滑块放在中间，再移动横向滑块，就能读到「高程相同、纵坡不同」的三个位置。
+在里程 40 米处，图中的青色线横跨路面。整条线都在 99.76 米高程上，因此这里的横坡为零。固定交互图的纵向滑块在中点，再移动横向滑块，可比较三处的纵坡。
+
+| 位置 | 半径（米） | 高程（米） | 纵坡 |
+|---|---:|---:|---:|
+| 内缘 | 77 | 99.76 | −1.10% |
+| 中线 | 85 | 99.76 | −0.60% |
+| 外缘 | 93 | 99.76 | −0.18% |
 
 #### 怎样按道路形状选坐标
 
-对同一块路面，换坐标只改变取点方式。若 $`\mathcal H_{\rm pol}(\rho,\theta)=\mathcal H_{\rm cart}(\rho\cos\theta,\rho\sin\theta)`$，链式法则给出
+对同一块路面，在极坐标中取高程，就是把相应的水平位置代入笛卡尔高程函数。
 
 ```math
-\begin{pmatrix}
-\partial_\rho\mathcal H_{\rm pol}\\[2pt]
-\rho^{-1}\partial_\theta\mathcal H_{\rm pol}
-\end{pmatrix}
-=
-\begin{pmatrix}
-\cos\theta&\sin\theta\\
--\sin\theta&\cos\theta
-\end{pmatrix}
-\begin{pmatrix}
-\partial_X\mathcal H_{\rm cart}\\
-\partial_Y\mathcal H_{\rm cart}
-\end{pmatrix}.
+\mathcal H_{\rm pol}(\rho,\theta)
+=\mathcal H_{\rm cart}(\rho\cos\theta,\rho\sin\theta).
+```
+
+链式法则给出沿半径和沿圆弧的两个变化率。右侧偏导都在同一个水平位置求值。
+
+```math
+\begin{aligned}
+\partial_\rho\mathcal H_{\rm pol}
+  &=\cos\theta\,\partial_X\mathcal H_{\rm cart}
+    +\sin\theta\,\partial_Y\mathcal H_{\rm cart},\\[4pt]
+\frac{1}{\rho}\partial_\theta\mathcal H_{\rm pol}
+  &=-\sin\theta\,\partial_X\mathcal H_{\rm cart}
+    +\cos\theta\,\partial_Y\mathcal H_{\rm cart}.
+\end{aligned}
 ```
 
 直道的两类截面是平面上的直线，用笛卡尔网格容易对齐。圆弯的纵向网格是同心圆弧，径向切线直接给出横断面，用极坐标容易对齐。若道路由多个半径、缓和曲线或反向弯组成，可分段用局部极坐标，也可以沿中线使用本节前面定义的里程–偏距映射 $`\Phi(s,y)`$。图中的两个算例有不同的路面高程函数，用来比较这两类网格；旋转和竖向放大只改变观察方式，图下读出的高程和坡度使用原单位。
