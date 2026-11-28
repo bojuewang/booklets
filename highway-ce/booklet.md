@@ -86,9 +86,9 @@
 
 设 $`b:\Omega\to\mathbb R`$ 是路面高程，原文记为 $`z_B`$。它的「图像嵌入」（`graph embedding`）是 $`X(x)=(x,b(x))`$。在近似直道的模型中，选取刚性对齐的直角坐标 $`\Phi(s,y)=(s,y)`$，此时 $`\widehat b=b`$，可直接写成 $`X(s,y)=(s,y,b(s,y))`$。将同侧横断面近似为直线，得到
 
-```math
+\[
 b(s,y)=a(s)+e(s)y,\qquad e(s)=\partial_y b(s,y)=\tan\beta(s).
-```
+\]
 
 $`a(s)`$ 是参考线高程，$`\beta(s)`$ 是横断面的有符号倾角。「正常路拱」的两侧通常各自向路缘倾斜。「超高」（`superelevation`）使弯道路面整体向一侧倾斜，因此其中一侧车道在「超高过渡」（`superelevation transition`）中会翻转横坡。若连续函数 $`e`$ 在两个断面异号，介值定理给出 $`e(s_0)=0`$，即「零横坡断面」（`zero cross slope`，`ZCS`）。
 
@@ -96,9 +96,9 @@ $`a(s)`$ 是参考线高程，$`\beta(s)`$ 是横断面的有符号倾角。「�
 
 **三个横断面。** 每个小图固定一个 $`s`$，横向向右为 $`y`$ 增大。箭头表示路面横向下降的一侧。论文的道路设计图见第 1 章图 1.1–1.2。
 
-```math
+\[
 \nabla b=(a'(s)+e'(s)y,\ e(s)).
-```
+\]
 
 曲面切平面由纵向切向量 $`X_s=(1,0,b_s)`$ 和横向切向量 $`X_y=(0,1,b_y)`$ 张成。令 $`z`$ 表示环境空间的高度函数，则 $`d(z|_\Sigma)(X_y)=b_y`$。因此，「零横坡」是高度微分在横向切向量上消失，而高度临界点要求它在整个切平面上消失。后者等价于 $`b_y=b_s=0`$，此时切平面水平。$`b_s=a'(s)+e'(s)y`$ 中的耦合项表明，同一断面上的纵向切线可以有不同的倾斜方向。
 
@@ -106,12 +106,12 @@ $`a(s)`$ 是参考线高程，$`\beta(s)`$ 是横断面的有符号倾角。「�
 
 设中线 $`\gamma(s)`$ 以弧长参数化，$`T=\gamma'(s)`$，$`N_o`$ 是指向外缘的水平单位法向。用带符号的曲率约定 $`N_o'=\kappa_o T`$。道路投影可写为 $`\Phi(s,y)=\gamma(s)+yN_o(s)`$。例如半径 $`R`$ 的左弯取外法向时，$`\kappa_o=1/R`$。在映射单射且 $`1+\kappa_o y>0`$ 的区域，
 
-```math
+\[
 \Phi_s=(1+\kappa_o y)T,\qquad \Phi_y=N_o,\qquad
 |\nabla b|^2\circ\Phi
 =\frac{(\partial_s\widehat b)^2}{(1+\kappa_o y)^2}
 +(\partial_y\widehat b)^2.
-```
+\]
 
 在同向圆弯的外缘，同一个中线里程增量对应更长的平面弧长。沿道路边缘弧长量得的纵坡为 $`\partial_s\widehat b/(1+\kappa_o y)`$。在线性横断面模型中，$`\partial_s\widehat b=a'(s)+e'(s)y`$。在反向弯道上，可以选全段连续的同侧法向，弯道外侧会随转向换边。
 
@@ -168,11 +168,11 @@ $`a(s)`$ 是参考线高程，$`\beta(s)`$ 是横断面的有符号倾角。「�
 
 在「笛卡尔坐标」（`Cartesian coordinates`）中，令 $`X`$ 沿中线正向，$`Y`$ 为从中线量得的有符号横向偏距，$`0\le X\le80`$、$`-8\le Y\le8`$，长度和高程都以米计。路面点是 $`(X,Y,\mathcal H_{\rm cart}(X,Y))`$，这里采用平滑的路拱：
 
-```math
+\[
 \mathcal H_{\rm cart}(X,Y)=100-0.006X-\frac{Y^2}{800},\qquad
 \partial_X\mathcal H_{\rm cart}=-0.006,\qquad
 \partial_Y\mathcal H_{\rm cart}=-\frac{Y}{400}.
-```
+\]
 
 水平网格正交，两个坐标每增加一米，就沿相应方向移动一米，因此偏导就是该方向的每米高程变化率。取 $`X=40\,\mathrm m`$，中线高程为 $`99.76\,\mathrm m`$，两侧路缘都为 $`99.68\,\mathrm m`$。在外侧 $`Y=8\,\mathrm m`$，纵坡是 $`-0.60\%`$，横坡是 $`-2.00\%`$。
 
@@ -184,27 +184,27 @@ $`a(s)`$ 是参考线高程，$`\beta(s)`$ 是横断面的有符号倾角。「�
 
 **水平位置与路面高程**
 
-```math
+\[
 (X,Y)=(\rho\cos\theta,\rho\sin\theta).
-```
+\]
 
-```math
+\[
 \mathcal H_{\rm pol}(\rho,\theta)=100-0.006R\theta+
 \left(-0.02+\frac{R\theta}{2000}\right)(\rho-R).
-```
+\]
 
 **横坡**沿半径向外测量。固定角度时，半径每增加一米，就横向走一米。
 
-```math
+\[
 S_{\rm across}=\partial_\rho\mathcal H_{\rm pol}=-0.02+\frac{R\theta}{2000}.
-```
+\]
 
 **纵坡**沿圆弧向前测量。固定半径时，角度增量 $`d\theta`$ 对应的水平弧长为 $`\rho\,d\theta`$，因此要把对角度的偏导除以半径。
 
-```math
+\[
 S_{\rm along}=\frac1\rho\partial_\theta\mathcal H_{\rm pol}
 =\frac{-0.006R+\frac{R}{2000}(\rho-R)}{\rho}.
-```
+\]
 
 在里程 40 米处，图中的青色线横跨路面。整条线都在 99.76 米高程上，因此这里的横坡为零。固定交互图的纵向滑块在中点，再移动横向滑块，可比较三处的纵坡。
 
@@ -218,14 +218,14 @@ S_{\rm along}=\frac1\rho\partial_\theta\mathcal H_{\rm pol}
 
 对同一块路面，在极坐标中取高程，就是把相应的水平位置代入笛卡尔高程函数。
 
-```math
+\[
 \mathcal H_{\rm pol}(\rho,\theta)
 =\mathcal H_{\rm cart}(\rho\cos\theta,\rho\sin\theta).
-```
+\]
 
 链式法则给出沿半径和沿圆弧的两个变化率。右侧偏导都在同一个水平位置求值。
 
-```math
+\[
 \begin{aligned}
 \partial_\rho\mathcal H_{\rm pol}
   &=\cos\theta\,\partial_X\mathcal H_{\rm cart}
@@ -234,7 +234,7 @@ S_{\rm along}=\frac1\rho\partial_\theta\mathcal H_{\rm pol}
   &=-\sin\theta\,\partial_X\mathcal H_{\rm cart}
     +\cos\theta\,\partial_Y\mathcal H_{\rm cart}.
 \end{aligned}
-```
+\]
 
 直道的两类截面是平面上的直线，用笛卡尔网格容易对齐。圆弯的纵向网格是同心圆弧，径向切线直接给出横断面，用极坐标容易对齐。若道路由多个半径、缓和曲线或反向弯组成，可分段用局部极坐标，也可以沿中线使用本节前面定义的里程–偏距映射 $`\Phi(s,y)`$。图中的两个算例有不同的路面高程函数，用来比较这两类网格；旋转和竖向放大只改变观察方式，图下读出的高程和坡度使用原单位。
 
@@ -244,25 +244,25 @@ S_{\rm along}=\frac1\rho\partial_\theta\mathcal H_{\rm pol}
 
 下面先用直道模型的正交直角坐标 $`(s,y)`$。记 $`\delta`$ 为水平面上的欧氏度量。由环境空间欧氏内积诱导的「第一基本形式」（`first fundamental form`）为 $`g_\Sigma=\delta+db\otimes db`$，向上的单位法向和曲面面积元分别为
 
-```math
+\[
 N=\frac{(-b_s,-b_y,1)}{\sqrt{1+|\nabla b|^2}},
 \qquad
 dA_\Sigma=\sqrt{1+|\nabla b|^2}\,ds\,dy.
-```
+\]
 
 这里的 $`ds\,dy`$ 是水平面面积。换成弯道参数，第一基本形式应写为 $`\Phi^*\delta+d\widehat b\otimes d\widehat b`$，其中 $`\widehat b=b\circ\Phi`$，见第四节。仍在直角坐标下，以 $`\mathrm{II}_{ij}=\langle X_{ij},N\rangle`$ 为约定，「第二基本形式」（`second fundamental form`）的矩阵是 $`D^2b/\sqrt{1+|\nabla b|^2}`$。由两种基本形式的行列式之比得到「高斯曲率」（`Gaussian curvature`）
 
-```math
+\[
 K_\Sigma=\frac{\det D^2b}{(1+|\nabla b|^2)^2}.
-```
+\]
 
 取 $`a(s)=-Ss`$、$`e(s)=\alpha s`$，其中 $`S>0`$、$`\alpha>0`$，则
 
-```math
+\[
 b(s,y)=-Ss+\alpha sy,\qquad
 \nabla b=(-S+\alpha y,\alpha s),\qquad
 D^2 b=\begin{pmatrix}0&\alpha\\\alpha&0\end{pmatrix}.
-```
+\]
 
 这张理想化路面处处具有负高斯曲率，两条主方向的法曲率异号。高度函数的唯一临界点是 $`(0,S/\alpha)`$。若它位于道路内部，$`\det D^2b=-\alpha^2<0`$ 说明高度在此有非退化鞍点。整个曲面都可呈鞍形，水平切平面却只在该临界点出现。固定 $`\alpha`$ 增大 $`S`$，临界点沿零横坡断面朝 $`y`$ 增大的方向移动，最终可能离开道路。
 
@@ -278,9 +278,9 @@ D^2 b=\begin{pmatrix}0&\alpha\\\alpha&0\end{pmatrix}.
 
 把坐标原点移到上面的高度临界点，令 $`x=s`$、$`v=y-S/\alpha`$，则路面高程为 $`b=\alpha xv`$。为了直接比较图上的数值，取无量纲坐标、$`\alpha=1/2`$，画出 $`|x|,|v|\le 1`$ 的小块路面。它的高斯曲率是
 
-```math
+\[
 K_\Sigma(x,v)=-\frac{1/4}{\left[1+(x^2+v^2)/4\right]^2}.
-```
+\]
 
 ![三维鞍形网格与同一片路面的高斯曲率等值线，中心深蓝，向四周变浅](figures/gaussian-curvature.svg)
 
@@ -294,9 +294,9 @@ K_\Sigma(x,v)=-\frac{1/4}{\left[1+(x^2+v^2)/4\right]^2}.
 
 取 S 形中线 $`\gamma_0(u)=(u,9\sin(2\pi u/80))`$，$`0\le u\le80`$，令 $`y`$ 为沿平面单位法向的偏距，$`|y|\le8`$。这里 $`u`$ 是中线的水平参数。演示路面的高程（单位为米）为
 
-```math
+\[
 \widehat b(u,y)=100+(0.0005y-0.003)(u-40).
-```
+\]
 
 ![带双黄线的 S 形三维路面，紫色断面 B 上标出高程临界点 P](figures/linked-road-surface.svg)
 
@@ -306,9 +306,9 @@ K_\Sigma(x,v)=-\frac{1/4}{\left[1+(x^2+v^2)/4\right]^2}.
 
 **再到俯视图找同一位置。** 紫线是 $`u=40`$，因为 $`\partial_y\widehat b=0.0005(u-40)`$ 在这条断面上为零。圆点 $`P`$ 在断面 B 上、距中线 $`6\,\mathrm m`$，因为那里还满足 $`\partial_u\widehat b=0.0005y-0.003=0`$。实际上，
 
-```math
+\[
 \widehat b-100=0.0005(u-40)(y-6).
-```
+\]
 
 因此 $`100\,\mathrm m`$ 的等高线有两支：一支横穿道路（$`u=40`$），一支沿道路延伸（$`y=6`$），相交在 $`P`$。四个方向交替出现高于、低于 $`100\,\mathrm m`$ 的区域，正好显示「鞍点」（`saddle point`）的几何。紫线上的其他点仍可能有纵坡。用道路几何的术语，整条紫线是「零横坡断面」，圆点才是「路面高程临界点」。
 
@@ -342,30 +342,30 @@ K_\Sigma(x,v)=-\frac{1/4}{\left[1+(x^2+v^2)/4\right]^2}.
 
 「圣维南方程」可从三维「纳维–斯托克斯方程」（`Navier–Stokes equations`）做浅水近似得到。设水深远小于水平变化尺度，忽略领先阶的竖直惯性，则压力近似按水深作静水分布。再沿竖直方向积分，令 $`\boldsymbol u_\parallel`$ 为三维速度的水平分量，便得到
 
-```math
+\[
 \boldsymbol q(x,t)=\int_{b(x)}^{b(x)+h(x,t)}
 \boldsymbol u_\parallel(x,z,t)\,dz
 =h(x,t)\,\overline{\boldsymbol u}(x,t).
-```
+\]
 
 深度积分后的动量方程还需要闭合。本册用深度平均速度近似动量通量中的速度乘积，并用曼宁关系描述路面摩阻。这样得到的圣维南方程仍保留水平惯性。下文的扩散波与运动波是在这一步之后，对水平动量平衡再做近似。
 
 对任意子区域 $`U\subset\Omega`$，取 $`\nu`$ 为其边界的外法向。储水变化率与净出流之和等于降雨输入。
 
-```math
+\[
 \frac{d}{dt}\int_U h\,dx+\int_{\partial U}\boldsymbol q\cdot\nu\,d\ell=\int_U r\,dx,
 \qquad
 \partial_t h+\nabla\cdot\boldsymbol q=r.
-```
+\]
 
 在 $`h>0`$ 的湿区，论文的「圣维南方程」（`Saint-Venant equations`）动量部分可写成
 
-```math
+\[
 \underbrace{\partial_t\boldsymbol q}_{\text{局部惯性}}
 +\underbrace{\nabla\cdot(\boldsymbol q\otimes\boldsymbol q/h)}_{\text{对流惯性}}
 +\underbrace{gh\nabla H}_{\text{重力与静水压力}}
 +\underbrace{gh\boldsymbol S_{\rm fr}}_{\text{摩阻}}=0.
-```
+\]
 
 $`g`$ 为重力加速度，$`\boldsymbol S_{\rm fr}`$ 为摩阻坡度向量。「扩散波」（`diffusion wave`）略去两个惯性项，得到 $`\boldsymbol S_{\rm fr}=-\nabla H`$。质量方程保留 $`\partial_t h`$，所以降雨过程中水深仍随时间变化。原文见式 (4.1)–(4.6)。
 
@@ -373,13 +373,13 @@ $`g`$ 为重力加速度，$`\boldsymbol S_{\rm fr}`$ 为摩阻坡度向量。�
 
 原文 §4.2 采用二维薄层流模型。雨强在空间上均匀，降雨竖直落在无入渗路面上。式 (4.1) 是质量守恒，式 (4.2) 的两个分量分别是 $`x_1`$、$`x_2`$ 方向的动量平衡。为直接比较各项的坡度量级，在湿区 $`h>0`$ 将动量方程除以 $`gh`$。记 $`\boldsymbol S_0=-\nabla b`$ 为路面降坡向量，定义无量纲的惯性项
 
-```math
+\[
 \boldsymbol I_{\rm mom}
 =\frac{\partial_t\boldsymbol q+
 \nabla\cdot(\boldsymbol q\otimes\boldsymbol q/h)}{gh},
 \qquad
 \boldsymbol I_{\rm mom}+\nabla h+\boldsymbol S_{\rm fr}=\boldsymbol S_0 .
-```
+\]
 
 这就是原文式 (4.3)–(4.4) 的向量形式。式中 $`\partial_t\boldsymbol q`$ 描述同一点的流量随时间变化，对流项描述水流经过空间上不均匀的流场时产生的动量变化，$`\nabla h`$ 则来自水深差产生的静水压力梯度。
 
@@ -395,20 +395,20 @@ $`g`$ 为重力加速度，$`\boldsymbol S_{\rm fr}`$ 为摩阻坡度向量。�
 
 用协向量 $`\alpha=dH`$ 表示驱动水流的高程微分。对任意平面坐标度量 $`\mathsf g`$，记 $`\alpha^{\sharp_{\mathsf g}}`$ 为与 $`\alpha`$ 对应的向量，即 $`\mathsf g(\alpha^{\sharp_{\mathsf g}},v)=\alpha(v)`$。通量本构映射写作
 
-```math
+\[
 \mathcal A_{\mathsf g}(h,\alpha)=
 \begin{cases}
 \mathfrak m(h)\,|\alpha|_{\mathsf g^{-1}}^{-1/2}\alpha^{\sharp_{\mathsf g}},
 &\alpha\ne0,\\
 0,&\alpha=0.
 \end{cases}
-```
+\]
 
 这里 $`|\alpha|_{\mathsf g^{-1}}`$ 是协向量的对偶范数。选取这个记号是因为微分 $`dH`$ 在给定一点以后就已确定，而流量的方向由度量把它转成向量。平面直角坐标下 $`\mathsf g=\delta`$，有 $`(dH)^{\sharp_\delta}=\nabla H`$。于是物理流量为 $`\boldsymbol q=-\mathcal A_\delta(h,dH)`$，方程化为
 
-```math
+\[
 \boxed{\partial_t h-\operatorname{div}_\delta\mathcal A_\delta(h,d(b+h))=r.}
-```
+\]
 
 固定 $`h`$，$`\mathcal A_{\mathsf g}`$ 是凸势 $`\Psi_h(\alpha)=\frac23\mathfrak m(h)|\alpha|_{\mathsf g^{-1}}^{3/2}`$ 对 $`\alpha`$ 的导数，导数以向量表示。用 $`\alpha`$ 与 $`\mathcal A_{\mathsf g}(h,\alpha)`$ 配对得到 $`\mathfrak m(h)|\alpha|_{\mathsf g^{-1}}^{3/2}\ge0`$。实际通量带负号，因此流动沿水面下降，并在第三节的能量式中贡献耗散。势的幂次解释了这里为何出现 $`p=3/2`$ 的「$`p`$-拉普拉斯」（`p-Laplacian`）型结构。
 
@@ -463,18 +463,18 @@ $`\partial_\nu H=\partial_\nu h+\partial_\nu b`$，所以零水深梯度的边�
 
 **上游入流。** 假设外接道路是均匀坡面，令 $`d_\perp`$ 为入流点到路拱的横向距离，$`S_\xi,S_\eta`$ 为床面的纵横降坡分量，$`S=(S_\xi^2+S_\eta^2)^{1/2}`$。当 $`|S_\eta|>0`$ 时，沿最陡下降方向的供水路径长为 $`L_d=d_\perp S/|S_\eta|`$。在国际单位制下，令 $`\lambda_S=\sqrt{S}/n`$。对恒定雨强 $`r>0`$ 和初始干路面，由水量守恒及运动波闭合，
 
-```math
+\[
 q_{\max}=rL_d,\qquad T_c=(L_d/\lambda_S)^{3/5}r^{-2/5},\qquad
 q_B(t)=\min\!\left\{\lambda_S(rt)^{5/3},\,rL_d\right\}.
-```
+\]
 
 投影到上游边界的朝内法线，得到单位宽度入流 $`q_{\rm in}=q_B S_\xi/S`$（这里假定 $`S_\xi>0`$ 指向域内）。若入流边 $`f`$ 的长度为 $`|f|`$、边界控制体面积为 $`|K|`$，则在单元方程中可把入流写成等效源项 $`\Delta r=|f|q_{\rm in}/|K|`$。这是式 (4.36)–(4.41) 的控制体解释。同一份入流只计一次。
 
 **下游出流。** 在已知的下游边界单元，以旧水深 $`h_2^m`$ 为起点，沿一条基准特征线预测一步可走的距离。对 $`r>0`$，
 
-```math
+\[
 \Delta s=\frac{\lambda_S}{r}\left[(h_2^m+r\Delta t)^{5/3}-(h_2^m)^{5/3}\right].
-```
+\]
 
 从边界点沿流向反向追溯 $`\Delta s`$，用域内旧时间层的水深插值得到 $`h_1^m`$。论文在这个距离上用 $`\Delta q=r\Delta s`$ 更新单位宽度流量，故新边界水深为 $`[(h_1^m)^{5/3}+r\Delta s/\lambda_S]^{3/5}`$。无雨时，距离公式取其极限 $`q_S'(h_2^m)\Delta t`$。这一边界值在扩散波求解前已知。对于下游的边沟流，原文还会按情形改用零水深梯度。见式 (4.42)–(4.47)。
 
@@ -492,21 +492,21 @@ q_B(t)=\min\!\left\{\lambda_S(rt)^{5/3},\,rL_d\right\}.
 
 设 $`\Gamma_D`$ 为给定水头的边界，$`\Gamma_N`$ 为给定通量的边界。取在 $`\Gamma_D`$ 上消失的测试函数 $`v`$，乘以方程并分部积分，得到形式弱式
 
-```math
+\[
 \int_\Omega h_t v\,dx+\int_\Omega dv\!\left(\mathcal A_\delta(h,dH)\right)\,dx
 =\int_\Omega rv\,dx-\int_{\Gamma_N}g_Nv\,d\ell.
-```
+\]
 
 全域水量平衡直接由第二节的积分守恒式得到，计入所有边界上的实际通量 $`\boldsymbol q\cdot\nu`$。稳态时 $`\int_\Omega r\,dx=\int_{\partial\Omega}\boldsymbol q\cdot\nu\,d\ell`$。只有通量边界时，也可以在弱式中取 $`v=1`$ 导出同一结果。持续降雨且边界全部封闭时，储水量持续增加。
 
 在解足够光滑、无雨且边界无流的情形，记省去常数 $`\rho g`$ 的重力势能为 $`\mathcal E[h]=\int_\Omega(\tfrac12h^2+bh)\,dx`$。其一阶变分为 $`\delta\mathcal E/\delta h=b+h=H`$，所以弱式取 $`v=H`$ 正好检验水层的势能变化：
 
-```math
+\[
 \frac{d\mathcal E}{dt}
 =\int_\Omega Hh_t\,dx
 =-\int_\Omega dH\!\left(\mathcal A_\delta(h,dH)\right)\,dx
 =-\int_\Omega \mathfrak m(h)|\nabla H|^{3/2}\,dx\le0.
-```
+\]
 
 这两个恒等式分别描述水量守恒和能量耗散。弱式也给出了构造「有限元法」的起点。论文实现采用下节的「有限体积法」。
 
@@ -514,35 +514,35 @@ q_B(t)=\min\!\left\{\lambda_S(rt)^{5/3},\,rL_d\right\}.
 
 取包含原点的有界道路局部区域 $`\Omega`$，令其路面高程为二次函数 $`b(x,y)=\alpha x^2+\beta y^2`$，其中 $`\alpha,\beta>0`$。假设雨已停止，边界无通量，域内水体积为固定值 $`M>0`$。记候选静水深度为
 
-```math
+\[
 h_*(x,y)=(C-b(x,y))_+,\qquad (z)_+=\max(z,0).
-```
+\]
 
 湿区内的水面恒为 $`C`$，故 $`dH_*=0`$。干区内 $`h_*=0`$，迁移率为零。这两处的扩散波通量都为零，因此 $`h_*`$ 是稳态。若闭椭圆盘 $`\{b\le C\}`$ 完全位于 $`\Omega`$ 内部，干湿交界就是 $`\alpha x^2+\beta y^2=C`$。湿区由多项式不等式 $`b<C`$ 给出。候选水深在两个区域分别由 $`h_*=C-b`$ 与 $`h_*=0`$ 给出。在整个平面上，这两段合成的图像是「半代数集」（`semialgebraic set`）。
 
 用换元 $`(u,v)=(\sqrt\alpha\,x,\sqrt\beta\,y)`$ 可将椭圆积分化为圆盘积分，记圆盘的径向坐标为 $`\varrho`$。容积约束选出唯一水位
 
-```math
+\[
 M=\frac{2\pi}{\sqrt{\alpha\beta}}\int_0^{\sqrt C}(C-\varrho^2)\varrho\,d\varrho
 =\frac{\pi C^2}{2\sqrt{\alpha\beta}},
 \qquad
 C=\left(\frac{2M\sqrt{\alpha\beta}}{\pi}\right)^{1/2}.
-```
+\]
 
 再用上文定义的重力势能 $`\mathcal E`$ 检验稳定性。对任意同体积的非负水深 $`h`$，展开能量差，并利用 $`\int_\Omega(h-h_*)\,dx=0`$ 消去常数水位对应的一项，得到
 
-```math
+\[
 \mathcal E[h]-\mathcal E[h_*]
 =\frac12\|h-h_*\|_{L^2(\Omega)}^2
 +\int_{\{b\ge C\}\cap\Omega}(b-C)h\,dx .
-```
+\]
 
 第二项是把水放到稳态干区所增加的能量。两项均非负，因此 $`h_*`$ 是固定体积下唯一的能量极小元（按几乎处处相等计）。对于满足水量守恒和能量耗散的演化，任意时刻都有
 
-```math
+\[
 \|h(t)-h_*\|_{L^2(\Omega)}^2
 \le 2\bigl(\mathcal E[h(0)]-\mathcal E[h_*]\bigr).
-```
+\]
 
 初始能量差小，水深场就始终在 $`L^2`$ 意义下接近这一个稳态。解是否收敛到它、收敛需要多久，以及干湿交界的位置误差，都需要进一步的估计。持续降雨时，可以在代数路面上加入排水边界，寻找满足 $`\nabla\cdot\boldsymbol q_*=r`$ 的有流稳态，并围绕这个稳态分析扰动。
 
@@ -556,30 +556,30 @@ C=\left(\frac{2M\sqrt{\alpha\beta}}{\pi}\right)^{1/2}.
 
 论文第 3 章从 `GEOPAK` 的道路设计数据读取各里程处中心线与车道边缘的三维坐标，在其间插值生成网格。设 $`\Phi:\widehat\Omega\to\Omega`$ 是从计算矩形到道路水平投影的光滑可逆映射，令
 
-```math
+\[
 F_\Phi=D\Phi,\qquad
 J_\Phi=|\det F_\Phi|,\qquad
 G_\Phi=F_\Phi^\mathsf T F_\Phi.
-```
+\]
 
 $`G_\Phi`$ 是水平度量的「拉回」（`pullback`）$`\mathsf g_\Phi=\Phi^*\delta`$ 在计算坐标 $`\xi=(\xi^1,\xi^2)`$ 下的矩阵。$`J_\Phi=\sqrt{\det G_\Phi}`$ 是对应的面积密度。若把网格提升到三维路面，嵌入为 $`\widehat X=X\circ\Phi=(\Phi,\widehat b)`$，其诱导度量是 $`\mathsf g_\Phi+d\widehat b\otimes d\widehat b`$。这两种度量分别测量水平投影与三维路面上的距离。若 $`\xi^2`$ 为横向参数，沿横向坐标线每单位水平弧长的高程变化为 $`\partial_{\xi^2}\widehat b/\sqrt{(G_\Phi)_{22}}`$。其零点就是第一节的零横坡条件在曲线网格下的表达。
 
 在度量 $`\mathsf g_\Phi`$ 下，「黎曼梯度」（`Riemannian gradient`）的坐标分量为 $`\operatorname{grad}_{\mathsf g_\Phi} f=G_\Phi^{-1}\nabla_\xi f`$，向量场 $`V`$ 的散度为 $`\operatorname{div}_{\mathsf g_\Phi}V=J_\Phi^{-1}\nabla_\xi\cdot(J_\Phi V)`$。水深是标量，所以 $`\widehat h=h\circ\Phi`$。通量要保留穿过一条边所输送的水量，因此进入计算坐标守恒式的是「皮奥拉变换」（`Piola transform`）
 
-```math
+\[
 \mathcal Q_\Phi=J_\Phi F_\Phi^{-1}(\boldsymbol q\circ\Phi),\qquad
 J_\Phi\partial_t\widehat h+\nabla_\xi\cdot\mathcal Q_\Phi=J_\Phi\widehat r .
-```
+\]
 
 $`F_\Phi^{-1}`$ 把通量转成计算坐标的向量分量，$`J_\Phi`$ 把平面的面积密度计入其中。具体地，对计算域中的子区域 $`\widehat U`$，$`\mathcal Q_\Phi`$ 穿过 $`\partial\widehat U`$ 的积分等于 $`\boldsymbol q`$ 穿过物理区域边界 $`\partial\Phi(\widehat U)`$ 的积分。把第二节的本构映射写到计算坐标中，得到 $`\mathcal Q_\Phi=-J_\Phi\mathcal A_{\mathsf g_\Phi}(\widehat h,d\widehat H)`$，此处迁移率中的粗糙度也取拉回值 $`\widehat n`$。展开即得
 
-```math
+\[
 J_\Phi\partial_t\widehat h
 -\nabla_\xi\cdot\!\left(J_\Phi\widehat D G_\Phi^{-1}\nabla_\xi\widehat H\right)
 =J_\Phi\widehat r,
 \qquad
 \widehat D=\frac{\widehat h^{5/3}}{\widehat n\,|d\widehat H|_{\mathsf g_\Phi^{-1}}^{1/2}}.
-```
+\]
 
 平水面处仍将完整通量定义为零。实际曲线网格可以非正交，此时 $`G_\Phi`$ 的非对角项反映坐标线夹角。当水深只有毫米量级时，$`\widehat H=\widehat b+\widehat h`$ 中局部的高程插值误差足以改变预测流向。
 
@@ -589,9 +589,9 @@ J_\Phi\partial_t\widehat h
 
 对固定控制体 $`K`$，设 $`h_K`$、$`r_K`$ 分别为单元平均水深和雨强。用 $`\boldsymbol q_f`$ 近似边 $`f`$ 上的单位宽度流量，$`\nu_{K,f}`$ 为相对于 $`K`$ 的外法向。定义 $`Q_{K,f}=|f|\,\boldsymbol q_f\cdot\nu_{K,f}`$ 为有向体积流量。保留两个下标可以看出，同一条边对两个单元具有相反取向。离散守恒式为
 
-```math
+\[
 \frac{d}{dt}(|K|h_K)+\sum_{f\subset\partial K}Q_{K,f}=|K|r_K .
-```
+\]
 
 同一条内部边对相邻单元使用同一通量和相反法向，因此求和时内部通量抵消。论文采用中心差分构造空间通量，以「克兰克–尼科尔森法」（`Crank–Nicolson method`）推进时间，并迭代更新非线性系数。线性系统用「不完全乔列斯基分解」（`incomplete Cholesky factorization`）预条件和广义共轭梯度法求解。见原文 §§4.4–4.5、附录 A。
 
@@ -603,14 +603,14 @@ J_\Phi\partial_t\widehat h
 
 记 $`h^m`$ 为时刻 $`t_m`$ 的单元水深，$`Q^m_{K,f}`$ 为反映该时刻水深和边界数据的有向体积流量。按「克兰克–尼科尔森」格式，从已知 $`h^m`$ 求 $`h^{m+1}`$，使每个单元满足
 
-```math
+\[
 |K|(h_K^{m+1}-h_K^m)
 +
 \frac{\Delta t}{2}\sum_{f\subset\partial K}
 \bigl[Q_{K,f}^{m+1}+Q_{K,f}^{m}\bigr]
 =
 \frac{\Delta t}{2}|K|(r_K^{m+1}+r_K^m).
-```
+\]
 
 在正交网格中，内部面的法向水面梯度可用相邻中心的水面高差除以中心距。对一般非正交坐标，连续方程中 $`G_\Phi^{-1}`$ 的非对角项表明横向导数也可能参与纵向通量。论文式 (4.13)–(4.20) 采用如下离散近似。用单元的实际长、宽缩放两个方向的差分，以两个方向的坡度分量估计扩散系数，并用相邻中心的水面差构造各面通量。冻结扩散系数后，线性系统只耦合四个面邻居。
 
@@ -620,18 +620,18 @@ J_\Phi\partial_t\widehat h
 
 下文沿用原论文用 $`\xi,\eta`$ 区分纵向和横向分量的下标。以纵向界面 $`f`$ 为例，令左右单元为 $`L=(i,j)`$、$`R=(i+1,j)`$，实际纵向长度分别为 $`\ell_L,\ell_R`$。定义 $`d_f=(\ell_L+\ell_R)/2`$。界面的水深和纵向降坡为
 
-```math
+\[
 h_f=\frac{\ell_Rh_L+\ell_Lh_R}{\ell_L+\ell_R},\qquad
 S_{\xi,f}=\frac{H_L-H_R}{d_f}.
-```
+\]
 
 横向降坡先在 $`L`$、$`R`$ 各自的上下面上用对应的水面差和宽度计算，再对每列的两面取平均，得到 $`\overline S_{\eta,L}`$ 和 $`\overline S_{\eta,R}`$。按同一距离权重重建纵向界面上的横向降坡，
 
-```math
+\[
 S_{\eta,f}=\frac{\ell_R\overline S_{\eta,L}+\ell_L\overline S_{\eta,R}}{\ell_L+\ell_R},
 \qquad
 D_f=\frac{h_f^{5/3}}{n_f(S_{\xi,f}^2+S_{\eta,f}^2)^{1/4}}.
-```
+\]
 
 两个坡度分量都为零时，论文在离散中取 $`D_f=0`$，与第二节的零通量约定一致。记共享边的传导权重为 $`T_f=|f|D_f/d_f`$，则 $`Q_{L,f}=T_f(H_L-H_R)=-Q_{R,f}`$。传导权重属于边，归一化权重 $`C_{K,f}=T_f/|K|`$ 同时属于单元和边。用单元宽、长近似面长和面积时，$`C_{L,f}=2D_f/[\ell_L(\ell_L+\ell_R)]`$，与式 (4.15) 对应。相邻单元面积不同时，两个 $`C_{K,f}`$ 可以不同。全域求和时，抵消的是共享边上取相反号的体积流量。
 
@@ -639,20 +639,20 @@ D_f=\frac{h_f^{5/3}}{n_f(S_{\xi,f}^2+S_{\eta,f}^2)^{1/4}}.
 
 令 $`\mathcal L(C)H`$ 的第 $`K`$ 项为 $`\sum_{K'\sim K}C_{K,f}(H_K-H_{K'})`$，其中 $`f`$ 是 $`K`$ 与 $`K'`$ 的公共边。先考虑没有外边界的内部行。把新时间层的系数冻结在第 $`\ell`$ 次迭代，论文的式 (4.22)–(4.26) 可写成
 
-```math
+\[
 \left[\frac{2}{\Delta t}I+\mathcal L(C^{(\ell)})\right]h^{m+1,(\ell+1)}
 =
 \frac{2}{\Delta t}h^m+2r
 -\mathcal L(C^m)(b+h^m)-\mathcal L(C^{(\ell)})b .
-```
+\]
 
 这里 $`r`$ 在一个时间步内取常值。行内系数由本单元和四个面邻居组成。把横向下标放在连续存储的位置，四个邻居的编号相差 $`\pm1`$ 和 $`\pm N_y`$，因此有五条非零带。开边界与排水口会改变相应行或右端项。若控制体共享同一非负传导权重 $`T_f`$，乘回单元面积后，内部邻接项对称，并有能量项 $`\sum_f T_f(v_L-v_R)^2`$。时间项再贡献严格正的 $`\sum_K(2|K|/\Delta t)v_K^2`$，解释了这种冻结系统为何适合共轭梯度类求解。
 
 用单元与共享边组成的邻接图可以看出这个结构。记 $`\mathsf B`$ 为把单元值映成有向边差分的关联矩阵，即 $`(\mathsf B\mathbf v)_f=v_L-v_R`$，$`\mathsf V=\operatorname{diag}(|K|)`$ 为面积矩阵。对共享权重的内部项，
 
-```math
+\[
 \mathsf V\mathcal L(C)=\mathsf B^\mathsf T\operatorname{diag}(T_f)\mathsf B.
-```
+\]
 
 右侧依次表示取水头差、乘边传导权重、把通量按符号加回邻接单元。任意翻转某条边的取向，$`\mathsf B`$ 对应的一行和其转置中的一列同时变号，最终的单元算子保持不变。
 
@@ -672,10 +672,10 @@ D_f=\frac{h_f^{5/3}}{n_f(S_{\xi,f}^2+S_{\eta,f}^2)^{1/4}}.
 
 **有雨稳态。** 要核对非零的扩散波通量，可以反过来构造一个教学算例。选定严格正的上游单位宽度入流 $`q_0`$ 和固定的水面降坡 $`S_H`$，规定 $`H(x)=H_0-S_Hx`$。取
 
-```math
+\[
 h_*(x)=\left[\frac{n(q_0+rx)}{\sqrt{S_H}}\right]^{3/5},
 \qquad b_*(x)=H(x)-h_*(x).
-```
+\]
 
 把 $`b_*`$ 作为已知地形，把 $`h_*`$ 作为初始水深。在两端分别给入流 $`q_0`$ 和出流 $`q_0+rL`$，侧边封闭。代入扩散波闭合得到 $`q=q_0+rx`$，从而 $`q_x=r`$，所以 $`h_*`$ 应保持稳态。它同时检查水面梯度、降雨和边界的符号。此构造直接满足扩散波方程，和论文采用的运动波对照是互补的两种检查。
 
@@ -683,12 +683,12 @@ h_*(x)=\left[\frac{n(q_0+rx)}{\sqrt{S_H}}\right]^{3/5},
 
 在均匀网格上把 $`D`$ 冻结为非负常数，略去源项对扰动的贡献。对波数为 $`k_x,k_y`$ 的傅里叶模态，令
 
-```math
+\[
 \mu=2D\Delta t\left[
 \frac{\sin^2(k_x\Delta x/2)}{\Delta x^2}
 +\frac{\sin^2(k_y\Delta y/2)}{\Delta y^2}
 \right].
-```
+\]
 
 由新旧时间层各取一半的离散式，得到模态增长因子 $`(1-\mu)/(1+\mu)`$。因为 $`\mu\ge0`$，其绝对值不超过 1。这是原文 §4.6 的局部冻结系数分析。细化时间步仍需检查实际误差和非线性迭代次数，特别是干湿交界及开放边界附近。
 
@@ -700,11 +700,11 @@ h_*(x)=\left[\frac{n(q_0+rx)}{\sqrt{S_H}}\right]^{3/5},
 
 原文 §4.8 用长 $`L=30\,\mathrm m`$ 的均匀坡面、$`0.6\,\mathrm m`$ 的纵向网格、$`n=0.015`$ 和 $`250\,\mathrm{mm/h}`$ 的雨强，对照扩散波数值解与运动波解析水深。运动波满足 $`\partial_t h+\partial_x q_S(h)=r`$，沿用第三节的 $`q_S(h)=\lambda_S h^{5/3}`$。初始干燥且上游无入流时，从初始线出发的特征线上有 $`h=rt`$。已受上游零流量条件影响的位置则有 $`q=rx`$。两种状态在 $`\lambda_S(rt)^{5/3}=rx`$ 处衔接，得到
 
-```math
+\[
 h_{\rm kin}(x,t)=\min\!\left\{rt,\left(\frac{rx}{\lambda_S}\right)^{3/5}\right\},
 \qquad
 q_{\rm kin}(x,t)=\min\!\left\{\lambda_S(rt)^{5/3},rx\right\}.
-```
+\]
 
 因此出口在 $`T_c=h_{\rm kin}(L,\infty)/r`$ 达到运动波的稳态。坡度 $`1\%`$ 时，出口水深约 $`7.89\,\mathrm{mm}`$，$`T_c\approx113.6\,\mathrm s`$。坡度 $`5\%`$ 时，出口水深约 $`4.87\,\mathrm{mm}`$，$`T_c\approx70.1\,\mathrm s`$。两组稳态出口单位宽度流量均为 $`rL\approx2.08\times10^{-3}\,\mathrm{m^2/s}`$。坡度更陡时，同样的降雨供水可以由更薄的水层输送。图 4.12 的流量过程线另用 $`200\,\mathrm{mm/h}`$ 的雨强，对应的运动波稳态单位宽度流量为 $`1.67\times10^{-3}\,\mathrm{m^2/s}`$。
 
@@ -743,13 +743,13 @@ q_{\rm kin}(x,t)=\min\!\left\{\lambda_S(rt)^{5/3},rx\right\}.
 | `water volume` | 「积水体积」 | 将水深按水平投影面积积分所得的蓄水量，单位为立方米。 |
 | `exceedance area` | 「超阈值积水面积」 | 水深严格超过给定阈值 $`\delta`$ 的水平投影面积，单位为平方米。 |
 
-```math
+\[
 \begin{aligned}
 J_{\mathrm{maximum\,depth}}(\theta)&=\max_{x\in\overline\Omega_\theta}h_\theta(x,T),\\
 J_{\mathrm{water\,volume}}(\theta)&=\int_{\Omega_\theta}h_\theta(x,T)\,dx,\\
 J_{\mathrm{exceedance\,area}}(\theta;\delta)&=\lvert\{x\in\Omega_\theta:h_\theta(x,T)>\delta\}\rvert.
 \end{aligned}
-```
+\]
 
 论文第 5 章将降雨 3 分钟时的解作为近稳态结果，并按过渡方向比较：
 
@@ -798,18 +798,18 @@ J_{\mathrm{exceedance\,area}}(\theta;\delta)&=\lvert\{x\in\Omega_\theta:h_\theta
 
 取一维局部模型 $`b(x)=-Sx`$、$`S>0`$，令 $`n`$ 为常数、$`r=0`$。在 $`S-h_x>0`$ 时，
 
-```math
+\[
 q=\frac{h^{5/3}}n\sqrt{S-h_x}.
-```
+\]
 
 在均匀湿态 $`h=h_0>0`$ 附近令 $`h=h_0+\varepsilon w`$，对通量做一阶泰勒展开：
 
-```math
+\[
 q=\frac{h_0^{5/3}}n\sqrt S+\varepsilon(c_0w-D_0w_x)+O(\varepsilon^2),
 \qquad
 c_0=\frac{5h_0^{2/3}\sqrt S}{3n},\quad
 D_0=\frac{h_0^{5/3}}{2n\sqrt S}.
-```
+\]
 
 把局部流量看成 $`q(h,\zeta)=h^{5/3}\sqrt{S-\zeta}/n`$，其中 $`\zeta=h_x`$。$`c_0=\partial_h q(h_0,0)`$ 是流量对水深的灵敏度，$`D_0=-\partial_\zeta q(h_0,0)`$ 是流量对水深坡度变化的响应，负号使 $`D_0>0`$。将一阶项代入质量方程，得到 $`w_t+c_0w_x=D_0w_{xx}`$。在整条实线上，初始高斯脉冲的中心以速度 $`c_0`$ 向下游移动，方差按 $`\sigma^2(t)=\sigma_0^2+2D_0t`$ 增加。
 
@@ -838,21 +838,21 @@ D_0=\frac{h_0^{5/3}}{2n\sqrt S}.
 
 取湿区 $`h>0`$ 内一维、宽矩形、无雨的均匀斜槽，底面 $`b(x)=b(0)-S_0x`$，其中 $`S_0>0`$。设 $`u`$ 为速度，$`S_{\rm fr}`$ 为摩阻坡度。圣维南方程为
 
-```math
+\[
 \partial_t h+\partial_x(hu)=0,\qquad
 \partial_t u+u\partial_xu+g\partial_xh=g(S_0-S_{\rm fr}).
-```
+\]
 
 选距离、水深和速度尺度 $`L,h_*,U_*>0`$，取时间尺度 $`L/U_*`$。用波浪号表示无量纲变量，例如 $`h=h_*\widetilde h`$，以免与道路坐标的拉回记号混淆。用床坡重力 $`gS_0`$ 归一化动量方程，得到
 
-```math
+\[
 \Pi_I(\partial_{\widetilde t}\widetilde u+
 \widetilde u\,\partial_{\widetilde x}\widetilde u)
 +\Pi_P\partial_{\widetilde x}\widetilde h
 =1-\frac{S_{\rm fr}}{S_0},\qquad
 \Pi_P=\frac{h_*}{S_0L},\qquad
 \Pi_I=\frac{U_*^2}{gS_0L}.
-```
+\]
 
 $`\Pi_P`$ 比较压力梯度与床坡重力，$`\Pi_I`$ 比较惯性与床坡重力。在无量纲导数为一量级、主导项之间没有额外抵消的尺度估计中：
 
@@ -864,11 +864,11 @@ $`\Pi_P`$ 比较压力梯度与床坡重力，$`\Pi_I`$ 比较惯性与床坡重
 
 局部特征速度来自湿区一阶主部的矩阵
 
-```math
+\[
 \begin{pmatrix}u&h\\g&u\end{pmatrix},
 \qquad
 \lambda_\pm=u\pm\sqrt{gh}.
-```
+\]
 
 对正向流动，局部弗劳德数 $`u/\sqrt{gh}`$ 小于、等于、大于 $`1`$ 时，$`\lambda_-`$ 分别向上游、为零、向下游。由于 $`h>0`$ 时两个速度始终相异，$`\mathrm{Fr}=1`$ 表示一个特征方向反转，系统仍为严格双曲。
 
@@ -876,36 +876,36 @@ $`\Pi_P`$ 比较压力梯度与床坡重力，$`\Pi_I`$ 比较惯性与床坡重
 
 现把 $`h_*,U_*`$ 取为正向均匀平衡态，满足 $`S_{\rm fr}(h_*,U_*)=S_0`$。记平衡流速为 $`U_{\rm eq}(h)`$，并定义重力波速、摩阻松弛率和相对运动波速
 
-```math
+\[
 c_g=\sqrt{gh_*},\qquad
 \beta_*=g\,\partial_u S_{\rm fr}(h_*,U_*)>0,\qquad
 a_*=h_*U_{\rm eq}'(h_*).
-```
+\]
 
 这些量分别有速度、逆时间、速度的单位。对形如 $`(\delta h,\delta u)e^{\sigma t+ikx}`$ 的傅里叶模态，令 $`z=\sigma+ikU_*`$ 去掉随均匀流的平移。对关系 $`S_{\rm fr}(h,U_{\rm eq}(h))=S_0`$ 求导，把摩阻的水深导数写成平衡曲线的斜率。线性化得到
 
-```math
+\[
 \begin{pmatrix}
 z & ik h_*\\
 ikg-\beta_*U_{\rm eq}'(h_*) & z+\beta_*
 \end{pmatrix}
 \begin{pmatrix}\delta h\\\delta u\end{pmatrix}=0 .
-```
+\]
 
 取行列式得到「色散关系」（`dispersion relation`）
 
-```math
+\[
 z^2+\beta_*z+c_g^2 k^2+ik\beta_*a_*=0.
-```
+\]
 
 在 $`k=0`$ 时，两根分别为 $`0`$ 和 $`-\beta_*`$，对应水量的中性模态与摩阻松弛模态。把趋于零的慢根展开为 $`z=-ia_*k+O(k^2)`$，再比较二次项，得到
 
-```math
+\[
 \sigma(k)=-ic_{\rm kin}k-D_{\rm eff}k^2+O(k^3),\qquad
 c_{\rm kin}=U_*+a_*=\left.\frac d{dh}\bigl(hU_{\rm eq}(h)\bigr)\right|_{h_*},
 \qquad
 D_{\rm eff}=\frac{c_g^2-a_*^2}{\beta_*}.
-```
+\]
 
 这给出小波数下的有效方程 $`\partial_t w+c_{\rm kin}\partial_x w=D_{\rm eff}\partial_{xx}w`$。如果直接在动量方程中舍去惯性，再在线性均匀态附近展开，得到的是本节开头推导出的 $`D_0=c_g^2/\beta_*`$。两者的差 $`D_0-D_{\rm eff}=a_*^2/\beta_*`$ 衡量惯性松弛对慢模态衰减率的修正。
 
@@ -913,9 +913,9 @@ D_{\rm eff}=\frac{c_g^2-a_*^2}{\beta_*}.
 
 对宽矩形断面的「曼宁摩阻」，正向流动时 $`S_{\rm fr}=n^2u^2/h^{4/3}`$，故 $`U_{\rm eq}(h)=\sqrt{S_0}h^{2/3}/n`$，$`\beta_*=2gS_0/U_*`$，$`a_*=\tfrac23U_*`$。于是
 
-```math
+\[
 \frac{\beta_*D_{\rm eff}}{c_g^2}=1-\frac49\mathrm{Fr}^2.
-```
+\]
 
 在这个均匀流线性模型中还能直接检验所有 $`k\ne0`$。若存在纯虚根 $`z=i\omega`$，实部与虚部分别要求 $`\omega^2=c_g^2k^2`$ 与 $`\omega=-a_*k`$，从而 $`|a_*|=c_g`$。对固定 $`a_*`$，在 $`k>0`$ 上根连续。结合小波数下慢根的实部和快根趋于 $`-\beta_*`$，得到 $`|a_*|<c_g`$ 时非零模态衰减，$`|a_*|>c_g`$ 时有增长模态。$`a_*=c_g`$ 时多项式恰分解成 $`(z+ic_gk)(z+\beta_*-ic_gk)`$，一支严格中性。曼宁模型的线性稳定性阈值由此是 $`\mathrm{Fr}=3/2`$。超过阈值时，负的 $`D_{\rm eff}`$ 描述长波增长，完整色散关系仍用于有限波数。形成非线性「滚波」（`roll wave`）还需要相应的行波或演化分析。[Ponce 对滚波阈值的讨论](https://uon.sdsu.edu/the_control_of_roll_waves.html)
 
@@ -937,9 +937,9 @@ D_{\rm eff}=\frac{c_g^2-a_*^2}{\beta_*}.
 
 **两条临界曲线如何相交。** 若可微摩阻律仍满足 $`\beta_*>0`$，且平衡曲线为 $`U_{\rm eq}(h)=Ch^\mu`$，其中 $`C,\mu>0`$，则 $`a_*=\mu U_*`$。于是两条临界曲线是 $`\mathrm{Fr}=1`$ 与 $`\mu\mathrm{Fr}=1`$。在参数平面 $`(\mu,\mathrm{Fr})`$ 的正象限，两者的并集可写成实代数零集
 
-```math
+\[
 \mathcal C=V\!\left((\mathrm{Fr}-1)(\mu\mathrm{Fr}-1)\right).
-```
+\]
 
 在 $`(1,1)`$，两个因子的梯度分别是 $`(0,1)`$ 和 $`(1,1)`$，线性无关。所以这是两条光滑曲线的横截交点，对并集而言是一个节点，局部有四个参数区。$`\mu=2/3`$ 恢复曼宁的阈值 $`3/2`$，$`\mu=1/2`$ 恢复宽矩形断面下「谢才摩阻」（`Chézy friction`）的阈值 $`2`$。这些阈值针对所设摩阻律和所取均匀态。[Venutelli 对两种摩阻律阈值的说明](https://ascelibrary.org/doi/10.1061/%28ASCE%29HY.1943-7900.0000612)
 
@@ -947,10 +947,10 @@ D_{\rm eff}=\frac{c_g^2-a_*^2}{\beta_*}.
 
 令 $`\zeta=x-ct`$，其中 $`c`$ 是行波速度。在光滑湿区写 $`h=h_{\rm tw}(\zeta)`$、$`u=u_{\rm tw}(\zeta)`$，质量方程给出随波坐标的常单位宽度流量 $`q_c=h_{\rm tw}(u_{\rm tw}-c)`$。消去 $`u_{\rm tw}`$ 后得到剖面方程
 
-```math
+\[
 \left(1-\frac{q_c^2}{g h_{\rm tw}^3}\right) h_{\rm tw}'
 =S_0-S_{\rm fr}\!\left(h_{\rm tw},c+\frac{q_c}{h_{\rm tw}}\right).
-```
+\]
 
 若右端为零而左端系数非零，可得到常水深平衡。若左端系数为零，则 $`h_{\rm tw}=(q_c^2/g)^{1/3}`$，这是相对于波速的特征临界深度。例如 $`|q_c|=0.010\,\mathrm{m^2/s}`$ 时，临界深度约为 $`21.7\,\mathrm{mm}`$。要以有限斜率光滑跨过它，右端也必须为零。
 
