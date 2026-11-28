@@ -1,4 +1,8 @@
-# 1 Statistical Learning Booklet
+**Email:** bojue.math@gmail.com\
+**Version:** 1.0.0\
+**Last Updated:** 2026-11-28 18:10:39
+
+# Statistical Learning
 
 > Predictors predict prediction of response.
 
@@ -354,6 +358,147 @@ $N$ 是观测数，$d$ 是每条观测的特征数。$D$ 的第 $i$ 行是 $(x_i
 | `rmse` | `root mean squared error`（「均方根误差」） | 对 `mse` 开平方。例如，$\operatorname{rmse}(y,\hat y)=\sqrt{\operatorname{mse}(y,\hat y)}$，单位与 $y$ 相同。 |
 | `pmse` | `penalized mean squared error`（「带惩罚项的均方误差」） | 本手册用 $\operatorname{pmse}(\beta)=\operatorname{mse}(y,X\beta)+\lambda \Omega(\beta)$ 表示带系数惩罚的平方误差训练目标，见 1.4 节「损失与正则化」。 |
 
+### 混淆矩阵
+
+「混淆矩阵」（`confusion matrix`）直接用 $a\hat b$ 表示真实响应为 $a$、预测响应为 $b$ 的样本数。例如，$0\hat 1$ 是真实类别为 $0$、预测类别为 $1$ 的样本数。二分类以 $0$ 为负类、$1$ 为正类，行对应真实类别，列对应预测类别。
+
+$$
+C=\begin{pmatrix}0\hat 0&0\hat 1\\1\hat 0&1\hat 1\end{pmatrix}
+ =\begin{pmatrix}\mathrm{TN}&\mathrm{FP}\\\mathrm{FN}&\mathrm{TP}\end{pmatrix}.
+$$
+
+| 真实类别 ↓ / 预测类别 → | $\hat 0$ | $\hat 1$ | 行和 |
+| :--- | :--- | :--- | :--- |
+| $0$ | $0\hat 0$（`TN`） | $0\hat 1$（`FP`） | $n_0$ |
+| $1$ | $1\hat 0$（`FN`） | $1\hat 1$（`TP`） | $n_1$ |
+| 列和 | $n_{\hat 0}$ | $n_{\hat 1}$ | $n$ |
+
+「边际计数」（`marginal counts`）$n_i=\sum_j i\hat j$ 和 $n_{\hat j}=\sum_i i\hat j$ 分别是真实类别和预测类别的样本数。总样本数为 $n=n_0+n_1=n_{\hat 0}+n_{\hat 1}$。对角线计入正确分类，非对角线计入误判。
+
+#### 分类指标
+
+| 指标 | 计数记号 | 概率记号 |
+| :--- | :--- | :--- |
+| 「准确率」（`accuracy`） | $\frac{0\hat 0+1\hat 1}{n}$ | $p_{0\hat 0}+p_{1\hat 1}$ |
+| 「错误率」（`error rate`） | $\frac{0\hat 1+1\hat 0}{n}$ | $p_{0\hat 1}+p_{1\hat 0}$ |
+| 「精确率」或「查准率」（`precision`） | $\frac{1\hat 1}{n_{\hat 1}}$ | $p_{1\mid\hat 1}$ |
+| 「召回率」或「灵敏度」（`recall`、`sensitivity`、`TPR`） | $\frac{1\hat 1}{n_1}$ | $p_{\hat 1\mid 1}$ |
+| 「特异度」（`specificity`，`TNR`） | $\frac{0\hat 0}{n_0}$ | $p_{\hat 0\mid 0}$ |
+| 「假阳性率」（`false positive rate`，`FPR`） | $\frac{0\hat 1}{n_0}$ | $p_{\hat 1\mid 0}$ |
+| 「假阴性率」（`false negative rate`，`FNR`） | $\frac{1\hat 0}{n_1}$ | $p_{\hat 0\mid 1}$ |
+| 「阴性预测值」（`negative predictive value`，`NPV`） | $\frac{0\hat 0}{n_{\hat 0}}$ | $p_{0\mid\hat 0}$ |
+| 「$F_1$ 分数」（`F1 score`） | $\frac{2(1\hat 1)}{n_1+n_{\hat 1}}$ | $\frac{2p_{1\hat 1}}{p_1+p_{\hat 1}}$ |
+
+精确率和召回率的分子都是 $1\hat 1$。精确率以预测为正类的样本为分母，召回率以真实正类为分母。精确率和召回率均有定义且两者之和为正时，$F_1$ 是两者的调和平均。各比率仅在相应分母非零时有定义。
+
+#### 归一化与贝叶斯定理
+
+把计数矩阵 $C=(i\hat j)$ 除以 $n$，得到 $(Y,\hat Y)$ 的「联合经验分布」$P=C/n$，其中 $p_{i\hat j}=(i\hat j)/n$。边际概率为 $p_i=n_i/n$ 和 $p_{\hat j}=n_{\hat j}/n$。
+
+- 「行归一化」（`row normalization`）得到 $p_{\hat j\mid i}=i\hat j/n_i$，即给定真实类别时的预测类别分布。
+- 「列归一化」（`column normalization`）得到 $p_{i\mid\hat j}=i\hat j/n_{\hat j}$，即给定预测类别时的真实类别分布。
+
+由「贝叶斯定理」（`Bayes' theorem`）和「全概率公式」（`law of total probability`），当两类均有样本且模型至少预测出一个正类时，
+
+$$
+p_{1\mid\hat 1}
+=\frac{p_{\hat 1\mid 1}\,p_1}{p_{\hat 1}}
+=\frac{p_{\hat 1\mid 1}\,p_1}
+       {p_{\hat 1\mid 1}\,p_1+p_{\hat 1\mid 0}\,p_0}.
+$$
+
+即使召回率和假阳性率固定，精确率仍可能随正类比例 $p_1$ 改变。例如，若 $C$ 的两行分别为 $(85,5)$ 和 $(5,5)$，则正类占 $10\%$，准确率为 $90\%$，精确率和召回率均为 $50\%$。
+
+若模型用分数和阈值生成预测，每个阈值对应一个混淆矩阵。`ROC` 曲线以假阳性率为横轴、召回率为纵轴，`PR` 曲线以召回率为横轴、精确率为纵轴。给定两类误判的代价，可按假正例和假负例的计数计算各阈值的平均误判代价。
+
+#### `ROC` 曲线与 `AUC`
+
+`ROC` 是 `receiver operating characteristic` 的缩写。「受试者工作特征曲线」早期用于「信号检测理论」（`signal detection theory`），用来表示检出率与虚警率的关系。[Fawcett（2006）](https://doi.org/10.1016/j.patrec.2005.10.010)
+
+给定「评分函数」$s(x)$ 和「分类阈值」（`classification threshold`）$\tau$，令 $\hat y_\tau(x)=\mathbf 1_{\{s(x)\ge\tau\}}$。分类概率估计 $\hat p(x)$ 可以作为评分。每个阈值产生一个混淆矩阵 $C(\tau)$，横坐标是假阳性率，纵坐标是真阳性率（即召回率）。
+
+$$
+\operatorname{ROC}(\tau)=\bigl(\operatorname{FPR}(\tau),\operatorname{TPR}(\tau)\bigr)
+=\left(\frac{(0\hat 1)(\tau)}{n_0},\frac{(1\hat 1)(\tau)}{n_1}\right).
+$$
+
+从高到低扫描阈值。在分数互异时，每纳入一个正类样本，曲线向上移动 $1/n_1$，每纳入一个负类样本，曲线向右移动 $1/n_0$。同分样本在同一步纳入，作图时用线段连接该步的两个端点。
+
+![ROC 阶梯曲线与曲线下面积](figures/roc-auc.svg)
+
+「曲线下面积」（`area under the curve`，`AUC`）在这里指 `ROC-AUC`，即 $\int_0^1\operatorname{TPR}\,d(\operatorname{FPR})$。图中分数从高到低对应的真实类别依次为 $1,1,0,1,0,1,0,0$。浅蓝区域面积为 $\frac14\cdot\frac12+\frac14\cdot\frac34+\frac12\cdot 1=\frac{13}{16}$。完美排序沿左边界和上边界，面积为 $1$。完全反向排序沿下边界和右边界，面积为 $0$。随机排序的对角线基准面积为 $1/2$。
+
+独立抽取一个真实正样本 $X^+$ 和一个真实负样本 $X^-$，则
+
+$$
+\operatorname{AUC}
+=\mathbb P\bigl(s(X^+)>s(X^-)\bigr)
++\tfrac12\mathbb P\bigl(s(X^+)=s(X^-)\bigr).
+$$
+
+在样本中，这个概率用所有 $n_1n_0$ 个正负样本对估计。正类分数较高计一分，同分计半分，所得总分是按正类分数较高方向计算的「曼–惠特尼 $U$ 统计量」（`Mann–Whitney U statistic`），因此经验 `AUC` 为 $U/(n_1n_0)$。图中 $16$ 对样本里有 $13$ 对正类分数较高，与面积计算一致。
+
+严格递增的变换 $g$ 保留分数的大小关系和同分关系，因此 $\operatorname{AUC}(g\circ s)=\operatorname{AUC}(s)$。
+
+| 术语 | 数学对象 |
+| :--- | :--- |
+| 「混淆矩阵」（`confusion matrix`） | 计数矩阵 $C(\tau)$ |
+| 「精确率」（`precision`） | 条件概率 $p_{1\mid\hat 1}$ |
+| 「召回率」（`recall`） | 条件概率 $p_{\hat 1\mid 1}$ |
+| `ROC` | 二维参数曲线 |
+| `ROC-AUC` | 曲线下面积，是标量，也可由排序统计量计算 |
+
+$$
+C(\tau)
+\xrightarrow{\text{行归一化}} \bigl(\operatorname{FPR}(\tau),\operatorname{TPR}(\tau)\bigr)
+\xrightarrow{\text{扫描阈值}} \operatorname{ROC}
+\xrightarrow{\text{积分}} \operatorname{AUC}.
+$$
+
+#### 多分类
+
+对 $K$ 个类别，沿用同一记号 $C=(i\hat j)_{K\times K}$，其中
+
+$$
+i\hat j=\sum_{k=1}^{n}\mathbf 1_{\{y_k=i,\ \hat y_k=j\}}.
+$$
+
+以类别 $0$、$1$、$2$ 为例，加粗的对角线格表示正确分类，行和与列和分别给出真实类别与预测类别的样本数。
+
+| 真实类别 ↓ / 预测类别 → | $\hat 0$ | $\hat 1$ | $\hat 2$ | 行和 |
+| :--- | :---: | :---: | :---: | :---: |
+| $0$ | **$0\hat 0$** | $0\hat 1$ | $0\hat 2$ | $n_0$ |
+| $1$ | $1\hat 0$ | **$1\hat 1$** | $1\hat 2$ | $n_1$ |
+| $2$ | $2\hat 0$ | $2\hat 1$ | **$2\hat 2$** | $n_2$ |
+| 列和 | $n_{\hat 0}$ | $n_{\hat 1}$ | $n_{\hat 2}$ | $n$ |
+
+例如，$2\hat 1$ 表示真实类别为 $2$、被预测为 $1$ 的样本数。对类别 $1$，沿第 $1$ 类所在列计算精确率 $1\hat 1/n_{\hat 1}$，沿第 $1$ 类所在行计算召回率 $1\hat 1/n_1$。
+
+一般地，对类别 $i$，精确率为 $i\hat i/n_{\hat i}$，召回率为 $i\hat i/n_i$。准确率为 $\operatorname{tr}(C)/n$，错误率为 $1-\operatorname{tr}(C)/n$。
+
+#### 知识依赖图
+
+```mermaid
+flowchart TD
+    A["真实响应与预测响应"] --> B["混淆矩阵"]
+    B --> C["联合经验分布"]
+    C --> D["行归一化"]
+    C --> E["列归一化"]
+    C --> M["边际分布"]
+    D --> F["召回率、假阳性率"]
+    E --> G["精确率、阴性预测值"]
+    D --> H["贝叶斯定理"]
+    M --> H
+    H --> E
+    S["评分函数"] --> T["扫描阈值"]
+    T --> B
+    F --> I["ROC 曲线"]
+    I --> U["AUC"]
+    F --> J["PR 曲线"]
+    G --> J
+    B --> K["误判代价与阈值选择"]
+```
+
 ### 方差–偏差分解与勾股定理
 
 对二阶矩有限的标量估计量 $\hat\theta$，固定真值 $\theta$，记 $m_\theta=\mathbb E[\hat\theta]$。估计误差分为围绕自身均值的随机波动和均值偏离真值的固定偏差：
@@ -659,9 +804,93 @@ $$
 
 这三对观测的 Pearson 相关为零，因为 $u=-1$ 和 $u=1$ 的贡献正好抵消。距离相关为正，反映出样本中的非线性关系。
 
+### 散点图矩阵
+
+「散点图矩阵」（`pair plot`，`scatterplot matrix`）把多个特征的两两散点图排成矩阵。设 $X\in\mathbb R^{N\times p}$ 的第 $k$ 行是一条样本 $x_k^\top$。对 $i\ne j$，第 $(i,j)$ 格以第 $j$ 个特征为横轴、第 $i$ 个特征为纵轴。对角线通常用直方图展示单个特征的「边际分布」。上下三角展示相同的特征对，横纵轴互换。
+
+「坐标投影」（`coordinate projection`）给出了生成散点图的方法。令 $e_i$ 为第 $i$ 个标准基向量，则对每个非对角格取
+
+$$
+\Pi_{ij}\colon\mathbb R^p\to\mathbb R^2,\qquad
+\Pi_{ij}(x)=
+\begin{pmatrix}e_j^\top\\e_i^\top\end{pmatrix}x
+=(x_j,x_i).
+$$
+
+把所有样本的 $\Pi_{ij}(x_k)$ 画在第 $(i,j)$ 格即可。每次投影保留原始特征中的两个坐标。
+
+例如，取五条三维样本 $(-2,-2,4)$、$(-1,-0.7,1)$、$(0,0.2,0)$、$(1,0.8,1)$ 和 $(2,2,4)$。第 $(3,1)$ 格将第一条样本投影为 $(-2,4)$，其余样本按同样方式投影。
+
+![三维样本的散点图矩阵，非对角格为坐标投影，对角格为直方图](figures/pair-plot.svg)
+
+第 $(2,1)$ 格的点接近一条上升直线，提示同时用 $x_1$ 和 $x_2$ 做回归时可能出现「多重共线性」（`multicollinearity`）。第 $(3,1)$ 格呈抛物线，因为 $x_3=x_1^2$。散点图矩阵展示两两关系，多变量的线性依赖还可能涉及三个或更多特征。例如，若 $x_3=x_1+x_2$，两两散点图未必出现直线。
+
+投影记号参见 [Pair plot 笔记](pair-plot-notes.pdf)。
+
+#### 条件数与多重共线性
+
+设设计矩阵 $X\in\mathbb R^{N\times p}$，且 $N\ge p$。「条件数」（`condition number`）衡量最小二乘问题对扰动的敏感程度。用 $X$ 的最大和最小奇异值定义 $\kappa_2(X)=\sigma_{\max}(X)/\sigma_{\min}(X)$。若列不满秩，则 $\sigma_{\min}(X)=0$，条件数为无穷大。满列秩时，正规方程的系数矩阵满足 $\kappa_2(X^\top X)=\kappa_2(X)^2$。
+
+「多重共线性」（`multicollinearity`）指特征列之间存在精确或近似的线性依赖。若某个单位向量 $v$ 满足 $Xv\approx 0$，沿 $v$ 改变回归系数只会让拟合值发生很小的变化。此时 $\sigma_{\min}(X)=\min_{\|v\|_2=1}\|Xv\|_2$ 很小，系数难以稳定估计。这个线性组合可以涉及多个特征，所以两两散点图可能看不出来。
+
+条件数也受特征尺度影响。例如，若两列相互正交，列范数分别为 $1$ 和 $1000$，则 $\kappa_2(X)=1000$。把两列缩放到相同范数后，条件数降为 $1$。若目的是诊断特征之间的共线性，可将非恒定特征中心化并缩放到相同尺度，再计算特征矩阵的条件数。模型含截距时，精确的常量特征与截距列线性依赖。
+
+#### 多重线性
+
+「多重线性」（`multilinearity`）描述一个多元映射对各输入的作用。固定其余输入后，映射对剩下的那个输入是线性的。两个输入的情形称为「双线性」（`bilinearity`）。
+
+例如，$f(x_1,x_2)=x_1x_2$ 是双线性的。固定 $x_2=c$ 时，$f(x_1,c)=cx_1$，所以 $x_1$ 的斜率随 $x_2$ 改变。在回归中，乘积项 $x_1x_2$ 可表示这种「交互作用」（`interaction`）。模型 $f(x_1,x_2)=\beta_0+\beta_1x_1+\beta_2x_2+\beta_{12}x_1x_2$ 对每个输入分别是「仿射」的，$x_1$ 的斜率为 $\beta_1+\beta_{12}x_2$。
+
+![双线性曲面与固定第二个输入后的三条直线截面](figures/bilinear-surface-and-sections.svg)
+
+左图用高度表示 $f(x_1,x_2)$。右图把左图的三个彩色截面展开，以 $x_1$ 为横轴。当 $x_2$ 分别取 $-1$、$0$、$1$ 时，截面的斜率依次为 $-1$、$0$、$1$。
+
+散点图矩阵中的「多重共线性」描述的是输入特征之间的线性依赖。这里的曲面与截面展示的是响应如何随输入变化。
+
+#### 可加结构与交互结构
+
+![四种响应曲面](figures/additive-and-interaction-surfaces.svg)
+
+四幅图使用相同的输入范围 $[-1,1]^2$ 和高度比例。蓝线固定 $x_2$，绿线固定 $x_1$。
+
+| 结构 | 例子 | 固定不同的 $x_2$ 后 |
+| :--- | :--- | :--- |
+| 「仿射可加」（`affine additive`） | $x_1+x_2$ | 直线彼此平行 |
+| 「非线性可加」（`nonlinear additive`） | $x_1^2+x_2^2$ | 抛物线只发生竖直平移 |
+| 「双线性交互」（`bilinear interaction`） | $x_1x_2$ | 直线的斜率随 $x_2$ 改变 |
+| 「非线性交互」（`nonlinear interaction`） | $\sin(\pi x_1x_2)$ | 正弦截面的形状随 $x_2$ 改变 |
+
+对「可加模型」（`additive model`）$f(x_1,x_2)=g_1(x_1)+g_2(x_2)$，改变 $x_2$ 只会给整条 $x_1$ 截面加上一个常数。两个交互例子中，$x_1$ 对响应的影响随 $x_2$ 改变。
+
+#### 线性回归的两条推广路线
+
+```mermaid
+flowchart TD
+    A["标准线性回归"] --> B["保留可加性，放松线性"]
+    A --> C["保留单变量仿射性，放松可加性"]
+    B --> D["可加多项式回归或广义可加模型"]
+    C --> E["含乘积项的交互作用模型"]
+    D --> F["允许非线性交互的模型"]
+    E --> F
+```
+
+标准线性回归 $f(x_1,x_2)=\beta_0+\beta_1x_1+\beta_2x_2$ 对各特征分别是仿射的，也具有可加性。从上面的四联图看，沿第一条路线可在可加模型中加入 $x_1^2$ 等单变量项，或采用「广义可加模型」（`generalized additive model`，`GAM`）为各特征拟合平滑函数。沿第二条路线加入 $x_1x_2$，固定任一特征后，响应仍是另一特征的仿射函数，但其斜率随固定值改变。两条路线可以结合，例如用 $\sin(\pi x_1x_2)$ 表示非线性交互。
+
+含 $x_1x_2$ 等交叉项的多项式回归也属于交互作用模型。这些模型对原始特征的关系可以是非线性的，同时仍可以对回归系数保持线性。
+
+#### 单项式的序理想
+
+按整除关系给单项式排序。若 $u$ 整除 $v$，就写作 $u\preceq v$。「序理想」（`order ideal`）是对此偏序向下封闭的集合 $S$，即
+
+$$
+v\in S,\quad u\mid v\quad\Longrightarrow\quad u\in S.
+$$
+
+例如，$\{1,x_1,x_2,x_1x_2\}$ 是序理想。选入交叉项 $x_1x_2$ 就要求其因子 $x_1$、$x_2$ 和 $1$ 同时在集合中。这给出了多项式回归中一种按整除关系保留低阶项的规则。
+
 ### 从散点图矩阵到拓扑数据分析
 
-设数据矩阵 $X\in\mathbb R^{N\times d}$ 的每行是一个样本。「散点图矩阵」将样本投影到每对特征坐标上，第 $(i,j)$ 个小图用第 $j$ 个特征作横轴、第 $i$ 个特征作纵轴。对角线通常画各特征的直方图。「拓扑数据分析」（topological data analysis，`tda`）可以保留每个样本的全部 $d$ 个坐标，用样本之间的距离研究点云在不同尺度下的形状。
+「拓扑数据分析」（`topological data analysis`，`tda`）可以保留每个样本的全部 $d$ 个坐标，用样本之间的距离研究点云在不同尺度下的形状。
 
 「高维点云」（`high-dimensional point cloud`）是一组位于高维空间中的样本点。若每条观测有 $d$ 个特征，设计矩阵 $X\in\mathbb R^{N\times d}$ 的第 $i$ 行 $x_i^\top$ 对应一个点 $x_i\in\mathbb R^d$，这些点组成点云 $\mathcal X=\{x_1,\ldots,x_N\}$。例如，在交易日 $t$ 用 $100$ 个特征描述每只股票，则每只股票对应一个点 $x_{t,i}\in\mathbb R^{100}$，当天股票池中的所有点组成一个高维点云。计算 Vietoris–Rips 滤过时，可以用全部 $100$ 个坐标定义点间距离。
 

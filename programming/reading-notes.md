@@ -1,3 +1,7 @@
+**Email:** bojue.math@gmail.com\
+**Version:** 1.0.0\
+**Last Updated:** 2026-11-28 18:10:21
+
 # Programming 阅读记录
 
 ## Seven Sketches in Compositionality: An Invitation to Applied Category Theory

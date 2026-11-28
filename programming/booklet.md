@@ -1,3 +1,7 @@
+**Email:** bojue.math@gmail.com\
+**Version:** 1.0.0\
+**Last Updated:** 2026-11-28 18:10:39
+
 # Programming
 
 状态为「提纲」。
@@ -11,4 +15,4 @@
 
 ## 阅读记录
 
-[查看阅读记录](README.md)
+[查看阅读记录](reading-notes.md)

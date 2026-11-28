@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 285" role="img" aria-labelledby="title desc">
+  <title id="title">双线性曲面与截面</title>
+  <desc id="desc">左图为 f(x₁,x₂)=x₁x₂ 的网格曲面。右图为 x₂ 等于负一、零、正一时的三条直线，斜率分别为负一、零、正一。</desc>
+  <rect width="650" height="285" fill="#fff"/>
+  <g fill="none">
+    <path d="M48 85 L136 143" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M48 85 L178 229" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M64.25 103 L152.25 134.5" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M59 92.25 L189 209.75" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M80.5 121 L168.5 126" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M70 99.5 L200 190.5" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M96.75 139 L184.75 117.5" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M81 106.75 L211 171.25" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M113 157 L201 109" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M92 114 L222 152" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M129.25 175 L217.25 100.5" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M103 121.25 L233 132.75" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M145.5 193 L233.5 92" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M114 128.5 L244 113.5" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M161.75 211 L249.75 83.5" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M125 135.75 L255 94.25" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M178 229 L266 75" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M136 143 L266 75" stroke="#c4d1dd" stroke-width="1"/>
+    <path d="M365 133H580 M465 60V207" stroke="#9baaba"/>
+    <path d="M390 60V207 M540 60V207" stroke="#edf1f5"/>
+    <path d="M48 85 L178 229" stroke="#1768a0" stroke-width="2.8"/>
+    <path d="M390 68 L540 198" stroke="#1768a0" stroke-width="2.8"/>
+    <path d="M92 114 L222 152" stroke="#646f7b" stroke-width="2.8"/>
+    <path d="M390 133 L540 133" stroke="#646f7b" stroke-width="2.8"/>
+    <path d="M136 143 L266 75" stroke="#ad4c29" stroke-width="2.8"/>
+    <path d="M390 198 L540 68" stroke="#ad4c29" stroke-width="2.8"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="14" fill="#26384a">
+    <text x="157" y="30" text-anchor="middle" font-weight="600">双线性曲面</text>
+    <text x="473" y="30" text-anchor="middle" font-weight="600">固定 x₂ 的截面</text>
+    <text x="157" y="257" text-anchor="middle">f(x₁, x₂) = x₁x₂</text>
+    <text x="213" y="191">x₁</text><text x="272" y="94">x₂</text>
+    <text x="583" y="151">x₁</text><text x="476" y="62">f(x₁, x₂)</text>
+    <text x="385" y="225">−1</text><text x="461" y="225">0</text><text x="536" y="225">1</text>
+    <text x="550" y="74" fill="#ad4c29">x₂ = 1</text>
+    <text x="550" y="124" fill="#646f7b">x₂ = 0</text>
+    <text x="550" y="201" fill="#1768a0">x₂ = −1</text>
+  </g>
+</svg>

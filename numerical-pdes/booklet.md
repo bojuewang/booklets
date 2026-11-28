@@ -1,3 +1,7 @@
+**Email:** bojue.math@gmail.com\
+**Version:** 1.0.0\
+**Last Updated:** 2026-11-28 18:10:21
+
 # Numerical PDEs
 
 状态为「提纲」。

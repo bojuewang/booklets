@@ -1,11 +1,21 @@
+**Email:** bojue.math@gmail.com\
+**Version:** 1.0.0\
+**Last Updated:** 2026-11-28 18:10:21
+
 # Booklet 编辑规范
 
 ## 目录结构
 
-- 文件与目录命名遵循「工程词典」的命名规范。[Engineering Dictionary](https://github.com/bojuewang/engineering-dictionary)
+- 文件与目录命名遵循「工程词典」的协议。外部工具规定的名称（如作用域指令文件 `AGENTS.md`）及第三方资料原名适用命名例外。[文件命名](https://github.com/bojuewang/engineering-dictionary/blob/main/protocols/file-naming.md) · [目录命名](https://github.com/bojuewang/engineering-dictionary/blob/main/protocols/directory-naming.md)
 - 新增一册时使用 `<topic>/booklet.md` 作为正文入口，首次加入插图时再创建 `<topic>/figures/`。
 - 主题目录和图文件名使用小写英文，单词之间使用单个连字符。
 - 新增一册时同步更新根目录 `README.md` 的总索引，直接链接该册的正文入口并标注内容状态。
+
+## 文档页首和版本
+
+- 每份 Markdown 文档在标题前依次写入 `Email`、`Version` 和 `Last Updated`，以本文件的页首为例。[文档布局](https://github.com/bojuewang/engineering-dictionary/blob/main/SPECIFICATION.md#document-layout)
+- 首次登记版本使用 `1.0.0`。每次修改时记录实际本地日期和时间，并按跨月、同月跨周、同周跨日的优先级更新版本。同一天修改时沿用当前版本。[文档修订版本](https://github.com/bojuewang/engineering-dictionary/blob/main/protocols/versioning.md#document-revision-version)
+- 文本使用 `UTF-8`。核对内部相对路径的大小写、链接目标和适用的命名例外。
 
 ## 术语与关键词
 

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 425" role="img" aria-labelledby="title desc">
+  <title id="title">三维样本的散点图矩阵</title>
+  <desc id="desc">每列对应横轴特征，每行对应纵轴特征。对角线为直方图，其余格为坐标投影。第一与第二特征近似线性，第一与第三特征呈抛物线关系。</desc>
+  <rect width="442" height="425" fill="#fff"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#253950" text-anchor="middle">
+    <text x="103.5" y="25">x1</text>
+    <text x="23" y="98">x1</text>
+    <text x="229.5" y="25">x2</text>
+    <text x="23" y="224">x2</text>
+    <text x="355.5" y="25">x3</text>
+    <text x="23" y="350">x3</text>
+  </g>
+  <g transform="translate(48 38)">
+    <rect width="111" height="111" fill="#f8fafc" stroke="#b8c7d6"/>
+    <rect x="1.0" y="80" width="20.2" height="31" fill="#92b9de"/>
+    <rect x="23.2" y="80" width="20.2" height="31" fill="#92b9de"/>
+    <rect x="45.4" y="80" width="20.2" height="31" fill="#92b9de"/>
+    <rect x="67.6" y="80" width="20.2" height="31" fill="#92b9de"/>
+    <rect x="89.8" y="80" width="20.2" height="31" fill="#92b9de"/>
+  </g>
+  <g transform="translate(174 38)">
+    <rect width="111" height="111" fill="#f8fafc" stroke="#b8c7d6"/>
+    <path d="M0 55.5H111 M55.5 0V111" stroke="#e0e8ef"/>
+    <circle cx="11.1" cy="99.9" r="4" fill="#17639b"/>
+    <circle cx="40.0" cy="77.7" r="4" fill="#17639b"/>
+    <circle cx="59.9" cy="55.5" r="4" fill="#17639b"/>
+    <circle cx="73.3" cy="33.3" r="4" fill="#17639b"/>
+    <circle cx="99.9" cy="11.1" r="4" fill="#17639b"/>
+  </g>
+  <g transform="translate(300 38)">
+    <rect width="111" height="111" fill="#f8fafc" stroke="#b8c7d6"/>
+    <path d="M0 55.5H111 M55.5 0V111" stroke="#e0e8ef"/>
+    <circle cx="99.9" cy="99.9" r="4" fill="#17639b"/>
+    <circle cx="33.3" cy="77.7" r="4" fill="#17639b"/>
+    <circle cx="11.1" cy="55.5" r="4" fill="#17639b"/>
+    <circle cx="33.3" cy="33.3" r="4" fill="#17639b"/>
+    <circle cx="99.9" cy="11.1" r="4" fill="#17639b"/>
+  </g>
+  <g transform="translate(48 164)">
+    <rect width="111" height="111" fill="#f8fafc" stroke="#b8c7d6"/>
+    <path d="M0 55.5H111 M55.5 0V111" stroke="#e0e8ef"/>
+    <circle cx="11.1" cy="99.9" r="4" fill="#17639b"/>
+    <circle cx="33.3" cy="71.0" r="4" fill="#17639b"/>
+    <circle cx="55.5" cy="51.1" r="4" fill="#17639b"/>
+    <circle cx="77.7" cy="37.7" r="4" fill="#17639b"/>
+    <circle cx="99.9" cy="11.1" r="4" fill="#17639b"/>
+  </g>
+  <g transform="translate(174 164)">
+    <rect width="111" height="111" fill="#f8fafc" stroke="#b8c7d6"/>
+    <rect x="1.0" y="80" width="20.2" height="31" fill="#92b9de"/>
+    <rect x="23.2" y="80" width="20.2" height="31" fill="#92b9de"/>
+    <rect x="45.4" y="80" width="20.2" height="31" fill="#92b9de"/>
+    <rect x="67.6" y="80" width="20.2" height="31" fill="#92b9de"/>
+    <rect x="89.8" y="80" width="20.2" height="31" fill="#92b9de"/>
+  </g>
+  <g transform="translate(300 164)">
+    <rect width="111" height="111" fill="#f8fafc" stroke="#b8c7d6"/>
+    <path d="M0 55.5H111 M55.5 0V111" stroke="#e0e8ef"/>
+    <circle cx="99.9" cy="99.9" r="4" fill="#17639b"/>
+    <circle cx="33.3" cy="71.0" r="4" fill="#17639b"/>
+    <circle cx="11.1" cy="51.1" r="4" fill="#17639b"/>
+    <circle cx="33.3" cy="37.7" r="4" fill="#17639b"/>
+    <circle cx="99.9" cy="11.1" r="4" fill="#17639b"/>
+  </g>
+  <g transform="translate(48 290)">
+    <rect width="111" height="111" fill="#f8fafc" stroke="#b8c7d6"/>
+    <path d="M0 55.5H111 M55.5 0V111" stroke="#e0e8ef"/>
+    <circle cx="11.1" cy="11.1" r="4" fill="#17639b"/>
+    <circle cx="33.3" cy="77.7" r="4" fill="#17639b"/>
+    <circle cx="55.5" cy="99.9" r="4" fill="#17639b"/>
+    <circle cx="77.7" cy="77.7" r="4" fill="#17639b"/>
+    <circle cx="99.9" cy="11.1" r="4" fill="#17639b"/>
+  </g>
+  <g transform="translate(174 290)">
+    <rect width="111" height="111" fill="#f8fafc" stroke="#b8c7d6"/>
+    <path d="M0 55.5H111 M55.5 0V111" stroke="#e0e8ef"/>
+    <circle cx="11.1" cy="11.1" r="4" fill="#17639b"/>
+    <circle cx="40.0" cy="77.7" r="4" fill="#17639b"/>
+    <circle cx="59.9" cy="99.9" r="4" fill="#17639b"/>
+    <circle cx="73.3" cy="77.7" r="4" fill="#17639b"/>
+    <circle cx="99.9" cy="11.1" r="4" fill="#17639b"/>
+  </g>
+  <g transform="translate(300 290)">
+    <rect width="111" height="111" fill="#f8fafc" stroke="#b8c7d6"/>
+    <rect x="1.0" y="80" width="20.2" height="31" fill="#92b9de"/>
+    <rect x="23.2" y="49" width="20.2" height="62" fill="#92b9de"/>
+    <rect x="89.8" y="49" width="20.2" height="62" fill="#92b9de"/>
+  </g>
+</svg>

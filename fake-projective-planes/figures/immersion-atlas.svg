@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" role="img" aria-labelledby="title desc">
+  <title id="title">浸入的坐标图册</title>
+  <desc id="desc">上排对照仿射直线、去点开子概形和由方程定义的闭点。下排展示平方映射的两个局部坐标图通向同一个目标坐标图。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#42617d"/>
+    </marker>
+  </defs>
+  <rect width="760" height="410" rx="14" fill="#fff"/>
+  <g fill="#eef5fb" stroke="#829cb3" stroke-width="1.5">
+    <rect x="30" y="53" width="195" height="100" rx="12"/>
+    <rect x="283" y="53" width="194" height="100" rx="12"/>
+    <rect x="535" y="53" width="195" height="100" rx="12"/>
+    <rect x="30" y="236" width="195" height="60" rx="12"/>
+    <rect x="30" y="323" width="195" height="60" rx="12"/>
+    <rect x="535" y="277" width="195" height="66" rx="12"/>
+  </g>
+  <g stroke="#42617d" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M225 103H277"/>
+    <path d="M535 103H483"/>
+    <path d="M225 266C346 266 402 297 529 297"/>
+    <path d="M225 353C346 353 402 325 529 325"/>
+  </g>
+  <g text-anchor="middle" font-family="sans-serif" font-size="16" fill="#172b42">
+    <text x="380" y="32" font-size="20">仿射坐标图与子概形</text>
+    <text x="127" y="82">开坐标图 D(t)</text><text x="127" y="132">ℂ[t, t⁻¹]</text>
+    <text x="380" y="82">仿射直线</text><text x="380" y="132">ℂ[t]</text>
+    <text x="632" y="82">闭子概形 V(t)</text><text x="632" y="132">ℂ[t]/(t)</text>
+    <text x="380" y="209" font-size="20">平方映射的局部坐标图</text>
+    <text x="127" y="260">中心 z = 1</text><text x="127" y="282">局部坐标 u = z − 1</text>
+    <text x="127" y="347">中心 z = −1</text><text x="127" y="369">局部坐标 u = z + 1</text>
+    <text x="632" y="305">中心 w = 1</text><text x="632" y="328">局部坐标 v = w − 1</text>
+    <text x="376" y="266">v = 2u + u²</text>
+    <text x="376" y="361">v = −2u + u²</text>
+  </g>
+  <g stroke="#146e70" stroke-width="2">
+    <path d="M87 102h31m18 0h31M340 102h80"/>
+    <circle cx="127" cy="102" r="5" fill="none"/>
+    <circle cx="380" cy="102" r="5" fill="#146e70"/>
+    <circle cx="632" cy="102" r="5" fill="#146e70"/>
+  </g>
+</svg>
