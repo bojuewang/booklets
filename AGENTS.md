@@ -12,4 +12,10 @@
 - 英文术语、关键词、缩写和字段名使用 Markdown 行内代码格式，例如 `distance correlation`、`dcor` 和 `rank_ic`。
 - 中文术语和关键词使用直角引号，例如「距离相关」和「参数估计」。
 - 中英文并列时，写作「距离相关」（`distance correlation`，`dcor`）。
-- 数学公式沿用 LaTeX 记号，例如 `$\operatorname{dcor}(U,V)$`。
+
+## 数学环境
+
+- 数学公式沿用 LaTeX 记号。
+- 独立公式使用 `\[` 和 `\]` 定界，起止定界符各占一行。
+- 行内公式使用单个美元符号 `$` 定界，例如 `$\operatorname{dcor}(U,V)$`。
+- 禁止使用带 `math` 标记的围栏代码块书写公式。
