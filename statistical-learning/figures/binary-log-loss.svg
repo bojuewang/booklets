@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" role="img" aria-labelledby="title desc">
   <title id="title">二分类对数损失</title>
-  <desc id="desc">蓝色实线表示真实标签为 1，损失随预测概率增大而下降。橙色虚线表示真实标签为 0，损失随预测概率增大而上升。两条曲线在预测概率为 0.5 时相交。</desc>
+  <desc id="desc">蓝色实线表示真实标签为 1, 损失随预测概率增大而下降. 橙色虚线表示真实标签为 0, 损失随预测概率增大而上升. 两条曲线在预测概率为 0.5 时相交.</desc>
   <style>text{font-family:system-ui,'Microsoft YaHei',sans-serif;fill:#24384a;font-size:14px}.grid{stroke:#e0e7ed;stroke-width:1}.axis{stroke:#526674;stroke-width:1.3}.one{stroke:#166d9c}.zero{stroke:#a34c27;stroke-dasharray:7 5}.curve{fill:none;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}</style>
   <rect width="720" height="380" fill="#fff"/>
-  <path d="M148 25h27" class="curve one"/><text x="183" y="30">真实标签 y = 1：−log(p̂)</text>
-  <path d="M407 25h27" class="curve zero"/><text x="442" y="30">真实标签 y = 0：−log(1 − p̂)</text>
+  <path d="M148 25h27" class="curve one"/><text x="183" y="30">真实标签 y = 1: −log(p̂)</text>
+  <path d="M407 25h27" class="curve zero"/><text x="442" y="30">真实标签 y = 0: −log(1 − p̂)</text>
   <path class="grid" d="M88 308H654"/><text x="76" y="313" text-anchor="end">0</text>
   <path class="grid" d="M88 245H654"/><text x="76" y="250" text-anchor="end">1</text>
   <path class="grid" d="M88 182H654"/><text x="76" y="187" text-anchor="end">2</text>

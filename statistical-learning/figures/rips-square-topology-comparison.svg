@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="870" height="265" viewBox="0 0 870 265" role="img" aria-labelledby="title desc">
-<title id="title">实心正方形、四面体表面与实心四面体</title>
-<desc id="desc">左图是两个三角形拼成的平面方形。中图的四面体有四个三角面，橙色空心标记表示内部点不属于表面。右图的橙色实心标记表示同一内部点属于实心四面体。</desc>
+<title id="title">实心正方形, 四面体表面与实心四面体</title>
+<desc id="desc">左图是两个三角形拼成的平面方形. 中图的四面体有四个三角面, 橙色空心标记表示内部点不属于表面. 右图的橙色实心标记表示同一内部点属于实心四面体.</desc>
 <style>text{font-family:system-ui,'Microsoft YaHei',sans-serif;text-anchor:middle;fill:#18364d}.head{font-size:21px;font-weight:600}.note{font-size:16px}.edge{stroke:#2c5c76;stroke-width:2;stroke-linejoin:round}</style>
 <rect width="870" height="265" fill="#fff"/>
 <g>

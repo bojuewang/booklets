@@ -86,9 +86,9 @@
     <div class="layout" id="viewer" hidden>
       <figure class="plot">
         <canvas id="surface" tabindex="0"
-          aria-label="道路高程三维图，方向键旋转，正负号缩放，Home 键复位"
+          aria-label="道路高程三维图, 方向键旋转, 正负号缩放, Home 键复位"
           aria-describedby="plot-hint">
-          本图需要浏览器支持 Canvas。
+          本图需要浏览器支持 Canvas.
         </canvas>
         <figcaption>
           <div class="legend" aria-label="两种路面使用同一高程色标">
@@ -96,7 +96,7 @@
             <div class="legend-bar" id="legendBar"></div>
             <small id="maxHeight"></small>
           </div>
-          <small class="hint" id="plot-hint">拖动旋转，滚轮缩放。可点选路面，也可用右侧滑块定位。青线沿道路方向，橙线沿横断面。</small>
+          <small class="hint" id="plot-hint">拖动旋转, 滚轮缩放. 可点选路面, 也可用右侧滑块定位. 青线沿道路方向, 橙线沿横断面.</small>
         </figcaption>
       </figure>
       <section class="controls" aria-label="模型和取样控制">
@@ -126,16 +126,16 @@
           <input type="range" id="across" min="0" step="1">
         </label>
         <dl class="readout" aria-live="polite">
-          <div><dt>水平坐标 X，Y</dt><dd id="physical"></dd></div>
+          <div><dt>水平坐标 X, Y</dt><dd id="physical"></dd></div>
           <div><dt>高程 H</dt><dd id="height"></dd></div>
           <div><dt class="tangent">沿道路的坡度</dt><dd id="longSlope"></dd></div>
           <div><dt class="across">横穿道路的坡度</dt><dd id="crossSlope"></dd></div>
         </dl>
         <p class="note" id="coordinateHint"></p>
-        <p class="note">竖向夸张只改变绘图比例。取样值使用实际高程，坡度为沿正方向每米水平距离的高程变化率。路面与偏导由 Wolfram Engine 计算。</p>
+        <p class="note">竖向夸张只改变绘图比例. 取样值使用实际高程, 坡度为沿正方向每米水平距离的高程变化率. 路面与偏导由 Wolfram Engine 计算.</p>
       </section>
     </div>
-    <noscript>请启用 JavaScript 以旋转和取样三维图。</noscript>
+    <noscript>请启用 JavaScript 以旋转和取样三维图.</noscript>
   </main>
   <script src="road-surfaces-data.js"></script>
   <script>
@@ -147,7 +147,7 @@
       if (!models?.cartesian || !models?.polar || !ctx) {
         const error = get('error');
         error.hidden = false;
-        error.textContent = '未能加载三维模型。请确认浏览器支持 Canvas，并把页面与 road-surfaces-data.js 放在同一目录。';
+        error.textContent = '未能加载三维模型. 请确认浏览器支持 Canvas, 并把页面与 road-surfaces-data.js 放在同一目录.';
         return;
       }
 
@@ -195,7 +195,7 @@
         along.setAttribute('aria-valuetext', first);
         across.setAttribute('aria-valuetext', second);
         vertical.setAttribute('aria-valuetext', vertical.value + ' 倍');
-        get('physical').textContent = value.slice(0, 2).map(coordinateUnit.format).join('，') + ' m';
+        get('physical').textContent = value.slice(0, 2).map(coordinateUnit.format).join(', ') + ' m';
         get('height').textContent = heightUnit.format(value[2]) + ' m';
         get('longSlope').textContent = slope(value[3]);
         get('crossSlope').textContent = slope(value[4]);
@@ -212,8 +212,8 @@
         get('alongLabel').textContent = '沿道路 ' + road.alongName;
         get('acrossLabel').textContent = '横穿道路 ' + road.acrossName;
         get('coordinateHint').textContent = isPolar
-          ? '沿弧线是 θ 增大的方向，径向是 ρ 增大的方向。沿弧坡度等于高度对 θ 的偏导除以 ρ。'
-          : '两项坡度分别是 H 对 X、Y 的偏导，均沿坐标增大的方向。';
+          ? '沿弧线是 θ 增大的方向, 径向是 ρ 增大的方向. 沿弧坡度等于高度对 θ 的偏导除以 ρ.'
+          : '两项坡度分别是 H 对 X, Y 的偏导, 均沿坐标增大的方向.';
         const points = road.samples.flat();
         const xs = points.map(point => point[0]);
         const ys = points.map(point => point[1]);

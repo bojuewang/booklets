@@ -2,7 +2,7 @@
 <title>函数类与局部展开的包含关系</title>
 <rect width="800" height="530" rx="12" fill="#f8fafc"/>
 <g font-family="system-ui, Microsoft YaHei, sans-serif" fill="#0f172a">
-<defs><marker id="end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs><text x="23" y="35" font-size="24" text-anchor="start" fill="#0f172a">函数类与局部展开的包含关系</text><text x="23" y="65" font-size="15" text-anchor="start" fill="#0f172a">箭头从较小的类指向较大的类。</text><path d="M125 404L125 371" stroke="#475569" fill="none" marker-end="url(#end)"/>
+<defs><marker id="end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs><text x="23" y="35" font-size="24" text-anchor="start" fill="#0f172a">函数类与局部展开的包含关系</text><text x="23" y="65" font-size="15" text-anchor="start" fill="#0f172a">箭头从较小的类指向较大的类.</text><path d="M125 404L125 371" stroke="#475569" fill="none" marker-end="url(#end)"/>
 <path d="M214.73684210526318 404L310.2631578947368 371" stroke="#475569" fill="none" marker-end="url(#end)"/>
 <path d="M221 418.41818181818184L579 356.58181818181816" stroke="#475569" fill="none" marker-end="url(#end)"/>
 <path d="M125 309L125 268" stroke="#475569" fill="none" marker-end="url(#end)"/>
@@ -21,6 +21,6 @@
 <rect x="579" y="206" width="192" height="62" rx="9" fill="#ccfbf1"/><text x="675" y="234" font-size="17" text-anchor="middle" fill="#0f172a">k((x))</text><text x="675" y="256" font-size="14" text-anchor="middle" fill="#0f172a">形式洛朗级数</text>
 <rect x="579" y="94" width="192" height="62" rx="9" fill="#ccfbf1"/><text x="675" y="122" font-size="17" text-anchor="middle" fill="#0f172a">⋃ k((x¹⁄ᵐ))</text><text x="675" y="144" font-size="14" text-anchor="middle" fill="#0f172a">Puiseux 级数</text>
 <rect x="29" y="206" width="192" height="62" rx="9" fill="#ede9fe"/><text x="125" y="234" font-size="17" text-anchor="middle" fill="#0f172a">k(x)</text><text x="125" y="256" font-size="14" text-anchor="middle" fill="#0f172a">有理函数</text>
-<rect x="29" y="94" width="192" height="62" rx="9" fill="#ede9fe"/><text x="125" y="122" font-size="17" text-anchor="middle" fill="#0f172a">代数 Puiseux 展开</text><text x="125" y="144" font-size="14" text-anchor="middle" fill="#0f172a">代数函数的局部表示</text><text x="23" y="503" font-size="15" text-anchor="start" fill="#0f172a">取 k = ℂ。代数 Puiseux 展开指在 k(x) 上代数的 Puiseux 级数。</text>
+<rect x="29" y="94" width="192" height="62" rx="9" fill="#ede9fe"/><text x="125" y="122" font-size="17" text-anchor="middle" fill="#0f172a">代数 Puiseux 展开</text><text x="125" y="144" font-size="14" text-anchor="middle" fill="#0f172a">代数函数的局部表示</text><text x="23" y="503" font-size="15" text-anchor="start" fill="#0f172a">取 k = ℂ. 代数 Puiseux 展开指在 k(x) 上代数的 Puiseux 级数.</text>
 </g>
 </svg>

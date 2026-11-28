@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="494" viewBox="0 0 780 494" role="img" aria-labelledby="title desc">
 <title id="title">四类损失与惩罚函数的同尺度对照</title>
-<desc id="desc">四格分别展示 L1、L2 平方、elastic net 和 huber。Huber 格中的点线是 L2 平方参照，竖线标出负一和一的拼接位置。</desc>
+<desc id="desc">四格分别展示 L1, L2 平方, elastic net 和 huber. Huber 格中的点线是 L2 平方参照, 竖线标出负一和一的拼接位置.</desc>
 <style>text{font:13px system-ui,'Microsoft YaHei',sans-serif;fill:#21384b}.title{font-size:20px;font-weight:650}.detail{font-size:13px;fill:#43586d}.grid{stroke:#dce4ec}.axis{stroke:#607286;fill:none}.curve{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style>
 <rect width="780" height="494" fill="#fff"/>
 <g transform="translate(12 8)">

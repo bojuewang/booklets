@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="250" viewBox="0 0 780 250" role="img" aria-labelledby="title desc">
   <title id="title">曲线及其横截面上的除子重数</title>
-  <desc id="desc">三个局部坐标图中，蓝线是同一条曲线 u 等于零，橙色虚线是横截面 v 等于零。横截面上的方程分别是 u 的二次、三次和五次方。</desc>
+  <desc id="desc">三个局部坐标图中, 蓝线是同一条曲线 u 等于零, 橙色虚线是横截面 v 等于零. 横截面上的方程分别是 u 的二次, 三次和五次方.</desc>
   <defs>
     <g id="chart">
       <path d="M20 97L72 18H216L164 97Z" fill="#edf5fb" stroke="#829cb3" stroke-width="1.5"/>
@@ -19,7 +19,7 @@
       <text x="132" y="170">横截面方程 u² = 0</text><text x="392" y="170">横截面方程 u³ = 0</text><text x="652" y="170">横截面方程 u⁵ = 0</text>
       <text x="132" y="196">生成元 1/u²</text><text x="392" y="196">生成元 1/u³</text><text x="652" y="196">生成元 1/u⁵</text>
       <text x="262" y="108" font-size="24">+</text><text x="522" y="108" font-size="24">=</text>
-      <text x="390" y="229">蓝线为曲线 u = 0，橙色虚线为横截面 v = 0</text>
+      <text x="390" y="229">蓝线为曲线 u = 0, 橙色虚线为横截面 v = 0</text>
     </g>
   </g>
 </svg>

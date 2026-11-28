@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" role="img" aria-labelledby="title desc">
   <title id="title">浸入的坐标图册</title>
-  <desc id="desc">上排对照仿射直线、去点开子概形和由方程定义的闭点。下排展示平方映射的两个局部坐标图通向同一个目标坐标图。</desc>
+  <desc id="desc">上排对照仿射直线, 去点开子概形和由方程定义的闭点. 下排展示平方映射的两个局部坐标图通向同一个目标坐标图.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M0 0L8 4L0 8Z" fill="#42617d"/>

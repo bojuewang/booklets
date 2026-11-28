@@ -20,11 +20,11 @@
       <circle cx="139" cy="252" r="4"/><circle cx="339" cy="252" r="4"/>
     </g>
     <text x="113" y="201">L</text><text x="352" y="201">R</text><text x="239" y="159" fill="#a84927">f</text>
-    <text x="485" y="108">橙色：用 L、R 的水面高差</text>
-    <text x="485" y="133">计算界面的纵向坡度。</text>
-    <text x="485" y="184">青色：由上下相邻面重建</text>
-    <text x="485" y="209">界面的横向坡度。</text>
-    <text x="485" y="263">两个坡度共同决定 D<tspan baseline-shift="sub" font-size="12">f</tspan>。</text>
-    <text x="55" y="318">纵向 ξ 向右，横向 η 沿列方向</text>
+    <text x="485" y="108">橙色: 用 L, R 的水面高差</text>
+    <text x="485" y="133">计算界面的纵向坡度.</text>
+    <text x="485" y="184">青色: 由上下相邻面重建</text>
+    <text x="485" y="209">界面的横向坡度.</text>
+    <text x="485" y="263">两个坡度共同决定 D<tspan baseline-shift="sub" font-size="12">f</tspan>.</text>
+    <text x="55" y="318">纵向 ξ 向右, 横向 η 沿列方向</text>
   </g>
 </svg>

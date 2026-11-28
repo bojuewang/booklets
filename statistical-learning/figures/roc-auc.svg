@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 350" role="img" aria-labelledby="title desc">
   <title id="title">ROC 曲线与 AUC</title>
-  <desc id="desc">蓝色阶梯线表示从高到低扫描阈值得到的 ROC 曲线，浅蓝区域的面积为 13/16。虚线是 AUC 为 0.5 的对角线基准。</desc>
+  <desc id="desc">蓝色阶梯线表示从高到低扫描阈值得到的 ROC 曲线, 浅蓝区域的面积为 13/16. 虚线是 AUC 为 0.5 的对角线基准.</desc>
   <rect width="540" height="350" fill="#fff"/>
   <g fill="none" stroke="#dbe4ee" stroke-width="1">
     <path d="M72 90H392 M72 150H392 M72 210H392 M152 30V270 M232 30V270 M312 30V270"/>
@@ -17,8 +17,8 @@
     <g text-anchor="middle">
       <text x="72" y="294">0</text><text x="152" y="294">0.25</text><text x="232" y="294">0.50</text>
       <text x="312" y="294">0.75</text><text x="392" y="294">1</text>
-      <text x="232" y="326">假阳性率（FPR）</text>
-      <text transform="translate(17 150) rotate(-90)">召回率（TPR）</text>
+      <text x="232" y="326">假阳性率 (FPR)</text>
+      <text transform="translate(17 150) rotate(-90)">召回率 (TPR)</text>
     </g>
     <text x="415" y="57" fill="#075a9c" font-weight="600">ROC 曲线</text>
     <text x="415" y="78">AUC = 0.8125</text>

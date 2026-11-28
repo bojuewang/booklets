@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 285" role="img" aria-labelledby="title desc">
   <title id="title">双线性曲面与截面</title>
-  <desc id="desc">左图为 f(x₁,x₂)=x₁x₂ 的网格曲面。右图为 x₂ 等于负一、零、正一时的三条直线，斜率分别为负一、零、正一。</desc>
+  <desc id="desc">左图为 f(x₁,x₂)=x₁x₂ 的网格曲面. 右图为 x₂ 等于负一, 零, 正一时的三条直线, 斜率分别为负一, 零, 正一.</desc>
   <rect width="650" height="285" fill="#fff"/>
   <g fill="none">
     <path d="M48 85 L136 143" stroke="#c4d1dd" stroke-width="1"/>

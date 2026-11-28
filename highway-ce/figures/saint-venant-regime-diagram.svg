@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 502" role="img" aria-labelledby="title desc">
   <title id="title">浅水模型的量级比较与长波扩散系数</title>
-  <desc id="desc">左图为水深梯度与对流惯性的无量纲量级。对数坐标中的横竖参考线分别标出两者与床坡量级相等，虚线表示两者彼此相等。右图为归一化的长波扩散系数，它在弗劳德数等于 1 时为 5/9，在 3/2 时为零。</desc>
+  <desc id="desc">左图为水深梯度与对流惯性的无量纲量级. 对数坐标中的横竖参考线分别标出两者与床坡量级相等, 虚线表示两者彼此相等. 右图为归一化的长波扩散系数, 它在弗劳德数等于 1 时为 5/9, 在 3/2 时为零.</desc>
   <defs>
     <clipPath id="long-wave-plot">
       <rect x="724" y="134" width="438" height="239"/>
@@ -81,6 +81,6 @@
       <text x="1113.33" y="399">2</text>
       <text x="943" y="442" font-size="17">弗劳德数 Fr</text>
     </g>
-    <text x="658" y="468" font-size="14" fill="#526362">Fr = 1 标出临界流，Fr = 1.5 标出系数换号</text>
+    <text x="658" y="468" font-size="14" fill="#526362">Fr = 1 标出临界流, Fr = 1.5 标出系数换号</text>
   </g>
 </svg>

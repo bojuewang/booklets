@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 425" role="img" aria-labelledby="title desc">
   <title id="title">三维样本的散点图矩阵</title>
-  <desc id="desc">每列对应横轴特征，每行对应纵轴特征。对角线为直方图，其余格为坐标投影。第一与第二特征近似线性，第一与第三特征呈抛物线关系。</desc>
+  <desc id="desc">每列对应横轴特征, 每行对应纵轴特征. 对角线为直方图, 其余格为坐标投影. 第一与第二特征近似线性, 第一与第三特征呈抛物线关系.</desc>
   <rect width="442" height="425" fill="#fff"/>
   <g font-family="system-ui, sans-serif" font-size="15" fill="#253950" text-anchor="middle">
     <text x="103.5" y="25">x1</text>

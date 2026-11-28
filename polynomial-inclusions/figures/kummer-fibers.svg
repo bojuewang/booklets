@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 382" role="img">
 <title>三重库默尔覆盖的复纤维</title>
-<desc>左侧复 t 平面上的三个单位根映到右侧复 x 平面上的一点 1。左侧原点映到右侧原点，原点纤维的重数为三。</desc>
+<desc>左侧复 t 平面上的三个单位根映到右侧复 x 平面上的一点 1. 左侧原点映到右侧原点, 原点纤维的重数为三.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
 <rect width="800" height="382" rx="12" fill="#f8fafc"/>
 <g font-family="system-ui, Microsoft YaHei, sans-serif" fill="#0f172a" font-size="16">
@@ -19,7 +19,7 @@
 <text x="205" y="215">0</text><text x="689" y="179">1</text><text x="613" y="215">0</text>
 <path d="M351 191H447" stroke="#475569" marker-end="url(#arrow)"/>
 <text x="399" y="175" text-anchor="middle">t ↦ t³</text>
-<text x="24" y="324" fill="#1d4ed8">x = 1：纤维为 1、ζ、ζ²，其中 ζ = exp(2πi/3)</text>
-<text x="24" y="354" fill="#92400e">x = 0：纤维只有一个几何点，重数为 3</text>
+<text x="24" y="324" fill="#1d4ed8">x = 1: 纤维为 1, ζ, ζ², 其中 ζ = exp(2πi/3)</text>
+<text x="24" y="354" fill="#92400e">x = 0: 纤维只有一个几何点, 重数为 3</text>
 </g>
 </svg>

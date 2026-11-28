@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" role="img" aria-labelledby="title desc">
-  <title id="title">超高过渡、汇流路径与水深</title>
-  <desc id="desc">横断面从向外倾斜变为水平再向内倾斜。俯视图示意潜在积水与流向。局部剖面标出降雨、路面、水面和水深。</desc>
+  <title id="title">超高过渡, 汇流路径与水深</title>
+  <desc id="desc">横断面从向外倾斜变为水平再向内倾斜. 俯视图示意潜在积水与流向. 局部剖面标出降雨, 路面, 水面和水深.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M0 0L8 4L0 8Z" fill="#146887"/>
