@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.0\
-**Last Updated:** 2026-11-28 18:17:44
+**Version:** 1.0.2\
+**Last Updated:** 2026-11-28 18:52:14
 
 # Booklets
 
@@ -9,7 +9,7 @@
 - [Statistical Learning](statistical-learning/booklet.md) (已有正文) | [阅读指南](statistical-learning/reading-guide.md)
 - [Algebraic Geometry](algebraic-geometry/booklet.md) (已有正文)
 - [Fake Projective Planes](fake-projective-planes/booklet.md) (已有正文)
-- [Programming](programming/booklet.md) (提纲) | [阅读记录](programming/reading-notes.md)
+- [Programming](programming/booklet.md) (提纲) | [阅读指南](programming/reading-guide.md)
 - [Terminal Benchmarks with Harbor](terminal-benchmarks-with-harbor/booklet.md) (提纲)
 - [Numerical PDEs](numerical-pdes/booklet.md) (提纲)
 - [Computational Topology](computational-topology/booklet.md) (提纲)

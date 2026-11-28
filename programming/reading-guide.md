@@ -1,10 +1,16 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.0\
-**Last Updated:** 2026-11-28 18:17:28
+**Version:** 1.0.2\
+**Last Updated:** 2026-11-28 18:52:14
 
-# Programming 阅读记录
+# Programming 阅读指南
 
-## Seven Sketches in Compositionality: An Invitation to Applied Category Theory
+[阅读手册](booklet.md)
+
+手册目前为提纲, 包括 `Python` 语言基础, 数据结构与算法, 测试和计算复现.
+
+## 延伸阅读
+
+### Seven Sketches in Compositionality: An Invitation to Applied Category Theory
 
 - 作者为 Brendan Fong, David I. Spivak.
 - 版本为 [`arXiv:1803.05316v3`(`PDF`)](https://arxiv.org/pdf/1803.05316v3).

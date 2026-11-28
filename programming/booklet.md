@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.0\
-**Last Updated:** 2026-11-28 18:17:28
+**Version:** 1.0.2\
+**Last Updated:** 2026-11-28 18:52:14
 
 # Programming
 
@@ -13,6 +13,6 @@
 - 用单元测试覆盖边界输入, 用回归测试固定已修复问题的行为.
 - 固定依赖版本和随机种子, 记录输入, 运行命令及预期输出.
 
-## 阅读记录
+## 阅读指南
 
-[查看阅读记录](reading-notes.md)
+[查看阅读指南](reading-guide.md)

@@ -1,8 +1,8 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.0\
-**Last Updated:** 2026-11-28 18:17:28
+**Version:** 1.0.2\
+**Last Updated:** 2026-11-28 18:52:14
 
-# Statistical Learning Booklet
+# Statistical Learning 阅读指南
 
 [阅读手册](booklet.md)
 
