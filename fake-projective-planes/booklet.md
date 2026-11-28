@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
 **Version:** 1.0.0\
-**Last Updated:** 2026-11-28 18:17:28
+**Last Updated:** 2026-11-28 18:22:28
 
 # Fake Projective Planes
 
@@ -26,7 +26,7 @@
 
 有限指数子群 $H\leq\Pi$ 给出连通 "有限无分歧覆盖" $f\colon Y=U(H)\to X$, 次数为 $[\Pi:H]$. 连通有限覆盖的同构类对应于有限指数子群的共轭类. 当 $H\triangleleft\Pi$ 时, $f$ 是 `Galois cover`, 覆盖变换群为 $\Pi/H$. 一般的覆盖变换群是 $N_\Pi(H)/H$, 其中 $N_\Pi(H)$ 是 "正规化子".
 
-记 $K_X$ 和 $K_Y$ 为 "典范除子". 对曲面 $Z$ 上的除子 $D$, 用 $H^i(Z,D)$ 简写除子层的上同调 $H^i(Z,\mathscr{O}_Z(D))$, 并记 $h^i(Z,D)=\dim H^i(Z,D)$. 正规情形下, 由 $K_Y\sim f^*K_X$ 和截面下降, 拉回给出
+记 $K_X$ 和 $K_Y$ 为 "典范除子". 对曲面 $Z$ 上的除子 $D$, 用 $H^i(Z,D)$ 简写除子层的上同调 $H^i(Z,\mathscr{O}_Z(D))$, 并记 $h^i(Z,D)=\dim H^i(Z,D)$. 正规情形下, 由 $K_Y\sim f^{\ast}K_X$ 和截面下降, 拉回给出
 
 $$
 H^0(X,2K_X)\cong H^0(Y,2K_Y)^{\Pi/H}.
@@ -92,16 +92,16 @@ $$
 
 在光滑代数曲面上, 除子可写成有限和 $E=\sum_i n_i C_i$, 其中 $C_i$ 是互不相同的不可约曲线, $n_i$ 是整数. 若每个 $n_i\ge 0$, 就称 $E$ 为 "有效除子" (`effective divisor`), 记作 $E\ge 0$. 例如, $2C_1+C_2$ 是有效除子, $C_1$ 的重数为 $2$. $C_1-C_2$ 的系数有负值.
 
-线丛的非零全局截面在局部平凡化中由正则函数表示. 这些函数沿各不可约曲线的消失阶数给出截面的有效零点除子. 如果截面处处不为零, 得到的是零除子. 因此可将 "完全线性系" 写为 $|D|=\{E\ge 0\mid E\sim D\}$, 其中 $E\sim D$ 表示 "线性等价".
+线丛的非零全局截面在局部平凡化中由正则函数表示. 这些函数沿各不可约曲线的消失阶数给出截面的有效零点除子. 如果截面处处不为零, 得到的是零除子. 因此可将 "完全线性系" 写为 $|D|=\lbrace E\ge 0\mid E\sim D\rbrace$, 其中 $E\sim D$ 表示 "线性等价".
 
 #### 除子对应的线丛与张量积
 
 在光滑复代数曲面 $X$ 上, 除子 $D$ 对应的线丛的截面层记作 $\mathscr{O}_X(D)$. 它在非空开集 $U$ 上的截面可写成有理函数:
 
 $$
-\mathscr{O}_X(D)(U)=\{0\}\cup
-\left\{h\in\mathbb{C}(X)^\times\mid
-\operatorname{div}(h)|_U+D|_U\ge 0\right\}.
+\mathscr{O}_X(D)(U)=\lbrace0\rbrace\cup
+\left\lbrace h\in\mathbb{C}(X)^\times\mid
+\operatorname{div}(h)|_U+D|_U\ge 0\right\rbrace.
 $$
 
 若 $D$ 在一条不可约曲线 $C$ 上的系数为 $a$, 截面沿 $C$ 的阶数就必须至少为 $-a$. 例如, $a=2$ 时允许至多二阶极点, $a=-2$ 时要求至少二阶零点.
@@ -135,14 +135,14 @@ $$
 
 态射 $f\colon X\to Y$ 称为 "浸入" (`immersion`), 如果它可以分解为 $X\xrightarrow{i}U\xrightarrow{j}Y$, 其中 $i$ 是 "闭浸入" (`closed immersion`), $j$ 是 "开浸入" (`open immersion`). 这意味着 $X$ 可视为 $Y$ 的 "局部闭子概形" (`locally closed subscheme`). 在 $U$ 的仿射开集上, 定义 $X$ 的理想给出它的概形结构.
 
-例如, 取 $\mathbb{P}^2_{\mathbb{C}}$ 中的一条直线 $L$ 和一点 $p\in L$. 包含映射 $L\setminus\{p\}\to\mathbb{P}^2_{\mathbb{C}}$ 是浸入, 因为 $L\setminus\{p\}$ 在开子概形 $U=\mathbb{P}^2_{\mathbb{C}}\setminus\{p\}$ 中仍由 $L$ 的线性方程定义.
+例如, 取 $\mathbb{P}^2_{\mathbb{C}}$ 中的一条直线 $L$ 和一点 $p\in L$. 包含映射 $L\setminus\lbrace p\rbrace\to\mathbb{P}^2_{\mathbb{C}}$ 是浸入, 因为 $L\setminus\lbrace p\rbrace$ 在开子概形 $U=\mathbb{P}^2_{\mathbb{C}}\setminus\lbrace p\rbrace$ 中仍由 $L$ 的线性方程定义.
 
 ![直线去掉一点后, 经闭浸入进入去点射影平面, 再经开浸入进入射影平面](figures/locally-closed-immersion.svg)
 
 #### "开浸入" 与 "闭浸入" 的定义
 
 - "开浸入" (`open immersion`) 是通过态射 $f\colon X\to Y$ 将 $X$ 同构到某个开子概形 $(U,\mathscr{O}_Y|_U)$, 其中 $U$ 是 $Y$ 的开子集. 若 $Y=\operatorname{Spec} A$, 基本开集 $D(g)$ 给出例子 $\operatorname{Spec} A_g\hookrightarrow\operatorname{Spec} A$, 其中 $A_g$ 是将 $g$ 变成可逆元所得的 "局部化" (`localization`).
-- "闭浸入" (`closed immersion`) 要求 $f$ 在底层拓扑空间上给出 $X$ 到 $Y$ 的某个闭子集的同胚, 且自然层态射 $\mathscr{O}_Y\to f_*\mathscr{O}_X$ 是满射. 它的核是定义该闭子概形的 "理想层" (`ideal sheaf`). 若 $Y=\operatorname{Spec} A$, 每个闭浸入都可写为 $\operatorname{Spec}(A/\mathfrak{a})\hookrightarrow\operatorname{Spec} A$.
+- "闭浸入" (`closed immersion`) 要求 $f$ 在底层拓扑空间上给出 $X$ 到 $Y$ 的某个闭子集的同胚, 且自然层态射 $\mathscr{O}_Y\to f_{\ast}\mathscr{O}_X$ 是满射. 它的核是定义该闭子概形的 "理想层" (`ideal sheaf`). 若 $Y=\operatorname{Spec} A$, 每个闭浸入都可写为 $\operatorname{Spec}(A/\mathfrak{a})\hookrightarrow\operatorname{Spec} A$.
 
 对坐标环取谱时, 空间上的箭头与环同态的方向相反.
 
@@ -152,7 +152,7 @@ $$
 
 #### "概形态射" 与 "流形态射"
 
-"概形态射" (`scheme morphism`) 是 "局部环化空间" (`locally ringed space`) 的态射. 它由连续映射 $f\colon X\to Y$ 和 "结构层" (`structure sheaf`) 的层态射 $f^\#\colon\mathscr{O}_Y\to f_*\mathscr{O}_X$ 组成. 对每个 $x\in X$, 诱导的茎映射
+"概形态射" (`scheme morphism`) 是 "局部环化空间" (`locally ringed space`) 的态射. 它由连续映射 $f\colon X\to Y$ 和 "结构层" (`structure sheaf`) 的层态射 $f^\#\colon\mathscr{O}_Y\to f_{\ast}\mathscr{O}_X$ 组成. 对每个 $x\in X$, 诱导的茎映射
 
 $$
 f_x^\#\colon\mathscr{O}_{Y,f(x)}\longrightarrow\mathscr{O}_{X,x}
@@ -176,7 +176,7 @@ $$
 
 在代数几何中, "浸入" 已经把源概形同构到目标中的一个局部闭子概形, 因此在点上是单射, 并保留像的概形结构. 单独使用 "嵌入" (`embedding`) 时, 具体含义取决于上下文. "闭嵌入" (`closed embedding`) 指闭浸入. "射影嵌入" (`projective embedding`) 是到射影空间的闭浸入, 其像在整个目标射影空间中闭.
 
-回到射影平面中的直线, $L\setminus\{p\}\hookrightarrow\mathbb{P}^2_{\mathbb{C}}$ 是浸入, 其像的闭包是整条直线 $L$. 整条直线的包含映射 $L\hookrightarrow\mathbb{P}^2_{\mathbb{C}}$ 是射影嵌入, 由一个齐次线性方程定义.
+回到射影平面中的直线, $L\setminus\lbrace p\rbrace\hookrightarrow\mathbb{P}^2_{\mathbb{C}}$ 是浸入, 其像的闭包是整条直线 $L$. 整条直线的包含映射 $L\hookrightarrow\mathbb{P}^2_{\mathbb{C}}$ 是射影嵌入, 由一个齐次线性方程定义.
 
 #### 多重典范映射的嵌入判据
 
@@ -198,10 +198,10 @@ $$
 
 $$
 d(s_1/s_0)_x,\ldots,d(s_N/s_0)_x
-\quad\text{张成}\quad T_x^*X.
+\quad\text{张成}\quad T_x^{\ast}X.
 $$
 
-由于 $X$ 是光滑曲面, $T_x^*X$ 为二维. 因此在每个点找到两个线性无关的截面比值微分即可验证切向量分离. 点分离须另行检查. 前面的平方映射处处满足切空间条件, 但 $1$ 和 $-1$ 映到同一点.
+由于 $X$ 是光滑曲面, $T_x^{\ast}X$ 为二维. 因此在每个点找到两个线性无关的截面比值微分即可验证切向量分离. 点分离须另行检查. 前面的平方映射处处满足切空间条件, 但 $1$ 和 $-1$ 映到同一点.
 
 ### 不规则度与规则曲面
 
@@ -288,7 +288,7 @@ $$
 
 ### 两个显式模型的系数矩阵
 
-取 Borisov 与 Lihn 所研究的 `Keum` 假射影平面 $(a=7,p=2,\{7\},D_3 2_7)$. 它有两个显式嵌入. 一个取 "超平面除子" $L=2K_X$, 另一个取 $L=5H$, 其中 $H$ 是满足 $K_X\sim 3H$ 的除子, 故 $H^2=K_X^2/9=1$. 两个模型都由 $|L|$ 给出. [Borisov 与 Lihn 的构造](https://arxiv.org/abs/2301.09155)
+取 Borisov 与 Lihn 所研究的 `Keum` 假射影平面 $(a=7,p=2,\lbrace7\rbrace,D_3 2_7)$. 它有两个显式嵌入. 一个取 "超平面除子" $L=2K_X$, 另一个取 $L=5H$, 其中 $H$ 是满足 $K_X\sim 3H$ 的除子, 故 $H^2=K_X^2/9=1$. 两个模型都由 $|L|$ 给出. [Borisov 与 Lihn 的构造](https://arxiv.org/abs/2301.09155)
 
 将每条 $d$ 次齐次方程按固定顺序展开成单项式, 系数排成一行. 每列对应一个单项式, 每行对应一条显式方程. 对一般的超平面除子 $L$, 只要 $dL-K_X$ 充足, `Kodaira vanishing theorem` 和曲面的 `Riemann–Roch theorem` 便给出 $h^0(X,dL)=1+\tfrac12(dL)\cdot(dL-K_X)$. 两个模型在 $d=1$ 以及下表的方程次数都满足此条件.
 
@@ -491,7 +491,7 @@ $$
 
 $$
 \operatorname{Can}_k(B)=
-\min_{\prec}\left\{\operatorname{RREF}_k(BC_3(T))\mid T\in\operatorname{GL}_{10}(k)\right\}.
+\min_{\prec}\left\lbrace\operatorname{RREF}_k(BC_3(T))\mid T\in\operatorname{GL}_{10}(k)\right\rbrace.
 $$
 
 **系数编码与候选次序.** 令 $\theta$ 为 $u$ 在 $k$ 中的剩余类, $d=\deg f$. 在固定的幂基 $1,\theta,\ldots,\theta^{d-1}$ 下, 每个系数 $a$ 唯一写作
@@ -533,7 +533,7 @@ $$
 固定完全双典范 $k$-模型, 参考矩阵 $A_{\mathrm{ref}}$ 和 $220$ 列的单项式顺序. 设 $k=\mathbb{Q}(r)$, $r^2=-7$, 并固定系数环 $S=\mathbb{Z}[r]$. 在每组允许的 $k$-射影坐标中, 令 $W=I(X)_3$ 为相应的三次关系空间, 并令 $L=W\cap S^{220}$. 合法矩阵 $A$ 的 $84$ 行须构成 $L$ 的一组 $S$-基. 写 $A=A_0+rA_1$, 其中 $A_0,A_1$ 为整数矩阵, 定义
 
 $$
-\operatorname{cost}(A)=\|A_0\|_F^2+\|A_1\|_F^2.
+\operatorname{cost}(A)=\lVert A_0\rVert_F^2+\lVert A_1\rVert_F^2.
 $$
 
 这里成本是按固定基 $(1,r)$ 展开的所有整数系数的平方和. 允许在全部 $k$-射影坐标和全部合法格基中优化. $S$ 是 $k$ 的一个非极大整环阶, 不能仅凭 $\dim_k W=84$ 就断言 $L$ 有 $84$ 元 $S$-基. 原定义须以至少存在一个合法矩阵为前提, 可以随题提供一个已核验的合法样例. 若希望每组坐标都可参选, 可改用底层整数格的 $168$ 元 $\mathbb Z$-基, 并另行声明输出为 $168$ 行及相应的计分规则.
@@ -558,7 +558,7 @@ $$
 $$
 B=UA_{\mathrm{ref}}C_3(T),
 \qquad
-\|B_0\|_F^2+\|B_1\|_F^2\le M.
+\lVert B_0\rVert_F^2+\lVert B_1\rVert_F^2\le M.
 $$
 
 此外, $B$ 的行须构成 $\operatorname{row}_k(B)\cap\mathbb{Z}[r]^{220}$ 的一组 $\mathbb{Z}[r]$-基. 满足矩阵等式, 可逆性, 成本阈值和格基条件的输出即可通过.

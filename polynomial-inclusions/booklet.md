@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
 **Version:** 1.0.0\
-**Last Updated:** 2026-11-28 18:17:28
+**Last Updated:** 2026-11-28 18:22:28
 
 # 多项式夹杂
 
@@ -126,11 +126,11 @@ P(x,U_\Omega(x))=0\quad(x\in\Omega),\qquad
 0\ne P\in\mathbb R[x_1,x_2,x_3,z].
 $$
 
-这个条件包含多项式势情形 (取 $P=z-u(x)$). 若势写作有理式, 则需在分母非零处核对表达式, 并验证它在整个夹杂内部延拓为同一个光滑分支. "边界包含于实代数超曲面" 则是另一个条件, 写作 $\partial\Omega\subseteq\{F=0\}$, 其中 $F$ 为非零实多项式. 研究时可同时施加这两个条件.
+这个条件包含多项式势情形 (取 $P=z-u(x)$). 若势写作有理式, 则需在分母非零处核对表达式, 并验证它在整个夹杂内部延拓为同一个光滑分支. "边界包含于实代数超曲面" 则是另一个条件, 写作 $\partial\Omega\subseteq\lbrace F=0\rbrace$, 其中 $F$ 为非零实多项式. 研究时可同时施加这两个条件.
 
 ### 球壳的显式解
 
-令 $\Omega=\{x:a<r<b\}$, 其中 $r=|x|$, $0<a<b$. 用半径 $b$ 的实心球的势减去半径 $a$ 的实心球的势, 得到
+令 $\Omega=\lbrace x:a<r<b\rbrace$, 其中 $r=|x|$, $0<a<b$. 用半径 $b$ 的实心球的势减去半径 $a$ 的实心球的势, 得到
 
 $$
 U_\Omega(r)=
@@ -157,7 +157,7 @@ $s$ 是实多项式环中的不可约二次式, 在分式域中具有奇数重�
 
 ## 将内部方程化为整除条件
 
-令 $P$ 为内部势的不可约关系多项式, 可由 $K[z]$ 中的最小多项式清除分母并取本原部分得到. 势的图像落在 $\{P(x,z)=0\}$ 上. 记 $P_i=\partial_{x_i}P$, 并令 $\Delta_x$ 仅作用于 $x$. 在 $P_z(x,u(x))\ne0$ 处, "隐函数定理" (`implicit function theorem`) 给出 $u_i=-P_i/P_z$. 再求导, 求和并代入 $\Delta u=-1$, 得到
+令 $P$ 为内部势的不可约关系多项式, 可由 $K[z]$ 中的最小多项式清除分母并取本原部分得到. 势的图像落在 $\lbrace P(x,z)=0\rbrace$ 上. 记 $P_i=\partial_{x_i}P$, 并令 $\Delta_x$ 仅作用于 $x$. 在 $P_z(x,u(x))\ne0$ 处, "隐函数定理" (`implicit function theorem`) 给出 $u_i=-P_i/P_z$. 再求导, 求和并代入 $\Delta u=-1$, 得到
 
 $$
 Q_P=P_z^2\Delta_xP-2P_z\sum_i P_{iz}P_i+
@@ -181,7 +181,7 @@ $$
 
 对于球壳, 边界由 $(s-a^2)(s-b^2)=0$ 给出, $m=2$, 上面的本原不可约关系给出 $D=6$. 对三次多项式势, 可问在满足 $p=3$ 且具有代数边界的区域中, $d$ 最小是多少. 指定边界是否连通会影响允许参与比较的区域.
 
-在拉普拉斯方程中, 可以提出一个 "狄利克雷问题" (`Dirichlet problem`). 对每个多项式边界数据, 是否存在与其边界值相同的调和多项式? "哈文森–夏皮罗猜想" (`Khavinson–Shapiro conjecture`) 问具有这一性质的有界区域是否只能是椭球. 对满足论文中 "可容许性" 条件的开集, Render 证明该性质等价于存在多项式 $\psi$, 使 $\partial\Omega\subseteq\{\psi=0\}$, 同时 "费舍尔算子" (`Fischer operator`) $q\mapsto\Delta(\psi q)$ 在多项式环上满射. 该性质要求每个多项式边界数据都具有调和多项式延拓.[Render,*A characterization of the Khavinson–Shapiro conjecture via Fischer operators*](https://arxiv.org/abs/1511.01894)
+在拉普拉斯方程中, 可以提出一个 "狄利克雷问题" (`Dirichlet problem`). 对每个多项式边界数据, 是否存在与其边界值相同的调和多项式? "哈文森–夏皮罗猜想" (`Khavinson–Shapiro conjecture`) 问具有这一性质的有界区域是否只能是椭球. 对满足论文中 "可容许性" 条件的开集, Render 证明该性质等价于存在多项式 $\psi$, 使 $\partial\Omega\subseteq\lbrace\psi=0\rbrace$, 同时 "费舍尔算子" (`Fischer operator`) $q\mapsto\Delta(\psi q)$ 在多项式环上满射. 该性质要求每个多项式边界数据都具有调和多项式延拓.[Render,*A characterization of the Khavinson–Shapiro conjecture via Fischer operators*](https://arxiv.org/abs/1511.01894)
 
 ## 统一的边值问题与验证方法
 

@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
 **Version:** 1.0.0\
-**Last Updated:** 2026-11-28 18:17:44
+**Last Updated:** 2026-11-28 18:22:28
 
 # Highway CE
 
@@ -129,7 +129,7 @@ $$
 
 在同向圆弯的外缘, 同一个中线里程增量对应更长的平面弧长. 沿道路边缘弧长量得的纵坡为 $\partial_s\widehat b/(1+\kappa_o y)$. 在线性横断面模型中, $\partial_s\widehat b=a'(s)+e'(s)y$. 在反向弯道上, 可以选全段连续的同侧法向, 弯道外侧会随转向换边.
 
-高程为 $c$ 的水平集记为 $b^{-1}(\{c\})$. 先在道路坐标中求 $\widehat b^{-1}(\{c\})$, 再用 $\Phi$ 映回平面, 就得到同一条等高线. 在正则点 $\nabla b\ne0$ 处, 等高线的切向量 $v$ 满足 $db(v)=0$, 因此 $-\nabla b$ 与等高线垂直. 等高距固定时, 法向上的线距在局部约为 $\Delta b/|\nabla b|$.
+高程为 $c$ 的水平集记为 $b^{-1}(\lbrace c\rbrace)$. 先在道路坐标中求 $\widehat b^{-1}(\lbrace c\rbrace)$, 再用 $\Phi$ 映回平面, 就得到同一条等高线. 在正则点 $\nabla b\ne0$ 处, 等高线的切向量 $v$ 满足 $db(v)=0$, 因此 $-\nabla b$ 与等高线垂直. 等高距固定时, 法向上的线距在局部约为 $\Delta b/|\nabla b|$.
 
 对于开篇模型, 等高线满足 $a(s)+e(s)y=c$. 在 $e(s)\ne0$ 处可解出 $y=(c-a(s))/e(s)$. 当 $e(s_0)=0$ 且 $c=a(s_0)$, 整条横断面都在这个水平集中. 这解释了紫线为何能同时表示零横坡断面和一条等高线.
 
@@ -264,7 +264,7 @@ N=\frac{(-b_s,-b_y,1)}{\sqrt{1+|\nabla b|^2}},
 dA_\Sigma=\sqrt{1+|\nabla b|^2}\,ds\,dy.
 $$
 
-这里的 $ds\,dy$ 是水平面面积. 换成弯道参数, 第一基本形式应写为 $\Phi^*\delta+d\widehat b\otimes d\widehat b$, 其中 $\widehat b=b\circ\Phi$, 见第四节. 仍在直角坐标下, 以 $\mathrm{II}_{ij}=\langle X_{ij},N\rangle$ 为约定, "第二基本形式" (`second fundamental form`) 的矩阵是 $D^2b/\sqrt{1+|\nabla b|^2}$. 由两种基本形式的行列式之比得到 "高斯曲率" (`Gaussian curvature`)
+这里的 $ds\,dy$ 是水平面面积. 换成弯道参数, 第一基本形式应写为 $\Phi^{\ast}\delta+d\widehat b\otimes d\widehat b$, 其中 $\widehat b=b\circ\Phi$, 见第四节. 仍在直角坐标下, 以 $\mathrm{II}_{ij}=\langle X_{ij},N\rangle$ 为约定, "第二基本形式" (`second fundamental form`) 的矩阵是 $D^2b/\sqrt{1+|\nabla b|^2}$. 由两种基本形式的行列式之比得到 "高斯曲率" (`Gaussian curvature`)
 
 $$
 K_\Sigma=\frac{\det D^2b}{(1+|\nabla b|^2)^2}.
@@ -444,7 +444,7 @@ $$
 
 ### 怎样判断近似在哪个方向可用
 
-设局部水深尺度为 $h_*$, 流速尺度为 $U$, 沿所研究方向的长度尺度为 $L$, 流动变化时间为 $\tau$. 若水面坡度的典型量级为 $S_H>0$, 则局部惯性和对流惯性与水面驱动力的量级比分别约为 $U/(gS_H\tau)$ 和 $U^2/(gS_H L)$. 两个比值都小时, 用摩阻与水面坡度平衡比较合理. 若还要进一步用运动波, 须比较所用方向上的水深梯度和地形坡度. 横坡过零时, 即使 $h_*$ 只有几毫米, 横向水深梯度也可能决定横流的方向.
+设局部水深尺度为 $h_{\ast}$, 流速尺度为 $U$, 沿所研究方向的长度尺度为 $L$, 流动变化时间为 $\tau$. 若水面坡度的典型量级为 $S_H>0$, 则局部惯性和对流惯性与水面驱动力的量级比分别约为 $U/(gS_H\tau)$ 和 $U^2/(gS_H L)$. 两个比值都小时, 用摩阻与水面坡度平衡比较合理. 若还要进一步用运动波, 须比较所用方向上的水深梯度和地形坡度. 横坡过零时, 即使 $h_{\ast}$ 只有几毫米, 横向水深梯度也可能决定横流的方向.
 
 ## 3. 初边值问题, 弱形式与能量
 
@@ -479,7 +479,7 @@ $\partial_\nu H=\partial_\nu h+\partial_\nu b$, 所以零水深梯度的边沟�
 
 $$
 q_{\max}=rL_d,\qquad T_c=(L_d/\lambda_S)^{3/5}r^{-2/5},\qquad
-q_B(t)=\min\!\left\{\lambda_S(rt)^{5/3},\,rL_d\right\}.
+q_B(t)=\min\!\left\lbrace\lambda_S(rt)^{5/3},\,rL_d\right\rbrace.
 $$
 
 投影到上游边界的朝内法线, 得到单位宽度入流 $q_{\rm in}=q_B S_\xi/S$(这里假定 $S_\xi>0$ 指向域内). 若入流边 $f$ 的长度为 $|f|$, 边界控制体面积为 $|K|$, 则在单元方程中可把入流写成等效源项 $\Delta r=|f|q_{\rm in}/|K|$. 这是式 (4.36)–(4.41) 的控制体解释. 同一份入流只计一次.
@@ -529,10 +529,10 @@ $$
 取包含原点的有界道路局部区域 $\Omega$, 令其路面高程为二次函数 $b(x,y)=\alpha x^2+\beta y^2$, 其中 $\alpha,\beta>0$. 假设雨已停止, 边界无通量, 域内水体积为固定值 $M>0$. 记候选静水深度为
 
 $$
-h_*(x,y)=(C-b(x,y))_+,\qquad (z)_+=\max(z,0).
+h_{\ast}(x,y)=(C-b(x,y))_+,\qquad (z)_+=\max(z,0).
 $$
 
-湿区内的水面恒为 $C$, 故 $dH_*=0$. 干区内 $h_*=0$, 迁移率为零. 这两处的扩散波通量都为零, 因此 $h_*$ 是稳态. 若闭椭圆盘 $\{b\le C\}$ 完全位于 $\Omega$ 内部, 干湿交界就是 $\alpha x^2+\beta y^2=C$. 湿区由多项式不等式 $b<C$ 给出. 候选水深在两个区域分别由 $h_*=C-b$ 与 $h_*=0$ 给出. 在整个平面上, 这两段合成的图像是 "半代数集" (`semialgebraic set`).
+湿区内的水面恒为 $C$, 故 $dH_{\ast}=0$. 干区内 $h_{\ast}=0$, 迁移率为零. 这两处的扩散波通量都为零, 因此 $h_{\ast}$ 是稳态. 若闭椭圆盘 $\lbrace b\le C\rbrace$ 完全位于 $\Omega$ 内部, 干湿交界就是 $\alpha x^2+\beta y^2=C$. 湿区由多项式不等式 $b<C$ 给出. 候选水深在两个区域分别由 $h_{\ast}=C-b$ 与 $h_{\ast}=0$ 给出. 在整个平面上, 这两段合成的图像是 "半代数集" (`semialgebraic set`).
 
 用换元 $(u,v)=(\sqrt\alpha\,x,\sqrt\beta\,y)$ 可将椭圆积分化为圆盘积分, 记圆盘的径向坐标为 $\varrho$. 容积约束选出唯一水位
 
@@ -543,22 +543,22 @@ M=\frac{2\pi}{\sqrt{\alpha\beta}}\int_0^{\sqrt C}(C-\varrho^2)\varrho\,d\varrho
 C=\left(\frac{2M\sqrt{\alpha\beta}}{\pi}\right)^{1/2}.
 $$
 
-再用上文定义的重力势能 $\mathcal E$ 检验稳定性. 对任意同体积的非负水深 $h$, 展开能量差, 并利用 $\int_\Omega(h-h_*)\,dx=0$ 消去常数水位对应的一项, 得到
+再用上文定义的重力势能 $\mathcal E$ 检验稳定性. 对任意同体积的非负水深 $h$, 展开能量差, 并利用 $\int_\Omega(h-h_{\ast})\,dx=0$ 消去常数水位对应的一项, 得到
 
 $$
-\mathcal E[h]-\mathcal E[h_*]
-=\frac12\|h-h_*\|_{L^2(\Omega)}^2
-+\int_{\{b\ge C\}\cap\Omega}(b-C)h\,dx .
+\mathcal E[h]-\mathcal E[h_{\ast}]
+=\frac12\lVert h-h_{\ast}\rVert_{L^2(\Omega)}^2
++\int_{\lbrace b\ge C\rbrace\cap\Omega}(b-C)h\,dx .
 $$
 
-第二项是把水放到稳态干区所增加的能量. 两项均非负, 因此 $h_*$ 是固定体积下唯一的能量极小元 (按几乎处处相等计). 对于满足水量守恒和能量耗散的演化, 任意时刻都有
+第二项是把水放到稳态干区所增加的能量. 两项均非负, 因此 $h_{\ast}$ 是固定体积下唯一的能量极小元 (按几乎处处相等计). 对于满足水量守恒和能量耗散的演化, 任意时刻都有
 
 $$
-\|h(t)-h_*\|_{L^2(\Omega)}^2
-\le 2\bigl(\mathcal E[h(0)]-\mathcal E[h_*]\bigr).
+\lVert h(t)-h_{\ast}\rVert_{L^2(\Omega)}^2
+\le 2\bigl(\mathcal E[h(0)]-\mathcal E[h_{\ast}]\bigr).
 $$
 
-初始能量差小, 水深场就始终在 $L^2$ 意义下接近这一个稳态. 解是否收敛到它, 收敛需要多久, 以及干湿交界的位置误差, 都需要进一步的估计. 持续降雨时, 可以在代数路面上加入排水边界, 寻找满足 $\nabla\cdot\boldsymbol q_*=r$ 的有流稳态, 并围绕这个稳态分析扰动.
+初始能量差小, 水深场就始终在 $L^2$ 意义下接近这一个稳态. 解是否收敛到它, 收敛需要多久, 以及干湿交界的位置误差, 都需要进一步的估计. 持续降雨时, 可以在代数路面上加入排水边界, 寻找满足 $\nabla\cdot\boldsymbol q_{\ast}=r$ 的有流稳态, 并围绕这个稳态分析扰动.
 
 ## 4. 曲线网格与守恒离散
 
@@ -576,7 +576,7 @@ J_\Phi=|\det F_\Phi|,\qquad
 G_\Phi=F_\Phi^\mathsf T F_\Phi.
 $$
 
-$G_\Phi$ 是水平度量的 "拉回" (`pullback`) $\mathsf g_\Phi=\Phi^*\delta$ 在计算坐标 $\xi=(\xi^1,\xi^2)$ 下的矩阵. $J_\Phi=\sqrt{\det G_\Phi}$ 是对应的面积密度. 若把网格提升到三维路面, 嵌入为 $\widehat X=X\circ\Phi=(\Phi,\widehat b)$, 其诱导度量是 $\mathsf g_\Phi+d\widehat b\otimes d\widehat b$. 这两种度量分别测量水平投影与三维路面上的距离. 若 $\xi^2$ 为横向参数, 沿横向坐标线每单位水平弧长的高程变化为 $\partial_{\xi^2}\widehat b/\sqrt{(G_\Phi)_{22}}$. 其零点就是第一节的零横坡条件在曲线网格下的表达.
+$G_\Phi$ 是水平度量的 "拉回" (`pullback`) $\mathsf g_\Phi=\Phi^{\ast}\delta$ 在计算坐标 $\xi=(\xi^1,\xi^2)$ 下的矩阵. $J_\Phi=\sqrt{\det G_\Phi}$ 是对应的面积密度. 若把网格提升到三维路面, 嵌入为 $\widehat X=X\circ\Phi=(\Phi,\widehat b)$, 其诱导度量是 $\mathsf g_\Phi+d\widehat b\otimes d\widehat b$. 这两种度量分别测量水平投影与三维路面上的距离. 若 $\xi^2$ 为横向参数, 沿横向坐标线每单位水平弧长的高程变化为 $\partial_{\xi^2}\widehat b/\sqrt{(G_\Phi)_{22}}$. 其零点就是第一节的零横坡条件在曲线网格下的表达.
 
 在度量 $\mathsf g_\Phi$ 下, "黎曼梯度" (`Riemannian gradient`) 的坐标分量为 $\operatorname{grad}_{\mathsf g_\Phi} f=G_\Phi^{-1}\nabla_\xi f$, 向量场 $V$ 的散度为 $\operatorname{div}_{\mathsf g_\Phi}V=J_\Phi^{-1}\nabla_\xi\cdot(J_\Phi V)$. 水深是标量, 所以 $\widehat h=h\circ\Phi$. 通量要保留穿过一条边所输送的水量, 因此进入计算坐标守恒式的是 "皮奥拉变换" (`Piola transform`)
 
@@ -684,11 +684,11 @@ $$
 **有雨稳态.** 要核对非零的扩散波通量, 可以反过来构造一个教学算例. 选定严格正的上游单位宽度入流 $q_0$ 和固定的水面降坡 $S_H$, 规定 $H(x)=H_0-S_Hx$. 取
 
 $$
-h_*(x)=\left[\frac{n(q_0+rx)}{\sqrt{S_H}}\right]^{3/5},
-\qquad b_*(x)=H(x)-h_*(x).
+h_{\ast}(x)=\left[\frac{n(q_0+rx)}{\sqrt{S_H}}\right]^{3/5},
+\qquad b_{\ast}(x)=H(x)-h_{\ast}(x).
 $$
 
-把 $b_*$ 作为已知地形, 把 $h_*$ 作为初始水深. 在两端分别给入流 $q_0$ 和出流 $q_0+rL$, 侧边封闭. 代入扩散波闭合得到 $q=q_0+rx$, 从而 $q_x=r$, 所以 $h_*$ 应保持稳态. 它同时检查水面梯度, 降雨和边界的符号. 此构造直接满足扩散波方程, 和论文采用的运动波对照是互补的两种检查.
+把 $b_{\ast}$ 作为已知地形, 把 $h_{\ast}$ 作为初始水深. 在两端分别给入流 $q_0$ 和出流 $q_0+rL$, 侧边封闭. 代入扩散波闭合得到 $q=q_0+rx$, 从而 $q_x=r$, 所以 $h_{\ast}$ 应保持稳态. 它同时检查水面梯度, 降雨和边界的符号. 此构造直接满足扩散波方程, 和论文采用的运动波对照是互补的两种检查.
 
 ### 冻结系数稳定性和模型核对
 
@@ -712,9 +712,9 @@ $$
 原文 §4.8 用长 $L=30\,\mathrm m$ 的均匀坡面, $0.6\,\mathrm m$ 的纵向网格, $n=0.015$ 和 $250\,\mathrm{mm/h}$ 的雨强, 对照扩散波数值解与运动波解析水深. 运动波满足 $\partial_t h+\partial_x q_S(h)=r$, 沿用第三节的 $q_S(h)=\lambda_S h^{5/3}$. 初始干燥且上游无入流时, 从初始线出发的特征线上有 $h=rt$. 已受上游零流量条件影响的位置则有 $q=rx$. 两种状态在 $\lambda_S(rt)^{5/3}=rx$ 处衔接, 得到
 
 $$
-h_{\rm kin}(x,t)=\min\!\left\{rt,\left(\frac{rx}{\lambda_S}\right)^{3/5}\right\},
+h_{\rm kin}(x,t)=\min\!\left\lbrace rt,\left(\frac{rx}{\lambda_S}\right)^{3/5}\right\rbrace,
 \qquad
-q_{\rm kin}(x,t)=\min\!\left\{\lambda_S(rt)^{5/3},rx\right\}.
+q_{\rm kin}(x,t)=\min\!\left\lbrace\lambda_S(rt)^{5/3},rx\right\rbrace.
 $$
 
 因此出口在 $T_c=h_{\rm kin}(L,\infty)/r$ 达到运动波的稳态. 坡度 $1\%$ 时, 出口水深约 $7.89\,\mathrm{mm}$, $T_c\approx113.6\,\mathrm s$. 坡度 $5\%$ 时, 出口水深约 $4.87\,\mathrm{mm}$, $T_c\approx70.1\,\mathrm s$. 两组稳态出口单位宽度流量均为 $rL\approx2.08\times10^{-3}\,\mathrm{m^2/s}$. 坡度更陡时, 同样的降雨供水可以由更薄的水层输送. 图 4.12 的流量过程线另用 $200\,\mathrm{mm/h}$ 的雨强, 对应的运动波稳态单位宽度流量为 $1.67\times10^{-3}\,\mathrm{m^2/s}$.
@@ -758,7 +758,7 @@ $$
 \begin{aligned}
 J_{\mathrm{maximum\,depth}}(\theta)&=\max_{x\in\overline\Omega_\theta}h_\theta(x,T),\\
 J_{\mathrm{water\,volume}}(\theta)&=\int_{\Omega_\theta}h_\theta(x,T)\,dx,\\
-J_{\mathrm{exceedance\,area}}(\theta;\delta)&=\lvert\{x\in\Omega_\theta:h_\theta(x,T)>\delta\}\rvert.
+J_{\mathrm{exceedance\,area}}(\theta;\delta)&=\lvert\lbrace x\in\Omega_\theta:h_\theta(x,T)>\delta\rbrace\rvert.
 \end{aligned}
 $$
 
@@ -854,15 +854,15 @@ $$
 \partial_t u+u\partial_xu+g\partial_xh=g(S_0-S_{\rm fr}).
 $$
 
-选距离, 水深和速度尺度 $L,h_*,U_*>0$, 取时间尺度 $L/U_*$. 用波浪号表示无量纲变量, 例如 $h=h_*\widetilde h$, 以免与道路坐标的拉回记号混淆. 用床坡重力 $gS_0$ 归一化动量方程, 得到
+选距离, 水深和速度尺度 $L,h_{\ast},U_{\ast}>0$, 取时间尺度 $L/U_{\ast}$. 用波浪号表示无量纲变量, 例如 $h=h_{\ast}\widetilde h$, 以免与道路坐标的拉回记号混淆. 用床坡重力 $gS_0$ 归一化动量方程, 得到
 
 $$
 \Pi_I(\partial_{\widetilde t}\widetilde u+
 \widetilde u\,\partial_{\widetilde x}\widetilde u)
 +\Pi_P\partial_{\widetilde x}\widetilde h
 =1-\frac{S_{\rm fr}}{S_0},\qquad
-\Pi_P=\frac{h_*}{S_0L},\qquad
-\Pi_I=\frac{U_*^2}{gS_0L}.
+\Pi_P=\frac{h_{\ast}}{S_0L},\qquad
+\Pi_I=\frac{U_{\ast}^2}{gS_0L}.
 $$
 
 $\Pi_P$ 比较压力梯度与床坡重力, $\Pi_I$ 比较惯性与床坡重力. 在无量纲导数为一量级, 主导项之间没有额外抵消的尺度估计中:
@@ -871,7 +871,7 @@ $\Pi_P$ 比较压力梯度与床坡重力, $\Pi_I$ 比较惯性与床坡重力. 
 - $\Pi_I\ll1$, 压力梯度达到床坡重力的量级时, 可尝试保留压力梯度的 "扩散波".
 - 惯性达到主导量级时, 保留完整的 "动力波".
 
-尺度 "弗劳德数" (`Froude number`) 为 $\mathrm{Fr}=U_*/\sqrt{gh_*}$, 因此 $\Pi_I=\mathrm{Fr}^2\Pi_P$. 两轴都是相对于同一个床坡重力量级的比值, 所以 $(\Pi_P,\Pi_I)=(1,1)$ 表示三个尺度相等. 这个 "等量级交点" 提示检查完整动量平衡. 图上的等量级线并未指定模型误差阈值. 道路横坡过零时, 也不能直接用趋零的横坡作分母, 应在原动量关系中比较各方向的实际梯度.
+尺度 "弗劳德数" (`Froude number`) 为 $\mathrm{Fr}=U_{\ast}/\sqrt{gh_{\ast}}$, 因此 $\Pi_I=\mathrm{Fr}^2\Pi_P$. 两轴都是相对于同一个床坡重力量级的比值, 所以 $(\Pi_P,\Pi_I)=(1,1)$ 表示三个尺度相等. 这个 "等量级交点" 提示检查完整动量平衡. 图上的等量级线并未指定模型误差阈值. 道路横坡过零时, 也不能直接用趋零的横坡作分母, 应在原动量关系中比较各方向的实际梯度.
 
 局部特征速度来自湿区一阶主部的矩阵
 
@@ -885,20 +885,20 @@ $$
 
 #### 定义: 均匀流频谱与长波扩散率
 
-现把 $h_*,U_*$ 取为正向均匀平衡态, 满足 $S_{\rm fr}(h_*,U_*)=S_0$. 记平衡流速为 $U_{\rm eq}(h)$, 并定义重力波速, 摩阻松弛率和相对运动波速
+现把 $h_{\ast},U_{\ast}$ 取为正向均匀平衡态, 满足 $S_{\rm fr}(h_{\ast},U_{\ast})=S_0$. 记平衡流速为 $U_{\rm eq}(h)$, 并定义重力波速, 摩阻松弛率和相对运动波速
 
 $$
-c_g=\sqrt{gh_*},\qquad
-\beta_*=g\,\partial_u S_{\rm fr}(h_*,U_*)>0,\qquad
-a_*=h_*U_{\rm eq}'(h_*).
+c_g=\sqrt{gh_{\ast}},\qquad
+\beta_{\ast}=g\,\partial_u S_{\rm fr}(h_{\ast},U_{\ast})>0,\qquad
+a_{\ast}=h_{\ast}U_{\rm eq}'(h_{\ast}).
 $$
 
-这些量分别有速度, 逆时间, 速度的单位. 对形如 $(\delta h,\delta u)e^{\sigma t+ikx}$ 的傅里叶模态, 令 $z=\sigma+ikU_*$ 去掉随均匀流的平移. 对关系 $S_{\rm fr}(h,U_{\rm eq}(h))=S_0$ 求导, 把摩阻的水深导数写成平衡曲线的斜率. 线性化得到
+这些量分别有速度, 逆时间, 速度的单位. 对形如 $(\delta h,\delta u)e^{\sigma t+ikx}$ 的傅里叶模态, 令 $z=\sigma+ikU_{\ast}$ 去掉随均匀流的平移. 对关系 $S_{\rm fr}(h,U_{\rm eq}(h))=S_0$ 求导, 把摩阻的水深导数写成平衡曲线的斜率. 线性化得到
 
 $$
 \begin{pmatrix}
-z & ik h_*\\
-ikg-\beta_*U_{\rm eq}'(h_*) & z+\beta_*
+z & ik h_{\ast}\\
+ikg-\beta_{\ast}U_{\rm eq}'(h_{\ast}) & z+\beta_{\ast}
 \end{pmatrix}
 \begin{pmatrix}\delta h\\\delta u\end{pmatrix}=0 .
 $$
@@ -906,29 +906,29 @@ $$
 取行列式得到 "色散关系" (`dispersion relation`)
 
 $$
-z^2+\beta_*z+c_g^2 k^2+ik\beta_*a_*=0.
+z^2+\beta_{\ast}z+c_g^2 k^2+ik\beta_{\ast}a_{\ast}=0.
 $$
 
-在 $k=0$ 时, 两根分别为 $0$ 和 $-\beta_*$, 对应水量的中性模态与摩阻松弛模态. 把趋于零的慢根展开为 $z=-ia_*k+O(k^2)$, 再比较二次项, 得到
+在 $k=0$ 时, 两根分别为 $0$ 和 $-\beta_{\ast}$, 对应水量的中性模态与摩阻松弛模态. 把趋于零的慢根展开为 $z=-ia_{\ast}k+O(k^2)$, 再比较二次项, 得到
 
 $$
 \sigma(k)=-ic_{\rm kin}k-D_{\rm eff}k^2+O(k^3),\qquad
-c_{\rm kin}=U_*+a_*=\left.\frac d{dh}\bigl(hU_{\rm eq}(h)\bigr)\right|_{h_*},
+c_{\rm kin}=U_{\ast}+a_{\ast}=\left.\frac d{dh}\bigl(hU_{\rm eq}(h)\bigr)\right|_{h_{\ast}},
 \qquad
-D_{\rm eff}=\frac{c_g^2-a_*^2}{\beta_*}.
+D_{\rm eff}=\frac{c_g^2-a_{\ast}^2}{\beta_{\ast}}.
 $$
 
-这给出小波数下的有效方程 $\partial_t w+c_{\rm kin}\partial_x w=D_{\rm eff}\partial_{xx}w$. 如果直接在动量方程中舍去惯性, 再在线性均匀态附近展开, 得到的是本节开头推导出的 $D_0=c_g^2/\beta_*$. 两者的差 $D_0-D_{\rm eff}=a_*^2/\beta_*$ 衡量惯性松弛对慢模态衰减率的修正.
+这给出小波数下的有效方程 $\partial_t w+c_{\rm kin}\partial_x w=D_{\rm eff}\partial_{xx}w$. 如果直接在动量方程中舍去惯性, 再在线性均匀态附近展开, 得到的是本节开头推导出的 $D_0=c_g^2/\beta_{\ast}$. 两者的差 $D_0-D_{\rm eff}=a_{\ast}^2/\beta_{\ast}$ 衡量惯性松弛对慢模态衰减率的修正.
 
-正扩散的条件 $|a_*|<c_g$ 等价于 $U_*-c_g<c_{\rm kin}<U_*+c_g$. 也就是说, 平衡流量律的传播速度位于完整系统的两条特征速度之间. 这个关系把频谱条件写成了速度比较.
+正扩散的条件 $|a_{\ast}|<c_g$ 等价于 $U_{\ast}-c_g<c_{\rm kin}<U_{\ast}+c_g$. 也就是说, 平衡流量律的传播速度位于完整系统的两条特征速度之间. 这个关系把频谱条件写成了速度比较.
 
-对宽矩形断面的 "曼宁摩阻", 正向流动时 $S_{\rm fr}=n^2u^2/h^{4/3}$, 故 $U_{\rm eq}(h)=\sqrt{S_0}h^{2/3}/n$, $\beta_*=2gS_0/U_*$, $a_*=\tfrac23U_*$. 于是
+对宽矩形断面的 "曼宁摩阻", 正向流动时 $S_{\rm fr}=n^2u^2/h^{4/3}$, 故 $U_{\rm eq}(h)=\sqrt{S_0}h^{2/3}/n$, $\beta_{\ast}=2gS_0/U_{\ast}$, $a_{\ast}=\tfrac23U_{\ast}$. 于是
 
 $$
-\frac{\beta_*D_{\rm eff}}{c_g^2}=1-\frac49\mathrm{Fr}^2.
+\frac{\beta_{\ast}D_{\rm eff}}{c_g^2}=1-\frac49\mathrm{Fr}^2.
 $$
 
-在这个均匀流线性模型中还能直接检验所有 $k\ne0$. 若存在纯虚根 $z=i\omega$, 实部与虚部分别要求 $\omega^2=c_g^2k^2$ 与 $\omega=-a_*k$, 从而 $|a_*|=c_g$. 对固定 $a_*$, 在 $k>0$ 上根连续. 结合小波数下慢根的实部和快根趋于 $-\beta_*$, 得到 $|a_*|<c_g$ 时非零模态衰减, $|a_*|>c_g$ 时有增长模态. $a_*=c_g$ 时多项式恰分解成 $(z+ic_gk)(z+\beta_*-ic_gk)$, 一支严格中性. 曼宁模型的线性稳定性阈值由此是 $\mathrm{Fr}=3/2$. 超过阈值时, 负的 $D_{\rm eff}$ 描述长波增长, 完整色散关系仍用于有限波数. 形成非线性 "滚波" (`roll wave`) 还需要相应的行波或演化分析.[Ponce 对滚波阈值的讨论](https://uon.sdsu.edu/the_control_of_roll_waves.html)
+在这个均匀流线性模型中还能直接检验所有 $k\ne0$. 若存在纯虚根 $z=i\omega$, 实部与虚部分别要求 $\omega^2=c_g^2k^2$ 与 $\omega=-a_{\ast}k$, 从而 $|a_{\ast}|=c_g$. 对固定 $a_{\ast}$, 在 $k>0$ 上根连续. 结合小波数下慢根的实部和快根趋于 $-\beta_{\ast}$, 得到 $|a_{\ast}|<c_g$ 时非零模态衰减, $|a_{\ast}|>c_g$ 时有增长模态. $a_{\ast}=c_g$ 时多项式恰分解成 $(z+ic_gk)(z+\beta_{\ast}-ic_gk)$, 一支严格中性. 曼宁模型的线性稳定性阈值由此是 $\mathrm{Fr}=3/2$. 超过阈值时, 负的 $D_{\rm eff}$ 描述长波增长, 完整色散关系仍用于有限波数. 形成非线性 "滚波" (`roll wave`) 还需要相应的行波或演化分析.[Ponce 对滚波阈值的讨论](https://uon.sdsu.edu/the_control_of_roll_waves.html)
 
 ![左图以压力与惯性量纲比标记等量级交点, 右图显示归一化长波扩散率在弗劳德数 1.5 处过零](figures/saint-venant-regime-diagram.svg)
 
@@ -936,17 +936,17 @@ $$
 
 #### 例子: 改变观察尺度, 平衡流速与摩阻律
 
-**同样的流速和水深, 两种观察尺度.** 取 $S_0=0.01$, $h_*=8\,\mathrm{mm}$, $U_*=0.08\,\mathrm{m/s}$. 考察整段 $L=30\,\mathrm m$ 时, $(\Pi_P,\Pi_I)\approx(0.027,0.0022)$. 若只考察局部 $L=0.8\,\mathrm m$ 的水深变化, 则约为 $(1,0.082)$. 弗劳德数在两个估计里都约为 $0.29$, 但局部模型需要重新评估压力梯度.
+**同样的流速和水深, 两种观察尺度.** 取 $S_0=0.01$, $h_{\ast}=8\,\mathrm{mm}$, $U_{\ast}=0.08\,\mathrm{m/s}$. 考察整段 $L=30\,\mathrm m$ 时, $(\Pi_P,\Pi_I)\approx(0.027,0.0022)$. 若只考察局部 $L=0.8\,\mathrm m$ 的水深变化, 则约为 $(1,0.082)$. 弗劳德数在两个估计里都约为 $0.29$, 但局部模型需要重新评估压力梯度.
 
 **同为超临界流, 频谱仍可不同.**
 
-| 平衡态弗劳德数 | 特征方向 | $\beta_*D_{\rm eff}/c_g^2$ | 曼宁均匀态的非零模态 |
+| 平衡态弗劳德数 | 特征方向 | $\beta_{\ast}D_{\rm eff}/c_g^2$ | 曼宁均匀态的非零模态 |
 |---:|---|---:|---|
 | $0.8$ | 向上游, 向下游各一支 | $0.716$ | 衰减 |
 | $1.2$ | 两支都向下游 | $0.360$ | 衰减 |
 | $1.8$ | 两支都向下游 | $-0.440$ | 有增长支 |
 
-**两条临界曲线如何相交.** 若可微摩阻律仍满足 $\beta_*>0$, 且平衡曲线为 $U_{\rm eq}(h)=Ch^\mu$, 其中 $C,\mu>0$, 则 $a_*=\mu U_*$. 于是两条临界曲线是 $\mathrm{Fr}=1$ 与 $\mu\mathrm{Fr}=1$. 在参数平面 $(\mu,\mathrm{Fr})$ 的正象限, 两者的并集可写成实代数零集
+**两条临界曲线如何相交.** 若可微摩阻律仍满足 $\beta_{\ast}>0$, 且平衡曲线为 $U_{\rm eq}(h)=Ch^\mu$, 其中 $C,\mu>0$, 则 $a_{\ast}=\mu U_{\ast}$. 于是两条临界曲线是 $\mathrm{Fr}=1$ 与 $\mu\mathrm{Fr}=1$. 在参数平面 $(\mu,\mathrm{Fr})$ 的正象限, 两者的并集可写成实代数零集
 
 $$
 \mathcal C=V\!\left((\mathrm{Fr}-1)(\mu\mathrm{Fr}-1)\right).

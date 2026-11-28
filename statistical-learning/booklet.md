@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
 **Version:** 1.0.0\
-**Last Updated:** 2026-11-28 18:17:44
+**Last Updated:** 2026-11-28 18:22:28
 
 # Statistical Learning
 
@@ -42,7 +42,7 @@ $$
 $[z^k]$ 表示取 $z^k$ 的系数. 也可用容斥公式计算:
 
 $$
-\lvert\mathcal A_k\rvert=\sum_{J\subseteq\lbrace 1,\ldots,t\rbrace}(-1)^{\lvert J\rvert}
+\lvert\mathcal A_k\rvert=\sum_{J\subseteq\lbrace1,\ldots,t\rbrace}(-1)^{\lvert J\rvert}
 \binom{k+t-1-\sum_{j\in J}(n_j+1)}{t-1}.
 $$
 
@@ -66,14 +66,14 @@ $$
 
 $$
 P_X(A)=\mathbb P(X\in A)
-=\mathbb P\bigl(\{\omega:X(\omega)\in A\}\bigr).
+=\mathbb P\bigl(\lbrace\omega:X(\omega)\in A\rbrace\bigr).
 $$
 
 若 $X$ 取实数值, 其分布由累积分布函数 $F_X(x)=\mathbb P(X\le x)$ 唯一确定.
 
 #### 例: 公平硬币的随机变量, 概率测度与分布
 
-抛一枚公平硬币, 样本空间为 $\Omega=\{\text{正面},\text{反面}\}$. 原概率测度 $\mathbb P$ 给样本结果的集合赋予概率, 例如 $\mathbb P(\{\text{正面}\})=\frac{1}{2}$.
+抛一枚公平硬币, 样本空间为 $\Omega=\lbrace\text{正面},\text{反面}\rbrace$. 原概率测度 $\mathbb P$ 给样本结果的集合赋予概率, 例如 $\mathbb P(\lbrace\text{正面}\rbrace)=\frac{1}{2}$.
 
 随机变量 $X$ 是从样本结果到数值的函数. 它的赋值规则为
 
@@ -85,9 +85,9 @@ $X$ 的分布 $P_X$ 是取值空间上的概率测度. 下面的分布列给出 
 
 | 取值 $x$ | $0$ | $1$ |
 | :--- | :---: | :---: |
-| $P_X(\{x\})=\mathbb P(X=x)$ | $\frac{1}{2}$ | $\frac{1}{2}$ |
+| $P_X(\lbrace x\rbrace)=\mathbb P(X=x)$ | $\frac{1}{2}$ | $\frac{1}{2}$ |
 
-例如, $P_X(\{1\})$ 等于 $\mathbb P(\{\omega:X(\omega)=1\})$, 也就是 $\mathbb P(\{\text{正面}\})=\frac{1}{2}$. 若令 $Y=1-X$, 则正面时 $Y=0$, 反面时 $Y=1$. $X$ 与 $Y$ 的赋值规则不同, 但两者的分布列完全相同.
+例如, $P_X(\lbrace1\rbrace)$ 等于 $\mathbb P(\lbrace\omega:X(\omega)=1\rbrace)$, 也就是 $\mathbb P(\lbrace\text{正面}\rbrace)=\frac{1}{2}$. 若令 $Y=1-X$, 则正面时 $Y=0$, 反面时 $Y=1$. $X$ 与 $Y$ 的赋值规则不同, 但两者的分布列完全相同.
 
 ### 概率密度函数
 
@@ -156,7 +156,7 @@ $$
 
 #### 累积量的集合划分解释
 
-把 $X^k$ 的 $k$ 个因子位置标成 $\{1,\ldots,k\}$. 设 $\Pi_k$ 为这些位置的所有集合划分, 划分 $\pi$ 的块数为 $\lvert\pi\rvert$. 每个块 $B$ 贡献一个 $\lvert B\rvert$ 阶矩, 划分共有 $B_k$ 种, 其中 $B_k$ 是 Bell 数.
+把 $X^k$ 的 $k$ 个因子位置标成 $\lbrace1,\ldots,k\rbrace$. 设 $\Pi_k$ 为这些位置的所有集合划分, 划分 $\pi$ 的块数为 $\lvert\pi\rvert$. 每个块 $B$ 贡献一个 $\lvert B\rvert$ 阶矩, 划分共有 $B_k$ 种, 其中 $B_k$ 是 Bell 数.
 
 $$
 \kappa_k(X)=\sum_{\pi\in\Pi_k}
@@ -179,13 +179,13 @@ $$
 对随机变量 $Z$, 记 $q_\alpha(Z)$ 为它的 $\alpha$ "分位数" (`quantile`). 对 $0<\alpha<1$, 定义为
 
 $$
-q_\alpha(Z)=\inf\{z:\mathbb P(Z\le z)\ge\alpha\}.
+q_\alpha(Z)=\inf\lbrace z:\mathbb P(Z\le z)\ge\alpha\rbrace.
 $$
 
 若 $Z$ 有概率密度 $f_Z$, 则 $q_\alpha(Z)$ 是密度曲线左侧累计面积首次达到 $\alpha$ 的横坐标:
 
 $$
-q_\alpha(Z)=\min\left\{x:\int_{-\infty}^{x} f_Z(z)\,dz=\alpha\right\}.
+q_\alpha(Z)=\min\left\lbrace x:\int_{-\infty}^{x} f_Z(z)\,dz=\alpha\right\rbrace.
 $$
 
 例如, $q_{0.5}(Z)$ 是按此定义取的中位数, $q_{0.95}(Z)$ 是第 95 百分位数.
@@ -212,7 +212,7 @@ $$
 在 $C$ 类分类中, 若观测类别为 $y$, 真实标签用在 $y$ 处为 $1$, 其余为 $0$ 的向量表示. 设模型给各类的预测概率为 $\hat p_1,\ldots,\hat p_C$, 则单样本交叉熵为
 
 $$
--\sum_{c=1}^C\mathbf 1_{\{y=c\}}\log \hat p_c=-\log \hat p_y.
+-\sum_{c=1}^C\mathbf 1_{\lbrace y=c\rbrace}\log \hat p_c=-\log \hat p_y.
 $$
 
 例如, 模型给实际类别的概率为 $0.8$, 则损失约为 $0.223$. 若只给 $0.2$, 则损失约为 $1.609$(使用自然对数). 将各样本的损失取平均, 得到分类训练中常用的交叉熵损失. 对条件独立的标签, 这也是平均负对数似然. 若预测概率用 `softmax` 从分数 $z_1,\ldots,z_C$ 得出, 取温度 $1$, 则 $-\log \hat p_y=\log\sum_c e^{z_c}-z_y$.
@@ -244,15 +244,15 @@ $$
 若随机变量只取 $A,B,C$ 三种结果, 它的分布由各结果的概率 $(p_A,p_B,p_C)$ 确定. 所有这样的分布构成二维概率单纯形
 
 $$
-\Delta^2=\{(p_A,p_B,p_C)\in\mathbb R^3:
-p_A,p_B,p_C\ge0,\ p_A+p_B+p_C=1\}.
+\Delta^2=\lbrace(p_A,p_B,p_C)\in\mathbb R^3:
+p_A,p_B,p_C\ge0,\ p_A+p_B+p_C=1\rbrace.
 $$
 
 这个单纯形是第一卦限内的一个三角形. 顶点只有一种结果可能发生, 边的内部恰有一种结果概率为零, 三角形内部的三种概率均为正.
 
 #### 独立性作为多项式约束
 
-设 $p_{ij}=\mathbb P(U=i,V=j)$, 其中 $i,j\in\{1,2\}$. 若 $U,V$ 独立, 联合概率矩阵 $P=(p_{ij})$ 等于两个边缘概率向量的外积. 对任意 $2\times2$ 联合概率矩阵, 下列条件等价:
+设 $p_{ij}=\mathbb P(U=i,V=j)$, 其中 $i,j\in\lbrace1,2\rbrace$. 若 $U,V$ 独立, 联合概率矩阵 $P=(p_{ij})$ 等于两个边缘概率向量的外积. 对任意 $2\times2$ 联合概率矩阵, 下列条件等价:
 
 $$
 U,V\text{ 独立}
@@ -278,7 +278,7 @@ $$
 
 这里 $\otimes$ 表示外积. 这是二元独立模型 $P=ab^\top$ 的推广, 联合概率张量的秩为 $1$.
 
-若存在潜类别 $Z\in\{1,\ldots,K\}$, 并且给定 $Z$ 后 $U,V,W$ 相互独立, 则按潜类别求和得到
+若存在潜类别 $Z\in\lbrace1,\ldots,K\rbrace$, 并且给定 $Z$ 后 $U,V,W$ 相互独立, 则按潜类别求和得到
 
 $$
 T=\sum_{h=1}^{K}\pi_h\,a^{(h)}\otimes b^{(h)}\otimes c^{(h)},
@@ -320,7 +320,7 @@ $N$ 是观测数, $d$ 是每条观测的特征数. $D$ 的第 $i$ 行是 $(x_i^\
 | 术语 | 定义 | 数学表示 |
 | :--- | :--- | :--- |
 | "参数估计" (`parametric estimation`) | 在固定有限维参数的模型族中, 用数据估计参数或其函数. | $P=P_\theta$, $\theta\in\Theta\subseteq\mathbb R^k$, $k$ 固定. 由 $D$ 得到 $\hat\theta(D)$, 例如用 $\psi(P_{\hat\theta(D)})$ 估计目标. |
-| "非参数估计" (`nonparametric estimation`) | 在模型族的复杂度未被固定有限维参数限制时, 用数据估计总体特征. | 例如, 当 $d=1$ 时, 可用经验分布函数 $\hat F_D(x)=\frac{1}{N}\sum_{i=1}^N\mathbf 1_{\{x_i\le x\}}$ 估计特征的边缘分布函数 $F(x)$. |
+| "非参数估计" (`nonparametric estimation`) | 在模型族的复杂度未被固定有限维参数限制时, 用数据估计总体特征. | 例如, 当 $d=1$ 时, 可用经验分布函数 $\hat F_D(x)=\frac{1}{N}\sum_{i=1}^N\mathbf 1_{\lbrace x_i\le x\rbrace}$ 估计特征的边缘分布函数 $F(x)$. |
 | "点估计" (`point estimation`) | 用数据给出目标量的一个估计值. | $D\mapsto\hat\psi(D)$. 例如, 若目标是响应的总体均值, 可取 $\hat\psi(D)=\bar y$. |
 | "区间估计" (`interval estimation`) | 为标量目标构造带有置信或后验概率说明的区间. | $\psi(P)\in\mathbb R$, 输出 $I(D)=[\ell(D),u(D)]$. 例如, 覆盖率至少为 $1-\alpha$ 的置信区间满足 $\mathbb P(\psi(P)\in I(D))\ge 1-\alpha$, 概率对重复抽样取. |
 | "区域估计" (`region estimation`) | 在参数空间中构造带有联合置信或后验概率说明的区域. | $\psi(P)\in\mathbb R^q$, 输出 $C(D)\subseteq\mathbb R^q$. 例如, 联合置信区域要求 $\mathbb P(\psi(P)\in C(D))\ge 1-\alpha$, 覆盖的是整个真值向量. |
@@ -334,7 +334,7 @@ $N$ 是观测数, $d$ 是每条观测的特征数. $D$ 的第 $i$ 行是 $(x_i^\
 | 模型假设 | 点估计 | 区间估计 |
 | :--- | :--- | :--- |
 | 参数: 独立同分布的正态样本, 均值和方差未知 | 用 $\bar X$ 估计 $\mu$ | 用单样本 $t$ 区间估计 $\mu$ |
-| 非参数: 独立同分布样本, 估计固定点 $x$ 处的总体分布函数 $F(x)$ | 用 $\hat F(x)=\frac{1}{n}\sum_{i=1}^n\mathbf 1_{\{X_i\le x\}}$ 估计 $F(x)$ | 将不超过 $x$ 的观测数视为二项计数, 为 $F(x)$ 构造逐点置信区间 |
+| 非参数: 独立同分布样本, 估计固定点 $x$ 处的总体分布函数 $F(x)$ | 用 $\hat F(x)=\frac{1}{n}\sum_{i=1}^n\mathbf 1_{\lbrace X_i\le x\rbrace}$ 估计 $F(x)$ | 将不超过 $x$ 的观测数视为二项计数, 为 $F(x)$ 构造逐点置信区间 |
 
 ### 帽子与星号
 
@@ -342,10 +342,10 @@ $N$ 是观测数, $d$ 是每条观测的特征数. $D$ 的第 $i$ 行是 $(x_i^\
 | :--- | :--- |
 | $\hat x$ | 对 $x$ 的估计. 随样本变化时是估计量, 代入观测数据后是估计值 |
 | $\hat x^{+}$ | 用伪逆得到的估计值. 求解方式或配置统一用带帽量的上标标记 |
-| $x^*$ | 上标星号. 统计中可约定为真值, 优化中常表示最优解 |
-| $x_*$ | 下标星号. 可用来标记某个特定的量, 例如回归中一个待预测的输入点 |
+| $x^{\ast}$ | 上标星号. 统计中可约定为真值, 优化中常表示最优解 |
+| $x_{\ast}$ | 下标星号. 可用来标记某个特定的量, 例如回归中一个待预测的输入点 |
 
-例如, 若 $x^*$ 表示某个未知量的真值, $\hat x$ 表示它的估计值, 则估计误差为 $\hat x-x^*$. 若 $x_*$ 表示一个待预测的输入, 那么 $\hat m(x_*)$ 是模型在该输入处的预测值.
+例如, 若 $x^{\ast}$ 表示某个未知量的真值, $\hat x$ 表示它的估计值, 则估计误差为 $\hat x-x^{\ast}$. 若 $x_{\ast}$ 表示一个待预测的输入, 那么 $\hat m(x_{\ast})$ 是模型在该输入处的预测值.
 
 ### 误差指标
 
@@ -415,7 +415,7 @@ $$
 
 `ROC` 是 `receiver operating characteristic` 的缩写. "受试者工作特征曲线" 早期用于 "信号检测理论" (`signal detection theory`), 用来表示检出率与虚警率的关系.[Fawcett (2006)](https://doi.org/10.1016/j.patrec.2005.10.010)
 
-给定 "评分函数" $s(x)$ 和 "分类阈值" (`classification threshold`) $\tau$, 令 $\hat y_\tau(x)=\mathbf 1_{\{s(x)\ge\tau\}}$. 分类概率估计 $\hat p(x)$ 可以作为评分. 每个阈值产生一个混淆矩阵 $C(\tau)$, 横坐标是假阳性率, 纵坐标是真阳性率 (即召回率).
+给定 "评分函数" $s(x)$ 和 "分类阈值" (`classification threshold`) $\tau$, 令 $\hat y_\tau(x)=\mathbf 1_{\lbrace s(x)\ge\tau\rbrace}$. 分类概率估计 $\hat p(x)$ 可以作为评分. 每个阈值产生一个混淆矩阵 $C(\tau)$, 横坐标是假阳性率, 纵坐标是真阳性率 (即召回率).
 
 $$
 \operatorname{ROC}(\tau)=\bigl(\operatorname{FPR}(\tau),\operatorname{TPR}(\tau)\bigr)
@@ -460,7 +460,7 @@ $$
 对 $K$ 个类别, 沿用同一记号 $C=(i\hat j)_{K\times K}$, 其中
 
 $$
-i\hat j=\sum_{k=1}^{n}\mathbf 1_{\{y_k=i,\ \hat y_k=j\}}.
+i\hat j=\sum_{k=1}^{n}\mathbf 1_{\lbrace y_k=i,\ \hat y_k=j\rbrace}.
 $$
 
 以类别 $0$, $1$, $2$ 为例, 加粗的对角线格表示正确分类, 行和与列和分别给出真实类别与预测类别的样本数.
@@ -831,7 +831,7 @@ $$
 
 设设计矩阵 $X\in\mathbb R^{N\times p}$, 且 $N\ge p$. "条件数" (`condition number`) 衡量最小二乘问题对扰动的敏感程度. 用 $X$ 的最大和最小奇异值定义 $\kappa_2(X)=\sigma_{\max}(X)/\sigma_{\min}(X)$. 若列不满秩, 则 $\sigma_{\min}(X)=0$, 条件数为无穷大. 满列秩时, 正规方程的系数矩阵满足 $\kappa_2(X^\top X)=\kappa_2(X)^2$.
 
-"多重共线性" (`multicollinearity`) 指特征列之间存在精确或近似的线性依赖. 若某个单位向量 $v$ 满足 $Xv\approx 0$, 沿 $v$ 改变回归系数只会让拟合值发生很小的变化. 此时 $\sigma_{\min}(X)=\min_{\|v\|_2=1}\|Xv\|_2$ 很小, 系数难以稳定估计. 这个线性组合可以涉及多个特征, 所以两两散点图可能看不出来.
+"多重共线性" (`multicollinearity`) 指特征列之间存在精确或近似的线性依赖. 若某个单位向量 $v$ 满足 $Xv\approx 0$, 沿 $v$ 改变回归系数只会让拟合值发生很小的变化. 此时 $\sigma_{\min}(X)=\min_{\lVert v\rVert_2=1}\lVert Xv\rVert_2$ 很小, 系数难以稳定估计. 这个线性组合可以涉及多个特征, 所以两两散点图可能看不出来.
 
 条件数也受特征尺度影响. 例如, 若两列相互正交, 列范数分别为 $1$ 和 $1000$, 则 $\kappa_2(X)=1000$. 把两列缩放到相同范数后, 条件数降为 $1$. 若目的是诊断特征之间的共线性, 可将非恒定特征中心化并缩放到相同尺度, 再计算特征矩阵的条件数. 模型含截距时, 精确的常量特征与截距列线性依赖.
 
@@ -886,13 +886,13 @@ $$
 v\in S,\quad u\mid v\quad\Longrightarrow\quad u\in S.
 $$
 
-例如, $\{1,x_1,x_2,x_1x_2\}$ 是序理想. 选入交叉项 $x_1x_2$ 就要求其因子 $x_1$, $x_2$ 和 $1$ 同时在集合中. 这给出了多项式回归中一种按整除关系保留低阶项的规则.
+例如, $\lbrace1,x_1,x_2,x_1x_2\rbrace$ 是序理想. 选入交叉项 $x_1x_2$ 就要求其因子 $x_1$, $x_2$ 和 $1$ 同时在集合中. 这给出了多项式回归中一种按整除关系保留低阶项的规则.
 
 ### 从散点图矩阵到拓扑数据分析
 
 "拓扑数据分析" (`topological data analysis`, `tda`) 可以保留每个样本的全部 $d$ 个坐标, 用样本之间的距离研究点云在不同尺度下的形状.
 
-"高维点云" (`high-dimensional point cloud`) 是一组位于高维空间中的样本点. 若每条观测有 $d$ 个特征, 设计矩阵 $X\in\mathbb R^{N\times d}$ 的第 $i$ 行 $x_i^\top$ 对应一个点 $x_i\in\mathbb R^d$, 这些点组成点云 $\mathcal X=\{x_1,\ldots,x_N\}$. 例如, 在交易日 $t$ 用 $100$ 个特征描述每只股票, 则每只股票对应一个点 $x_{t,i}\in\mathbb R^{100}$, 当天股票池中的所有点组成一个高维点云. 计算 Vietoris–Rips 滤过时, 可以用全部 $100$ 个坐标定义点间距离.
+"高维点云" (`high-dimensional point cloud`) 是一组位于高维空间中的样本点. 若每条观测有 $d$ 个特征, 设计矩阵 $X\in\mathbb R^{N\times d}$ 的第 $i$ 行 $x_i^\top$ 对应一个点 $x_i\in\mathbb R^d$, 这些点组成点云 $\mathcal X=\lbrace x_1,\ldots,x_N\rbrace$. 例如, 在交易日 $t$ 用 $100$ 个特征描述每只股票, 则每只股票对应一个点 $x_{t,i}\in\mathbb R^{100}$, 当天股票池中的所有点组成一个高维点云. 计算 Vietoris–Rips 滤过时, 可以用全部 $100$ 个坐标定义点间距离.
 
 "单纯形" (`simplex`) 由一组顶点确定. 由 $k+1$ 个顶点组成的抽象单纯形的维数是 $k$. 例如, 一个顶点是 $0$ 维单纯形, 一条边是 $1$ 维单纯形, 一个填满的三角形是 $2$ 维单纯形, 一个实心四面体是 $3$ 维单纯形. 顶点的非空子集对应它的 "面" (`face`). 包含每个单纯形的所有面的集合称为 "单纯复形" (`simplicial complex`).
 
@@ -900,8 +900,8 @@ $$
 
 $$
 \operatorname{VR}_r(\mathcal X)
-=\left\{\varnothing\ne\sigma\subseteq\mathcal X:
-\rho(x,x')\le r\ \text{对所有 }x,x'\in\sigma\right\}.
+=\left\lbrace\varnothing\ne\sigma\subseteq\mathcal X:
+\rho(x,x')\le r\ \text{对所有 }x,x'\in\sigma\right\rbrace.
 $$
 
 因此, 两点距离达标就连边, 三点的三条边都出现时就填入三角形. 若 $r_1\le r_2$, 则 $\operatorname{VR}_{r_1}(\mathcal X)\subseteq\operatorname{VR}_{r_2}(\mathcal X)$. 随阈值增大得到的这一族嵌套复形称为 "Vietoris–Rips 滤过" (`Vietoris–Rips filtration`). 持续同调记录连通分量和环出现, 消失的尺度, 并可用条形码表示持续区间.
@@ -924,7 +924,7 @@ $$
 | 四面体表面 | $\partial\Delta^3$ | 四个三角面沿六条边拼成闭合曲面 | $\partial\Delta^3\cong S^2$, 且 $H_2(\partial\Delta^3;\mathbb Z)\cong\mathbb Z$. |
 | 实心四面体 | $\Delta^3$ | 四个三角面加上三维内部 | $\Delta^3\cong B^3$, 且 $H_2(\Delta^3;\mathbb Z)=0$. 这是第三帧的完整复形. |
 
-记 $\Delta^3$ 为标准三维单纯形, $\partial\Delta^3$ 为其边界. $B^k=\{x\in\mathbb R^k:\lVert x\rVert_2\le1\}$ 是 $k$ 维单位闭球, $S^{k-1}=\partial B^k$ 是其边界. 在空间之间, $\cong$ 表示同胚. 在同调群之间, $\cong$ 表示群同构.
+记 $\Delta^3$ 为标准三维单纯形, $\partial\Delta^3$ 为其边界. $B^k=\lbrace x\in\mathbb R^k:\lVert x\rVert_2\le1\rbrace$ 是 $k$ 维单位闭球, $S^{k-1}=\partial B^k$ 是其边界. 在空间之间, $\cong$ 表示同胚. 在同调群之间, $\cong$ 表示群同构.
 
 <p align="center"><img src="figures/rips-square-topology-comparison.svg" alt="实心正方形, 四面体表面和实心四面体的对照. 橙色空心点不属于四面体表面, 实心点属于实心四面体."></p>
 
@@ -942,24 +942,24 @@ $$
 
 本小节用 $\ell(y,\hat p)$ 表示分类的对数损失, 其中 $y$ 是真实标签向量, $\hat p$ 是模型给出的预测概率.
 
-设第 $i$ 条观测的真实类别为 $y_i\in\{1,\ldots,C\}$, 模型为各类别分配概率 $\hat p_{i,c}$, 这些概率非负且加总为 $1$. "对数损失" (`log loss`) 对真实类别的预测概率取负自然对数, 再对样本取平均:
+设第 $i$ 条观测的真实类别为 $y_i\in\lbrace1,\ldots,C\rbrace$, 模型为各类别分配概率 $\hat p_{i,c}$, 这些概率非负且加总为 $1$. "对数损失" (`log loss`) 对真实类别的预测概率取负自然对数, 再对样本取平均:
 
 $$
 \ell(y,\hat p)
 =-\frac{1}{N}\sum_{i=1}^{N}\log\hat p_{i,y_i}
 =-\frac{1}{N}\sum_{i=1}^{N}\sum_{c=1}^{C}
-\mathbf 1_{\{y_i=c\}}\log\hat p_{i,c}.
+\mathbf 1_{\lbrace y_i=c\rbrace}\log\hat p_{i,c}.
 $$
 
 第二种写法是把真实标签表示为独热向量后计算 "交叉熵" (`cross entropy`). 求和式中, 真实标签为 $0$ 的项约定贡献为零. 若模型给真实类别的概率为 $1$, 该样本损失为零. 若给真实类别的概率为 $0$, 该样本损失为 $+\infty$.
 
-"独热向量" (`one-hot vector`) 用 $C$ 个分量表示一个类别. 真实类别为 $y$ 时, 第 $c$ 个分量是 $\mathbf 1_{\{y=c\}}$: 第 $y$ 个分量为 $1$, 其余为 $0$. 例如, 四分类中真实类别为第 $3$ 类时, 独热向量为
+"独热向量" (`one-hot vector`) 用 $C$ 个分量表示一个类别. 真实类别为 $y$ 时, 第 $c$ 个分量是 $\mathbf 1_{\lbrace y=c\rbrace}$: 第 $y$ 个分量为 $1$, 其余为 $0$. 例如, 四分类中真实类别为第 $3$ 类时, 独热向量为
 
 $$
 \begin{pmatrix}0\\0\\1\\0\end{pmatrix}.
 $$
 
-二分类时改用标签 $y_i\in\{0,1\}$, 令 $\hat p_i$ 表示模型预测类别 $1$ 的概率, 则
+二分类时改用标签 $y_i\in\lbrace0,1\rbrace$, 令 $\hat p_i$ 表示模型预测类别 $1$ 的概率, 则
 
 $$
 \ell(y,\hat p)
@@ -996,7 +996,7 @@ $$
 
 $$
 \hat\beta^{\mathrm{map}}\in\arg\min_\beta
-\bigl\{-\log p(y\mid X,\beta)-\log\pi(\beta)\bigr\}.
+\bigl\lbrace-\log p(y\mid X,\beta)-\log\pi(\beta)\bigr\rbrace.
 $$
 
 在高斯线性回归 $y\mid X,\beta\sim\mathcal N(X\beta,\sigma^2 I_N)$ 中, 固定 $\sigma^2>0$, 负对数似然中依赖 $\beta$ 的部分为 $\frac{1}{2\sigma^2}\lVert y-X\beta\rVert_2^2$. 若受惩罚的系数在先验下独立且以零为中心, 负对数先验中依赖 $\beta$ 的部分给出下列惩罚:
@@ -1087,7 +1087,7 @@ $$
 | :--- | :--- | :--- | :--- |
 | 局部多项式 | `degree` | 局部多项式的次数 $q$. $q=0$ 是局部加权均值, $q=1$ 是局部线性回归. | $q=3$ |
 | 局部多项式 | `bandwidth` | 邻域尺度 $h>0$. 也可用邻居比例或邻居数确定随预测点变化的带宽. | 固定 $h=40$ 千美元 |
-| 局部多项式 | `kernel` | 决定邻域内的样本权重如何随距离变化. | `tricube`, $w_i(x_0)=\max\{0,1-(\frac{\lvert x_i-x_0\rvert}{h})^3\}^3$ |
+| 局部多项式 | `kernel` | 决定邻域内的样本权重如何随距离变化. | `tricube`, $w_i(x_0)=\max\lbrace0,1-(\frac{\lvert x_i-x_0\rvert}{h})^3\rbrace^3$ |
 | 回归样条 | `degree` | 每段多项式的次数. | 三次 |
 | 回归样条 | `knots` | 内部结点的个数与位置. 可预先指定, 也可根据训练样本的分位数放置. | 四个内部结点, $25,50,75,110$ 千美元 |
 | 回归样条 | `boundary` | 边界条件约束两端的形状. 例如, 自然三次样条在边界结点处的二阶导数为零, 在边界结点之外线性延拓. | 普通三次回归样条, 未施加自然边界约束 |
@@ -1142,7 +1142,7 @@ $$
 | "多项式表示" (`polynomial features`) | $\phi(x_1,x_2)=(x_1,x_2,x_1^2,x_1x_2,x_2^2)$ | 平方项表达曲率, 乘积项表达特征之间的交互. |
 | "样条表示" (`spline basis`) | 对标量 $x$, $\phi_j(x)=B_j(x)$, 其中 $B_j$ 是由次数和结点确定的 B 样条基函数 | 用局部基函数表示分段平滑的关系. |
 | "径向基表示" (`radial basis features`) | $\phi_j(x)=\exp\!\left(-\frac{\lVert x-c_j\rVert_2^2}{2\sigma^2}\right)$, 其中 $\sigma>0$ | 衡量输入与中心 $c_j$ 的接近程度. |
-| "阈值表示" (`threshold features`) | $\phi_j(x)=\mathbf 1_{\{x_{k_j}>s_j\}}$ | 记录第 $k_j$ 个特征是否越过阈值 $s_j$. 也可用叶区域的示性函数编码一棵树的分区. |
+| "阈值表示" (`threshold features`) | $\phi_j(x)=\mathbf 1_{\lbrace x_{k_j}>s_j\rbrace}$ | 记录第 $k_j$ 个特征是否越过阈值 $s_j$. 也可用叶区域的示性函数编码一棵树的分区. |
 | "神经网络表示" (`neural representation`) | $\phi(x)=\operatorname{relu}(Wx+b)$, 逐坐标取 $\operatorname{relu}(u)=\max(0,u)$ | 先组合输入特征, 再用非线性激活生成新特征. |
 
 例如, 结点或中心位置可以预先指定, 神经网络的 $W,b$ 则可以从数据中学习. 固定 $\phi$ 后, 输出 $\phi(x)^\top\theta$ 对 $\theta$ 是线性的. 若把 $\phi$ 的参数和 $\theta$ 一起学习, 整体拟合通常是非线性优化问题.
@@ -1313,7 +1313,7 @@ $$
 \begin{aligned}
 p_{\mathrm{obs}}
 &=\mathbb P_0\bigl(\lvert K-5\rvert\ge4\bigr)\\[0pt]
-&=\mathbb P_0\bigl(K\in\{0,1,9,10\}\bigr)\\[0pt]
+&=\mathbb P_0\bigl(K\in\lbrace0,1,9,10\rbrace\bigr)\\[0pt]
 &=\frac{1+10+10+1}{1024}
 \approx 0.0215.
 \end{aligned}
@@ -1456,14 +1456,14 @@ TAQ (Trades and Quotes) 记录日内的成交与报价更新. 下表以 NYSE Dai
 | `winsor` | 缩尾 | 把低于下分位点或高于上分位点的值截到相应边界, 限制极端值的影响. |
 | `log1p` | 对数压缩 | 对非负特征计算 $\log(1+x)$, 保留零值并压缩右尾, 例如对以股为单位的成交量做变换. |
 | `lag_stack` | 滞后堆叠 | 把 $x_{t,i},x_{t-1,i},\ldots,x_{t-k,i}$ 拼到同一行, 让模型分别使用最近各期的值. |
-| `miss_flag` | 缺失标记 | 用预定规则填补缺失值, 同时加入 $\mathbf 1_{\{\text{原值缺失}\}}$, 让模型保留缺失信息. |
+| `miss_flag` | 缺失标记 | 用预定规则填补缺失值, 同时加入 $\mathbf 1_{\lbrace\text{原值缺失}\rbrace}$, 让模型保留缺失信息. |
 
 用训练集估计的缩尾边界, 标准化参数和填充值, 应固定后再应用到验证集和测试集. 若采用逐时点横截面变换, 则只使用该时点已可获得的资产和值. 相同的金融特征可以有多种计算表示, 例如换手率可同时保留原值, 对数值和横截面排名.
 
 
 #### 从特征表示中筛选输入
 
-设 $\Phi(X)\in\mathbb R^{N\times p}$ 已包含原特征, 排名, 滞后等表示. 特征筛选返回列索引集合 $S\subseteq\{1,\ldots,p\}$, 模型使用 $\Phi(X)_{:,S}$. 筛选可按下列方式进行.
+设 $\Phi(X)\in\mathbb R^{N\times p}$ 已包含原特征, 排名, 滞后等表示. 特征筛选返回列索引集合 $S\subseteq\lbrace1,\ldots,p\rbrace$, 模型使用 $\Phi(X)_{:,S}$. 筛选可按下列方式进行.
 
 | `field` | 方法 | 怎么筛选 |
 | :--- | :--- | :--- |
@@ -1649,7 +1649,7 @@ $$
 $$
 \mathrm dL_X[H]=\mathrm d\widetilde L_{g(X)}[\mathrm dg_X[H]],
 \qquad
-\frac{\partial L}{\partial X}=(\mathrm dg_X)^*\left.\frac{\partial\widetilde L}{\partial Z}\right|_{Z=g(X)}.
+\frac{\partial L}{\partial X}=(\mathrm dg_X)^{\ast}\left.\frac{\partial\widetilde L}{\partial Z}\right|_{Z=g(X)}.
 $$
 
 这里 $*$ 表示相对于所选内积的伴随. 下面的例子沿用回归记号. 固定设计矩阵 $X\in\mathbb R^{N\times d}$, 以 $A\in\mathbb R^{d\times p}$ 为基点, $H$ 为对 $A$ 的扰动方向. 对 $g(A)=XA$, 有 $\mathrm dg_A[H]=XH$. 因此, 若损失对 $Z=XA$ 的梯度为 $G\in\mathbb R^{N\times p}$, 则
@@ -1776,13 +1776,13 @@ $$
 
 $$
 \operatorname{conv}(S)=
-\left\{\sum_{i=1}^{m}w_i x_i :
-m\ge1,\ x_i\in S,\ w_i\ge0,\ \sum_{i=1}^{m}w_i=1\right\}.
+\left\lbrace\sum_{i=1}^{m}w_i x_i :
+m\ge1,\ x_i\in S,\ w_i\ge0,\ \sum_{i=1}^{m}w_i=1\right\rbrace.
 $$
 
 例如, 二维的 $\lVert\beta\rVert_1\le1$ 是菱形, 等于四个顶点 $(\pm1,0)$, $(0,\pm1)$ 的凸包. $\lVert\beta\rVert_2\le1$ 则是圆盘. 菱形的顶点落在坐标轴上, 这给出了稀疏回归的几何直觉: 若损失的最低可达等值线在顶点接触菱形, 对应解就有一个零系数.
 
-函数 $J$ 的 "上图" (`epigraph`) 是 $\operatorname{epi}(J)=\{(\beta,s):s\ge J(\beta)\}$. $J$ 是凸函数当且仅当它的上图是凸集. 若 $g\in\partial J(\beta)$, 超平面
+函数 $J$ 的 "上图" (`epigraph`) 是 $\operatorname{epi}(J)=\lbrace(\beta,s):s\ge J(\beta)\rbrace$. $J$ 是凸函数当且仅当它的上图是凸集. 若 $g\in\partial J(\beta)$, 超平面
 
 $$
 s=J(\beta)+g^\top(u-\beta)
@@ -1804,9 +1804,9 @@ $$
 例如, 考虑在 $[-1,1]^d$ 内最小化平方误差 $L(\beta)$, 并要求至多 $k$ 个非零系数. 记 $\lVert\beta\rVert_0$ 为非零系数个数. 在这个盒子内, $\lVert\beta\rVert_1\le\lVert\beta\rVert_0$, 所以
 
 $$
-\{\beta\in[-1,1]^d:\lVert\beta\rVert_0\le k\}
+\lbrace\beta\in[-1,1]^d:\lVert\beta\rVert_0\le k\rbrace
 \subseteq
-\{\beta\in[-1,1]^d:\lVert\beta\rVert_1\le k\}.
+\lbrace\beta\in[-1,1]^d:\lVert\beta\rVert_1\le k\rbrace.
 $$
 
 右侧是凸集, 可以用它替代原来的稀疏约束. `lasso` 使用同样的 `L1` 范数, 以惩罚形式最小化 $L(\beta)+\lambda\lVert\beta\rVert_1$. 松弛解的非零系数个数仍可能超过 $k$.
@@ -1816,7 +1816,7 @@ $$
 | 关键字 | 改哪里 | 例子 |
 | --- | --- | --- |
 | `soft`( "软化") | 把硬操作换成连续或光滑的近似. | `softmax` 把分数转换为概率权重. 最大分数唯一时, 温度趋于零, 权重趋于最大分数对应的独热向量. |
-| `relaxation`( "松弛") | 修改优化问题, 使其更容易求解. 例如, 扩大可行域. | 把 $z_i\in\{0,1\}$ 放宽为 $z_i\in[0,1]$. 保持目标不变时, 松弛问题的最优值是原最小化问题最优值的下界. |
+| `relaxation`( "松弛") | 修改优化问题, 使其更容易求解. 例如, 扩大可行域. | 把 $z_i\in\lbrace0,1\rbrace$ 放宽为 $z_i\in[0,1]$. 保持目标不变时, 松弛问题的最优值是原最小化问题最优值的下界. |
 
 同一个问题可以用到两者. 把独热向量的可行集扩大到整个概率单纯形, 是对可行域做 "松弛". 用 `softmax` 从分数生成单纯形上的概率权重, 是对硬选择做 "软化".
 
@@ -1844,19 +1844,19 @@ $$
 
 #### 软索引与加权选择
 
-设 $x_i$ 是第 $i$ 个候选项的分数, $w_i=[\operatorname{softmax}_\tau(x)]_i$. 硬选择返回最大分数所在的索引 $i^*\in\arg\max_i x_i$. 若索引 $1,\ldots,d$ 具有数值含义, 可用 "软索引" (`softargmax`) 返回加权平均:
+设 $x_i$ 是第 $i$ 个候选项的分数, $w_i=[\operatorname{softmax}_\tau(x)]_i$. 硬选择返回最大分数所在的索引 $i^{\ast}\in\arg\max_i x_i$. 若索引 $1,\ldots,d$ 具有数值含义, 可用 "软索引" (`softargmax`) 返回加权平均:
 
 $$
 \operatorname{softargmax}_\tau(x)=\sum_{i=1}^d i\,w_i.
 $$
 
-更一般地, 给第 $i$ 个候选项配一个标量或向量 $a_i$. 将硬选择 $a_{i^*}$ 平滑为
+更一般地, 给第 $i$ 个候选项配一个标量或向量 $a_i$. 将硬选择 $a_{i^{\ast}}$ 平滑为
 
 $$
 \sum_{i=1}^d w_i a_i.
 $$
 
-取 $a_i=i$ 得到软索引, 取 $a_i$ 为网格坐标可得到软位置, 取 $a_i$ 为特征向量可得到加权特征. 最大分数唯一时, $\tau\downarrow0$ 的极限为 $a_{i^*}$. 若有多个并列最大项, 极限是这些项对应 $a_i$ 的平均. 候选项只是类别标签时, 可以用权重向量表示选择.
+取 $a_i=i$ 得到软索引, 取 $a_i$ 为网格坐标可得到软位置, 取 $a_i$ 为特征向量可得到加权特征. 最大分数唯一时, $\tau\downarrow0$ 的极限为 $a_{i^{\ast}}$. 若有多个并列最大项, 极限是这些项对应 $a_i$ 的平均. 候选项只是类别标签时, 可以用权重向量表示选择.
 
 #### 软排名
 
@@ -1906,9 +1906,9 @@ $$
 对于 1.4 节定义的正则化目标 $J$, 若数据损失 $L$ 可微, 近端梯度法先计算 $v_k=\beta_k-\eta_k\frac{\partial L}{\partial\beta}(\beta_k)$, 再解
 
 $$
-\beta_{k+1}\in\arg\min_u\left\{
+\beta_{k+1}\in\arg\min_u\left\lbrace
 \frac{\lVert u-v_k\rVert_2^2}{2\eta_k}+\lambda\Omega(u)
-\right\}.
+\right\rbrace.
 $$
 
 当 $\Omega(u)=\lVert u\rVert_1$ 时, 这一步对每个坐标做软阈值处理, 可将绝对值较小的坐标直接设为零.

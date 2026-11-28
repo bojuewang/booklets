@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
 **Version:** 1.0.0\
-**Last Updated:** 2026-11-28 18:16:46
+**Last Updated:** 2026-11-28 18:21:53
 
 # Booklet 编辑规范
 
@@ -34,3 +34,6 @@
 - 独立公式使用双美元符号 `$$` 定界, 起止定界符各占一行.
 - 行内公式使用单个美元符号 `$` 定界, 例如 `$\operatorname{dcor}(U,V)$`.
 - 禁止使用带 `math` 标记的围栏代码块书写公式.
+- 公式内使用显式 LaTeX 命令书写可能与 Markdown 语法冲突的符号. 星号下标写作 `h_{\ast}`, 以免裸星号被解析为强调标记.
+- 可伸缩花括号写作 `\left\lbrace ... \right\rbrace`, 范数写作 `\lVert ... \rVert`, 以免 Markdown 消耗标点前的反斜杠.
+- 修改公式后, 用 GitHub 的 `Preview` 检查受影响的行内公式和独立公式. 确认公式完整显示, 相邻正文的格式正常, 页面无 MathJax 报错. [GitHub 公式文档](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions)
