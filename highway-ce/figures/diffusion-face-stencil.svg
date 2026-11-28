@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-labelledby="title">
+  <title id="title">纵向界面的水深插值与二维水面坡度</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#a84927"/>
+    </marker>
+  </defs>
+  <rect width="800" height="340" rx="10" fill="#f7f8f5"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#243949" font-size="17">
+    <text x="28" y="34" font-size="21" font-weight="bold">共享界面 f 上需要两种坡度</text>
+    <rect x="55" y="62" width="390" height="228" fill="#edf1f2" stroke="#657c88"/>
+    <rect x="55" y="138" width="390" height="76" fill="#d5e9ec"/>
+    <path d="M55 138H445M55 214H445M230 62V290" stroke="#657c88" fill="none"/>
+    <path d="M230 138V214" stroke="#a84927" stroke-width="4"/>
+    <path d="M139 107V252M339 107V252" stroke="#22737c" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M144 176H334" stroke="#a84927" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <g fill="#243949">
+      <circle cx="139" cy="176" r="5"/><circle cx="339" cy="176" r="5"/>
+      <circle cx="139" cy="100" r="4"/><circle cx="339" cy="100" r="4"/>
+      <circle cx="139" cy="252" r="4"/><circle cx="339" cy="252" r="4"/>
+    </g>
+    <text x="113" y="201">L</text><text x="352" y="201">R</text><text x="239" y="159" fill="#a84927">f</text>
+    <text x="485" y="108">橙色：用 L、R 的水面高差</text>
+    <text x="485" y="133">计算界面的纵向坡度。</text>
+    <text x="485" y="184">青色：由上下相邻面重建</text>
+    <text x="485" y="209">界面的横向坡度。</text>
+    <text x="485" y="263">两个坡度共同决定 D<tspan baseline-shift="sub" font-size="12">f</tspan>。</text>
+    <text x="55" y="318">纵向 ξ 向右，横向 η 沿列方向</text>
+  </g>
+</svg>

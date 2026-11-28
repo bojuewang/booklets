@@ -7,3 +7,4 @@
 - [Terminal Benchmarks with Harbor](terminal-benchmarks-with-harbor/booklet.md)（提纲）
 - [Numerical PDEs](numerical-pdes/booklet.md)（提纲）
 - [Computational Topology](computational-topology/booklet.md)（提纲）
+- [Highway CE](highway-ce/booklet.md)（已有正文）

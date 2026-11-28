@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>公路三维高程模型</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b31;
+      --muted: #52636a;
+      --line: #d8ddd8;
+      --paper: #faf9f4;
+      --white: #fffefb;
+      --accent: #244e50;
+      --warm: #a65a35;
+      font-family: "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    main { max-width: 1320px; margin: auto; padding: 30px clamp(14px, 4vw, 46px) 38px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+    h1 { margin: 0 0 20px; font-size: clamp(24px, 4vw, 40px); letter-spacing: -.035em; }
+    a { color: var(--accent); }
+    header a { white-space: nowrap; font-size: 14px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 294px); gap: 14px; }
+    .plot, .controls { background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+    .plot { margin: 0; overflow: hidden; min-width: 0; }
+    canvas {
+      display: block;
+      width: 100%;
+      height: clamp(360px, 60vh, 630px);
+      background: #f4f6f2;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    canvas:focus-visible { outline: 3px solid #4a8583; outline-offset: -3px; }
+    figcaption { padding: 13px 16px; }
+    .legend { display: grid; grid-template-columns: auto minmax(90px, 1fr) auto; align-items: center; column-gap: 9px; max-width: 375px; }
+    .legend small, .hint { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .legend-bar { height: 9px; border-radius: 2px; }
+    .hint { display: block; margin-top: 7px; }
+    .controls { padding: 16px; }
+    [hidden] { display: none !important; }
+    .field { display: block; margin: 0 0 15px; }
+    .field-title { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 6px; font-size: 14px; font-weight: 650; }
+    output { font-weight: 500; font-variant-numeric: tabular-nums; }
+    select, button { min-height: 36px; font: inherit; }
+    select { width: 100%; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); margin: 3px 0 0; }
+    .buttons { display: flex; gap: 6px; margin-bottom: 17px; }
+    button { cursor: pointer; padding: 4px 10px; color: var(--accent); background: #f1f5f3; border: 1px solid var(--line); border-radius: 5px; font-size: 13px; }
+    button:hover { background: #e1eeea; }
+    .readout { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); }
+    .readout > div { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding: 6px 0; gap: 8px; }
+    dt { font-size: 13px; color: var(--muted); }
+    dd { margin: 0; font-weight: 650; font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+    dt.tangent { color: #176572; }
+    dt.across { color: #9b4f31; }
+    .note { margin: 13px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .error { color: #9a432a; margin: 0 0 16px; }
+    @media(max-width: 835px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      canvas { height: clamp(330px, 55vh, 480px); }
+      .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+      .readout { grid-column: 1 / -1; }
+      .note { grid-column: 1 / -1; }
+      .buttons { align-self: end; flex-wrap: wrap; }
+    }
+    @media(max-width: 385px) {
+      canvas { height: 310px; }
+      .controls { grid-template-columns: minmax(0, 1fr); }
+      header { flex-wrap: wrap; gap: 0; margin-bottom: 14px; }
+      h1 { margin-bottom: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>公路三维高程模型</h1>
+      <a href="../booklet.md">返回小册子</a>
+    </header>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="layout" id="viewer" hidden>
+      <figure class="plot">
+        <canvas id="surface" tabindex="0"
+          aria-label="道路高程三维图，方向键旋转，正负号缩放，Home 键复位"
+          aria-describedby="plot-hint">
+          本图需要浏览器支持 Canvas。
+        </canvas>
+        <figcaption>
+          <div class="legend" aria-label="两种路面使用同一高程色标">
+            <small id="minHeight"></small>
+            <div class="legend-bar" id="legendBar"></div>
+            <small id="maxHeight"></small>
+          </div>
+          <small class="hint" id="plot-hint">拖动旋转，滚轮缩放。可点选路面，也可用右侧滑块定位。青线沿道路方向，橙线沿横断面。</small>
+        </figcaption>
+      </figure>
+      <section class="controls" aria-label="模型和取样控制">
+        <label class="field">
+          <span class="field-title">道路模型</span>
+          <select id="model">
+            <option value="cartesian">直道 · 笛卡尔坐标</option>
+            <option value="polar">圆弯 · 极坐标</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-title"><span>竖向夸张</span><output id="verticalValue" for="vertical"></output></span>
+          <input type="range" id="vertical" min="1" max="180" step="1" value="55">
+        </label>
+        <div class="buttons" aria-label="视图操作">
+          <button type="button" id="zoomIn" aria-label="放大">＋</button>
+          <button type="button" id="zoomOut" aria-label="缩小">−</button>
+          <button type="button" id="top">俯视</button>
+          <button type="button" id="reset">复位</button>
+        </div>
+        <label class="field">
+          <span class="field-title"><span id="alongLabel">沿道路</span><output id="alongValue" for="along"></output></span>
+          <input type="range" id="along" min="0" step="1">
+        </label>
+        <label class="field">
+          <span class="field-title"><span id="acrossLabel">横穿道路</span><output id="acrossValue" for="across"></output></span>
+          <input type="range" id="across" min="0" step="1">
+        </label>
+        <dl class="readout" aria-live="polite">
+          <div><dt>水平坐标 X，Y</dt><dd id="physical"></dd></div>
+          <div><dt>高程 H</dt><dd id="height"></dd></div>
+          <div><dt class="tangent">沿道路的坡度</dt><dd id="longSlope"></dd></div>
+          <div><dt class="across">横穿道路的坡度</dt><dd id="crossSlope"></dd></div>
+        </dl>
+        <p class="note" id="coordinateHint"></p>
+        <p class="note">竖向夸张只改变绘图比例。取样值使用实际高程，坡度为沿正方向每米水平距离的高程变化率。路面与偏导由 Wolfram Engine 计算。</p>
+      </section>
+    </div>
+    <noscript>请启用 JavaScript 以旋转和取样三维图。</noscript>
+  </main>
+  <script src="road-surfaces-data.js"></script>
+  <script>
+    (() => {
+      const get = id => document.getElementById(id);
+      const models = window.ROAD_SURFACES;
+      const canvas = get('surface');
+      const ctx = canvas.getContext('2d');
+      if (!models?.cartesian || !models?.polar || !ctx) {
+        const error = get('error');
+        error.hidden = false;
+        error.textContent = '未能加载三维模型。请确认浏览器支持 Canvas，并把页面与 road-surfaces-data.js 放在同一目录。';
+        return;
+      }
+
+      const modelSelect = get('model');
+      const vertical = get('vertical');
+      const along = get('along');
+      const across = get('across');
+      // Keep the two interactive plots on the scale shared by the Wolfram previews.
+      const palette = [
+        [250, 237, 145], [250, 163, 33], [201, 79, 64],
+        [122, 31, 92], [43, 18, 77]
+      ];
+      const [lo, hi] = [99.35, 100.18];
+      const heightUnit = new Intl.NumberFormat('zh-CN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      const coordinateUnit = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 3});
+      const clamp = (value, lower, upper) => Math.min(upper, Math.max(lower, value));
+      const colorString = rgb => 'rgb(' + rgb.join(',') + ')';
+      const slope = grade => {
+        const value = grade * 100;
+        return (Math.abs(value) < 0.005 ? '0.00' : (value > 0 ? '+' : '') + value.toFixed(2)) + '%';
+      };
+      let road, limits, projected, width, height;
+      let yaw = -0.23, pitch = 0.61, zoom = 1, frame = 0;
+      let drag = null;
+      get('minHeight').textContent = heightUnit.format(lo) + ' m';
+      get('maxHeight').textContent = heightUnit.format(hi) + ' m';
+      get('legendBar').style.background = 'linear-gradient(90deg,' + palette.map(colorString).join(',') + ')';
+
+      function colorAt(z) {
+        const t = clamp((z - lo) / (hi - lo), 0, 1) * (palette.length - 1);
+        const i = Math.min(Math.floor(t), palette.length - 2);
+        return colorString(palette[i].map((value, j) => Math.round(value + (t - i) * (palette[i + 1][j] - value))));
+      }
+
+      function updateReadout() {
+        const i = Number(along.value);
+        const j = Number(across.value);
+        const value = road.samples[i][j];
+        const isPolar = modelSelect.value === 'polar';
+        const first = coordinateUnit.format(road.along[i]) + (isPolar ? ' rad' : ' m');
+        const second = coordinateUnit.format(road.across[j]) + ' m';
+        get('verticalValue').value = vertical.value + '×';
+        get('alongValue').value = first;
+        get('acrossValue').value = second;
+        along.setAttribute('aria-valuetext', first);
+        across.setAttribute('aria-valuetext', second);
+        vertical.setAttribute('aria-valuetext', vertical.value + ' 倍');
+        get('physical').textContent = value.slice(0, 2).map(coordinateUnit.format).join('，') + ' m';
+        get('height').textContent = heightUnit.format(value[2]) + ' m';
+        get('longSlope').textContent = slope(value[3]);
+        get('crossSlope').textContent = slope(value[4]);
+        requestDraw();
+      }
+
+      function setModel() {
+        road = models[modelSelect.value];
+        const isPolar = modelSelect.value === 'polar';
+        along.max = road.along.length - 1;
+        across.max = road.across.length - 1;
+        along.value = Math.round(Number(along.max) / 2);
+        across.value = Math.round(Number(across.max) / 2);
+        get('alongLabel').textContent = '沿道路 ' + road.alongName;
+        get('acrossLabel').textContent = '横穿道路 ' + road.acrossName;
+        get('coordinateHint').textContent = isPolar
+          ? '沿弧线是 θ 增大的方向，径向是 ρ 增大的方向。沿弧坡度等于高度对 θ 的偏导除以 ρ。'
+          : '两项坡度分别是 H 对 X、Y 的偏导，均沿坐标增大的方向。';
+        const points = road.samples.flat();
+        const xs = points.map(point => point[0]);
+        const ys = points.map(point => point[1]);
+        limits = {xMin: Math.min(...xs), xMax: Math.max(...xs), yMin: Math.min(...ys), yMax: Math.max(...ys)};
+        resetView();
+        updateReadout();
+      }
+
+      function resetView() {
+        yaw = modelSelect.value === 'polar' ? 0.85 : -0.23;
+        pitch = 0.61;
+        zoom = 1;
+        requestDraw();
+      }
+
+      function requestDraw() {
+        if (!frame) frame = requestAnimationFrame(draw);
+      }
+
+      function makeProjector() {
+        const centerX = (limits.xMin + limits.xMax) / 2;
+        const centerY = (limits.yMin + limits.yMax) / 2;
+        const midHeight = (lo + hi) / 2;
+        const exaggeration = Number(vertical.value);
+        const cosYaw = Math.cos(yaw), sinYaw = Math.sin(yaw);
+        const cosPitch = Math.cos(pitch), sinPitch = Math.sin(pitch);
+        const rotation = (x, y, z) => {
+          const horizontal = (x - centerX) * cosYaw - (y - centerY) * sinYaw;
+          const lateral = (x - centerX) * sinYaw + (y - centerY) * cosYaw;
+          const lifted = (z - midHeight) * exaggeration;
+          return [horizontal, lateral * sinPitch + lifted * cosPitch, -lateral * cosPitch + lifted * sinPitch];
+        };
+        const border = [limits.xMin, limits.xMax].flatMap(x =>
+          [limits.yMin, limits.yMax].flatMap(y => [lo, hi].map(z => rotation(x, y, z))));
+        const spanX = 2 * Math.max(...border.map(point => Math.abs(point[0])));
+        const spanY = 2 * Math.max(...border.map(point => Math.abs(point[1])));
+        const scale = zoom * Math.min((width - 67) / Math.max(1, spanX), (height - 67) / Math.max(1, spanY));
+        return (x, y, z) => {
+          const [right, up, depth] = rotation(x, y, z);
+          return [width / 2 + right * scale, height / 2 - up * scale, depth];
+        };
+      }
+
+      function trace(points, style, weight, dash = []) {
+        if (points.length < 2) return;
+        ctx.beginPath();
+        ctx.moveTo(points[0][0], points[0][1]);
+        for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+        ctx.strokeStyle = style;
+        ctx.lineWidth = weight;
+        ctx.setLineDash(dash);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      function label(point, text, dx, dy, align = 'left', strong = false) {
+        ctx.font = (strong ? '650 ' : '') + '12px system-ui, sans-serif';
+        ctx.textAlign = align;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#f4f6f2';
+        ctx.strokeText(text, point[0] + dx, point[1] + dy);
+        ctx.fillStyle = '#293c42';
+        ctx.fillText(text, point[0] + dx, point[1] + dy);
+      }
+
+      function chartBase(project) {
+        const {xMin, xMax, yMin, yMax} = limits;
+        for (let tick = 0; tick <= 4; tick++) {
+          const fraction = tick / 4;
+          const x = xMin + fraction * (xMax - xMin);
+          const y = yMin + fraction * (yMax - yMin);
+          trace([project(x, yMin, lo), project(x, yMax, lo)], '#dce4e0', 0.9);
+          trace([project(xMin, y, lo), project(xMax, y, lo)], '#dce4e0', 0.9);
+        }
+        trace([project(xMax, yMin, lo), project(xMin, yMin, lo), project(xMin, yMax, lo)], '#839694', 1.35);
+        trace([project(xMin, yMin, lo), project(xMin, yMin, hi)], '#839694', 1.35);
+      }
+
+      function chartLabels(project) {
+        const {xMin, xMax, yMin, yMax} = limits;
+        label(project(xMax, yMin, lo), 'X (m)', 5, 11, 'left', true);
+        label(project(xMin, yMax, lo), 'Y (m)', -5, -7, 'right', true);
+        label(project(xMin, yMin, hi), 'H (m)', -7, -8, 'right', true);
+        if (Math.cos(pitch) < 0.16) return;
+        for (let i = 0; i <= 3; i++) {
+          const h = lo + i / 3 * (hi - lo);
+          const tick = project(xMin, yMin, h);
+          trace([[tick[0] - 4, tick[1]], [tick[0] + 3, tick[1]]], '#839694', 1);
+          label(tick, heightUnit.format(h), -8, 4, 'right');
+        }
+      }
+
+      function draw() {
+        frame = 0;
+        const bounds = canvas.getBoundingClientRect();
+        width = bounds.width;
+        height = bounds.height;
+        if (width < 80 || height < 80) return;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const screenWidth = Math.round(width * ratio);
+        const screenHeight = Math.round(height * ratio);
+        if (canvas.width !== screenWidth || canvas.height !== screenHeight) {
+          canvas.width = screenWidth;
+          canvas.height = screenHeight;
+        }
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+        const project = makeProjector();
+        chartBase(project);
+        projected = road.samples.map(row => row.map(point => project(...point)));
+        const cells = [];
+        for (let i = 0; i < projected.length - 1; i++) {
+          for (let j = 0; j < projected[i].length - 1; j++) {
+            const corners = [projected[i][j], projected[i + 1][j], projected[i + 1][j + 1], projected[i][j + 1]];
+            const z = (road.samples[i][j][2] + road.samples[i + 1][j][2] +
+              road.samples[i + 1][j + 1][2] + road.samples[i][j + 1][2]) / 4;
+            const depth = corners.reduce((sum, point) => sum + point[2], 0) / 4;
+            cells.push({corners, z, depth});
+          }
+        }
+        cells.sort((a, b) => a.depth - b.depth);
+        for (const {corners, z} of cells) {
+          ctx.beginPath();
+          ctx.moveTo(corners[0][0], corners[0][1]);
+          for (const corner of corners.slice(1)) ctx.lineTo(corner[0], corner[1]);
+          ctx.closePath();
+          ctx.fillStyle = colorAt(z);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(32, 43, 49, 0.21)';
+          ctx.lineWidth = 0.55;
+          ctx.stroke();
+        }
+        trace(projected.map(row => row[0]), '#423748', 1.3);
+        trace(projected.map(row => row.at(-1)), '#423748', 1.3);
+        const mid = Number(across.max) / 2;
+        if (Number.isInteger(mid)) trace(projected.map(row => row[mid]), '#fff4d8', 1.55, [7, 4]);
+        const i = Number(along.value), j = Number(across.value);
+        trace(projected.map(row => row[j]), 'rgba(255,255,255,0.82)', 3.4);
+        trace(projected.map(row => row[j]), '#19727c', 1.65);
+        trace(projected[i], 'rgba(255,255,255,0.82)', 3.4);
+        trace(projected[i], '#b25c37', 1.65);
+        const selected = projected[i][j];
+        ctx.beginPath();
+        ctx.arc(selected[0], selected[1], 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#fffdf2';
+        ctx.fill();
+        ctx.strokeStyle = '#263c42';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        chartLabels(project);
+      }
+
+      function pick(x, y) {
+        if (!projected) return;
+        const bounds = canvas.getBoundingClientRect();
+        let closest = 14 ** 2, target;
+        projected.forEach((row, i) => row.forEach((point, j) => {
+          const distance = (point[0] - x + bounds.left) ** 2 + (point[1] - y + bounds.top) ** 2;
+          if (distance < closest) {
+            closest = distance;
+            target = [i, j];
+          }
+        }));
+        if (target) {
+          along.value = target[0];
+          across.value = target[1];
+          updateReadout();
+        }
+      }
+
+      function changeZoom(factor) {
+        zoom = clamp(zoom * factor, 0.55, 3.2);
+        requestDraw();
+      }
+
+      canvas.addEventListener('pointerdown', event => {
+        if (drag || event.button !== 0) return;
+        canvas.setPointerCapture(event.pointerId);
+        drag = {id: event.pointerId, x: event.clientX, y: event.clientY, distance: 0};
+      });
+      canvas.addEventListener('pointermove', event => {
+        if (!drag || drag.id !== event.pointerId) return;
+        const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+        drag.x = event.clientX;
+        drag.y = event.clientY;
+        drag.distance += Math.hypot(dx, dy);
+        if (drag.distance <= 4) return;
+        yaw += dx * 0.009;
+        pitch = clamp(pitch + dy * 0.008, 0.1, Math.PI / 2);
+        requestDraw();
+      });
+      canvas.addEventListener('pointerup', event => {
+        if (!drag || drag.id !== event.pointerId) return;
+        if (drag.distance <= 4) pick(event.clientX, event.clientY);
+        drag = null;
+      });
+      canvas.addEventListener('lostpointercapture', () => { drag = null; });
+      canvas.addEventListener('wheel', event => {
+        event.preventDefault();
+        changeZoom(Math.exp(-clamp(event.deltaY, -450, 450) * 0.0015));
+      }, {passive: false});
+      canvas.addEventListener('keydown', event => {
+        switch (event.key) {
+          case 'ArrowLeft': yaw -= 0.12; break;
+          case 'ArrowRight': yaw += 0.12; break;
+          case 'ArrowUp': pitch = clamp(pitch + 0.10, 0.1, Math.PI / 2); break;
+          case 'ArrowDown': pitch = clamp(pitch - 0.10, 0.1, Math.PI / 2); break;
+          case '+': case '=': changeZoom(1.13); break;
+          case '-': changeZoom(1 / 1.13); break;
+          case 'Home': resetView(); break;
+          default: return;
+        }
+        event.preventDefault();
+        requestDraw();
+      });
+      get('top').addEventListener('click', () => { pitch = Math.PI / 2; requestDraw(); });
+      get('reset').addEventListener('click', () => { vertical.value = 55; resetView(); updateReadout(); });
+      get('zoomIn').addEventListener('click', () => changeZoom(1.15));
+      get('zoomOut').addEventListener('click', () => changeZoom(1 / 1.15));
+      modelSelect.addEventListener('change', setModel);
+      [along, across, vertical].forEach(control => control.addEventListener('input', updateReadout));
+      get('viewer').hidden = false;
+      new ResizeObserver(requestDraw).observe(canvas);
+      setModel();
+    })();
+  </script>
+</body>
+</html>

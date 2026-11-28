@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" role="img" aria-labelledby="title desc">
+  <title id="title">超高过渡、汇流路径与水深</title>
+  <desc id="desc">横断面从向外倾斜变为水平再向内倾斜。俯视图示意潜在积水与流向。局部剖面标出降雨、路面、水面和水深。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#146887"/>
+    </marker>
+  </defs>
+  <rect width="820" height="520" rx="12" fill="#f5f9fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#21384a" font-size="17">
+    <text x="28" y="35" font-size="21" font-weight="bold">同一侧车道的横坡随里程翻转</text>
+    <g text-anchor="middle">
+      <text x="165" y="71">A · 正常路拱的一侧</text>
+      <text x="410" y="71">B · 零横坡断面</text>
+      <text x="655" y="71">C · 全超高</text>
+      <text x="165" y="145">向外缘下降</text>
+      <text x="410" y="145">横向高程相同</text>
+      <text x="655" y="145">向道路中线下降</text>
+    </g>
+    <path d="M92 92L238 120M337 106H483M582 120L728 92" fill="none" stroke="#21384a" stroke-width="4"/>
+    <g fill="none" stroke="#146887" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M143 88L201 99"/>
+      <path d="M692 88L634 99"/>
+    </g>
+    <path d="M28 164H792M28 405H792" stroke="#c9d9e2"/>
+    <text x="28" y="194" font-size="21" font-weight="bold">俯视图中的汇流路径</text>
+    <text x="169" y="222">沿里程 s 向下游</text>
+    <path d="M325 215H766" stroke="#146887" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="169" y="237" width="602" height="124" fill="#e5edf2" stroke="#728b9d" stroke-width="2"/>
+    <path d="M169 299H771" stroke="#8299aa" stroke-dasharray="10 7"/>
+    <text x="28" y="243">道路中线</text>
+    <text x="28" y="366">外侧路缘</text>
+    <path d="M343 348C390 318 477 310 546 320C599 327 627 336 650 348C561 359 426 357 343 348Z" fill="#a7d8e8" stroke="#529bb4"/>
+    <path d="M471 233V367" stroke="#a74829" stroke-width="2" stroke-dasharray="6 5"/>
+    <g fill="none" stroke="#146887" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M207 259Q242 277 266 319"/>
+      <path d="M280 274Q324 307 348 342"/>
+      <path d="M392 340Q458 336 517 337"/>
+      <path d="M544 337Q601 322 624 295"/>
+      <path d="M651 331Q704 309 735 256"/>
+    </g>
+    <text x="471" y="389" text-anchor="middle" fill="#a74829">B · 零横坡</text>
+    <rect x="648" y="376" width="19" height="13" fill="#a7d8e8" stroke="#529bb4"/>
+    <text x="675" y="389">可能积水区</text>
+    <text x="28" y="440" font-size="21" font-weight="bold">B 处局部横断面</text>
+    <path d="M226 453L605 466V496H226Z" fill="#a7d8e8"/>
+    <path d="M226 453L605 466" stroke="#146887" stroke-width="3"/>
+    <path d="M226 496H605" stroke="#21384a" stroke-width="4"/>
+    <path d="M411 460V494M405 460H417M405 494H417" stroke="#a74829" stroke-width="2"/>
+    <text x="425" y="483">水深 h</text>
+    <text x="623" y="470">水面 H</text>
+    <text x="623" y="503">路面 b</text>
+    <text x="228" y="433" fill="#146887">降雨 r</text>
+    <g fill="none" stroke="#146887" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M319 416V450"/>
+      <path d="M382 416V452"/>
+      <path d="M503 416V456"/>
+      <path d="M561 416V458"/>
+    </g>
+  </g>
+</svg>
