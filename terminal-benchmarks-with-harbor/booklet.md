@@ -1,12 +1,12 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.2\
-**Last Updated:** 2026-11-28 22:10:15
+**Version:** 1.0.3\
+**Last Updated:** 2026-11-28 22:17:07
 
 # Terminal Benchmarks with Harbor
 
-状态为 「提纲」.
+状态为「提纲」.
 
-本册讨论如何用 `Harbor` 定义, 运行和验证可复现的终端基准任务.
+本册讨论如何用 Harbor 定义, 运行和验证可复现的终端基准任务.
 
 - 写明任务初始状态, 可用输入和可观察的完成条件.
 - 固定镜像, 依赖和运行参数, 在干净环境中验证任务能启动.

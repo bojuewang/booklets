@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.3\
-**Last Updated:** 2026-11-28 22:10:57
+**Version:** 1.0.4\
+**Last Updated:** 2026-11-28 22:17:07
 
 # Statistical Learning
 
@@ -8,12 +8,12 @@
 
 | Term | Notation |
 | :--- | :--- |
-| `predictors` | $x$ |
-| `predicting` | $\hat f$ |
-| `prediction` | $\hat y=\hat f(x)$ |
-| `response` | $y$ |
+| predictors | $x$ |
+| predicting | $\hat f$ |
+| prediction | $\hat y=\hat f(x)$ |
+| response | $y$ |
 
-表示概念的下标用小写字段缩写, 例如 `exc`(「超额」, `excess`), `obs`(「观测」, `observed`) 和 `frob`(`Frobenius`). 样本编号, 时间, 坐标, 阶数以及用来指定对象的数学符号沿用各节定义, 例如 $`M_X`$ 中的 $X$. 金融面板数据统一采用 $`y_{t,i}`$, 时间索引 $t$ 在前, 「证券」 (`instrument`) 索引 $i$ 在后.
+表示概念的下标用小写字段缩写, 例如 `exc`(「超额」, `excess`), `obs`(「观测」, `observed`) 和 `frob`(Frobenius). 样本编号, 时间, 坐标, 阶数以及用来指定对象的数学符号沿用各节定义, 例如 $`M_X`$ 中的 $X$. 金融面板数据统一采用 $`y_{t,i}`$, 时间索引 $t$ 在前, 「证券」 (`instrument`) 索引 $i$ 在后.
 
 ## 1.1 组合计数
 
@@ -62,7 +62,7 @@ $$
 
 ### 分布的定义
 
-随机变量 $X$ 的 「分布」 (`distribution`) 是它在取值空间上诱导的概率测度. 对取值空间中的任意可测集合 $A$, 定义
+随机变量 $X$ 的 「分布」 (distribution) 是它在取值空间上诱导的概率测度. 对取值空间中的任意可测集合 $A$, 定义
 
 $$
 P_X(A)=\mathbb P(X\in A)
@@ -176,7 +176,7 @@ $$
 
 ### 分位数
 
-对随机变量 $Z$, 记 $`q_\alpha(Z)`$ 为它的 $\alpha$ 「分位数」 (`quantile`). 对 $0<\alpha<1$, 定义为
+对随机变量 $Z$, 记 $`q_\alpha(Z)`$ 为它的 $\alpha$ 「分位数」 (quantile). 对 $0<\alpha<1$, 定义为
 
 $$
 q_\alpha(Z)=\inf\lbrace z:\mathbb P(Z\le z)\ge\alpha\rbrace.
@@ -190,19 +190,19 @@ $$
 
 例如, $`q_{0.5}(Z)`$ 是按此定义取的中位数, $`q_{0.95}(Z)`$ 是第 95 百分位数.
 
-### 自信息, 熵与 `KL` 散度
+### 自信息, 熵与 KL 散度
 
-离散分布 $P$ 的概率质量函数记为 $p$. 结果 $x$ 的 「自信息」 (`self-information`) 是 $`I_P(x)=-\log p(x)`$. 结果越罕见, 自信息越大. 「熵」 (`entropy`) 是按真实分布取平均的自信息:
+离散分布 $P$ 的概率质量函数记为 $p$. 结果 $x$ 的 「自信息」 (self-information) 是 $`I_P(x)=-\log p(x)`$. 结果越罕见, 自信息越大. 「熵」 (entropy) 是按真实分布取平均的自信息:
 
 $$
 H(P)=\mathbb E[I_P(X)]=-\sum_x p(x)\log p(x).
 $$
 
-取以 $2$ 为底的对数时, 单位为 「比特」 (`bit`). 取自然对数时, 单位为 「奈特」 (`nat`). 例如, 公平硬币的一次结果有 $1$ 比特自信息, 熵也是 $1$ 比特.
+取以 $2$ 为底的对数时, 单位为 「比特」 (bit). 取自然对数时, 单位为 「奈特」 (nat). 例如, 公平硬币的一次结果有 $1$ 比特自信息, 熵也是 $1$ 比特.
 
 #### 交叉熵
 
-若结果来自真实分布 $P$, 用预测分布 $\hat P$ 的概率质量函数 $\hat p$ 对结果打分, 则 「交叉熵」 (`cross entropy`) 是平均负对数预测概率:
+若结果来自真实分布 $P$, 用预测分布 $\hat P$ 的概率质量函数 $\hat p$ 对结果打分, 则 「交叉熵」 (cross entropy) 是平均负对数预测概率:
 
 $$
 H(P,\hat P)=\mathbb E[-\log \hat p(X)]=-\sum_{x:\,p(x)>0}p(x)\log \hat p(x),
@@ -215,18 +215,18 @@ $$
 -\sum_{c=1}^C\mathbf 1_{\lbrace y=c\rbrace}\log \hat p_c=-\log \hat p_y.
 $$
 
-例如, 模型给实际类别的概率为 $0.8$, 则损失约为 $0.223$. 若只给 $0.2$, 则损失约为 $1.609$(使用自然对数). 将各样本的损失取平均, 得到分类训练中常用的交叉熵损失. 对条件独立的标签, 这也是平均负对数似然. 若预测概率用 `softmax` 从分数 $`z_1,\ldots,z_C`$ 得出, 取温度 $1$, 则 $`-\log \hat p_y=\log\sum_c e^{z_c}-z_y`$.
+例如, 模型给实际类别的概率为 $0.8$, 则损失约为 $0.223$. 若只给 $0.2$, 则损失约为 $1.609$(使用自然对数). 将各样本的损失取平均, 得到分类训练中常用的交叉熵损失. 对条件独立的标签, 这也是平均负对数似然. 若预测概率用 softmax 从分数 $`z_1,\ldots,z_C`$ 得出, 取温度 $1$, 则 $`-\log \hat p_y=\log\sum_c e^{z_c}-z_y`$.
 
-#### `KL` 散度
+#### KL 散度
 
-`KL`「散度」 (`Kullback–Leibler divergence`) 衡量用 $\hat P$ 给来自 $P$ 的结果打分时增加的平均对数损失:
+KL「散度」 (Kullback–Leibler divergence) 衡量用 $\hat P$ 给来自 $P$ 的结果打分时增加的平均对数损失:
 
 $$
 D_{\mathrm{KL}}(P\parallel \hat P)
 =\sum_{x:\,p(x)>0}p(x)\log\frac{p(x)}{\hat p(x)}.
 $$
 
-若 $H(P)$ 有限, 则 $`D_{\mathrm{KL}}(P\parallel \hat P)=H(P,\hat P)-H(P)`$. `KL` 散度非负, 等于零当且仅当 $P=\hat P$. 交换 $P$ 和 $\hat P$ 通常会改变结果. 若某个 $x$ 满足 $p(x)>0$ 且 $\hat p(x)=0$, 散度为 $+\infty$. 对有概率密度的分布, 公式为
+若 $H(P)$ 有限, 则 $`D_{\mathrm{KL}}(P\parallel \hat P)=H(P,\hat P)-H(P)`$. KL 散度非负, 等于零当且仅当 $P=\hat P$. 交换 $P$ 和 $\hat P$ 通常会改变结果. 若某个 $x$ 满足 $p(x)>0$ 且 $\hat p(x)=0$, 散度为 $+\infty$. 对有概率密度的分布, 公式为
 
 $$
 D_{\mathrm{KL}}(P\parallel\hat P)
@@ -237,7 +237,7 @@ $$
 
 ### 代数统计
 
-「代数统计」 (`algebraic statistics`) 用多项式方程, 矩阵秩和整数格点描述统计模型并做推断. 对有限离散分布, 概率单纯形包含所有可能的分布. 独立性等假设在这个空间里选出满足指定多项式约束的分布.
+「代数统计」 (algebraic statistics) 用多项式方程, 矩阵秩和整数格点描述统计模型并做推断. 对有限离散分布, 概率单纯形包含所有可能的分布. 独立性等假设在这个空间里选出满足指定多项式约束的分布.
 
 #### 例: 三结果概率单纯形
 
@@ -273,7 +273,7 @@ $$
 \end{pmatrix}
 $$
 
-加上该矩阵或其相反数, 可在非负计数表之间移动且保持边际和. 更大的表可用 `Markov` 基构造保持边际和的移动, 辅助从零假设下的条件分布抽样.[Diaconis 与 Sturmfels, *Algebraic Algorithms for Sampling from Conditional Distributions*](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Diaconis/Diaconis8.pdf)
+加上该矩阵或其相反数, 可在非负计数表之间移动且保持边际和. 更大的表可用 Markov 基构造保持边际和的移动, 辅助从零假设下的条件分布抽样.[Diaconis 与 Sturmfels, *Algebraic Algorithms for Sampling from Conditional Distributions*](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Diaconis/Diaconis8.pdf)
 
 #### 概率张量与潜类别模型
 
@@ -328,11 +328,11 @@ $N$ 是观测数, $d$ 是每条观测的特征数. $D$ 的第 $i$ 行是 $`(x_i^
 
 | 术语 | 定义 | 数学表示 |
 | :--- | :--- | :--- |
-| 「参数估计」 (`parametric estimation`) | 在固定有限维参数的模型族中, 用数据估计参数或其函数. | $`P=P_\theta`$, $\theta\in\Theta\subseteq\mathbb R^k$, $k$ 固定. 由 $D$ 得到 $\hat\theta(D)$, 例如用 $`\psi(P_{\hat\theta(D)})`$ 估计目标. |
-| 「非参数估计」 (`nonparametric estimation`) | 在模型族的复杂度未被固定有限维参数限制时, 用数据估计总体特征. | 例如, 当 $d=1$ 时, 可用经验分布函数 $`\hat F_D(x)=\frac{1}{N}\sum_{i=1}^N\mathbf 1_{\lbrace x_i\le x\rbrace}`$ 估计特征的边缘分布函数 $F(x)$. |
-| 「点估计」 (`point estimation`) | 用数据给出目标量的一个估计值. | $D\mapsto\hat\psi(D)$. 例如, 若目标是响应的总体均值, 可取 $\hat\psi(D)=\bar y$. |
-| 「区间估计」 (`interval estimation`) | 为标量目标构造带有置信或后验概率说明的区间. | $\psi(P)\in\mathbb R$, 输出 $I(D)=[\ell(D),u(D)]$. 例如, 覆盖率至少为 $1-\alpha$ 的置信区间满足 $\mathbb P(\psi(P)\in I(D))\ge 1-\alpha$, 概率对重复抽样取. |
-| 「区域估计」 (`region estimation`) | 在参数空间中构造带有联合置信或后验概率说明的区域. | $\psi(P)\in\mathbb R^q$, 输出 $C(D)\subseteq\mathbb R^q$. 例如, 联合置信区域要求 $\mathbb P(\psi(P)\in C(D))\ge 1-\alpha$, 覆盖的是整个真值向量. |
+| 「参数估计」 (parametric estimation) | 在固定有限维参数的模型族中, 用数据估计参数或其函数. | $`P=P_\theta`$, $\theta\in\Theta\subseteq\mathbb R^k$, $k$ 固定. 由 $D$ 得到 $\hat\theta(D)$, 例如用 $`\psi(P_{\hat\theta(D)})`$ 估计目标. |
+| 「非参数估计」 (nonparametric estimation) | 在模型族的复杂度未被固定有限维参数限制时, 用数据估计总体特征. | 例如, 当 $d=1$ 时, 可用经验分布函数 $`\hat F_D(x)=\frac{1}{N}\sum_{i=1}^N\mathbf 1_{\lbrace x_i\le x\rbrace}`$ 估计特征的边缘分布函数 $F(x)$. |
+| 「点估计」 (point estimation) | 用数据给出目标量的一个估计值. | $D\mapsto\hat\psi(D)$. 例如, 若目标是响应的总体均值, 可取 $\hat\psi(D)=\bar y$. |
+| 「区间估计」 (interval estimation) | 为标量目标构造带有置信或后验概率说明的区间. | $\psi(P)\in\mathbb R$, 输出 $I(D)=[\ell(D),u(D)]$. 例如, 覆盖率至少为 $1-\alpha$ 的置信区间满足 $\mathbb P(\psi(P)\in I(D))\ge 1-\alpha$, 概率对重复抽样取. |
+| 「区域估计」 (region estimation) | 在参数空间中构造带有联合置信或后验概率说明的区域. | $\psi(P)\in\mathbb R^q$, 输出 $C(D)\subseteq\mathbb R^q$. 例如, 联合置信区域要求 $\mathbb P(\psi(P)\in C(D))\ge 1-\alpha$, 覆盖的是整个真值向量. |
 
 参数模型族由固定有限维的参数描述. 例如, 正态分布族由均值 $\mu$ 和方差 $\sigma^2$ 描述. 非参数模型族的未知部分可以是整条函数, 例如任意连续分布的分布函数 $F$. 即使目标只是中位数, 仍可在这个模型族下做非参数估计.
 
@@ -360,16 +360,16 @@ $N$ 是观测数, $d$ 是每条观测的特征数. $D$ 的第 $i$ 行是 $`(x_i^
 
 | 缩写 | 全称 | 含义 |
 | :--- | :--- | :--- |
-| `mse` | `mean squared error`( 「均方误差」) | 平方误差的平均. 对 $N$ 个观测值和对应预测值, $`\mathop{\mathrm{mse}}(y,\hat y)=\frac{1}{N}\sum_{i=1}^N(y_i-\hat y_i)^2`$. 用于衡量估计量时, $\mathop{\mathrm{mse}}(\hat\theta)=\mathbb E[(\hat\theta-\theta)^2]$, 期望对重复抽样取. |
-| `bia` | `bias`( 「偏差」) | 估计量的平均值减真值, $\mathop{\mathrm{bia}}(\hat\theta)=\mathbb E[\hat\theta]-\theta$. 正值表示平均高估, 负值表示平均低估. |
-| `var` | `variance`( 「方差」) | 衡量估计量在重复抽样时的波动, $\mathop{\mathrm{var}}(\hat\theta)=\mathbb E[(\hat\theta-\mathbb E[\hat\theta])^2]$. |
-| `std` | `standard deviation`( 「标准差」) | 方差的平方根, $\mathop{\mathrm{std}}(Z)=\sqrt{\mathop{\mathrm{var}}(Z)}$, 单位与 $Z$ 相同. 样本标准差常记为 $`s=\sqrt{\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar x)^2}`$, 其中 $n\ge 2$. |
-| `rmse` | `root mean squared error`( 「均方根误差」) | 对 `mse` 开平方. 例如, $\mathop{\mathrm{rmse}}(y,\hat y)=\sqrt{\mathop{\mathrm{mse}}(y,\hat y)}$, 单位与 $y$ 相同. |
-| `pmse` | `penalized mean squared error`( 「带惩罚项的均方误差」) | 本手册用 $\mathop{\mathrm{pmse}}(\beta)=\mathop{\mathrm{mse}}(y,X\beta)+\lambda \Omega(\beta)$ 表示带系数惩罚的平方误差训练目标, 见 1.4 节 「损失与正则化」. |
+| `mse` | mean squared error(「均方误差」) | 平方误差的平均. 对 $N$ 个观测值和对应预测值, $`\mathop{\mathrm{mse}}(y,\hat y)=\frac{1}{N}\sum_{i=1}^N(y_i-\hat y_i)^2`$. 用于衡量估计量时, $\mathop{\mathrm{mse}}(\hat\theta)=\mathbb E[(\hat\theta-\theta)^2]$, 期望对重复抽样取. |
+| `bia` | bias(「偏差」) | 估计量的平均值减真值, $\mathop{\mathrm{bia}}(\hat\theta)=\mathbb E[\hat\theta]-\theta$. 正值表示平均高估, 负值表示平均低估. |
+| `var` | variance(「方差」) | 衡量估计量在重复抽样时的波动, $\mathop{\mathrm{var}}(\hat\theta)=\mathbb E[(\hat\theta-\mathbb E[\hat\theta])^2]$. |
+| `std` | standard deviation(「标准差」) | 方差的平方根, $\mathop{\mathrm{std}}(Z)=\sqrt{\mathop{\mathrm{var}}(Z)}$, 单位与 $Z$ 相同. 样本标准差常记为 $`s=\sqrt{\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar x)^2}`$, 其中 $n\ge 2$. |
+| `rmse` | root mean squared error(「均方根误差」) | 对 `mse` 开平方. 例如, $\mathop{\mathrm{rmse}}(y,\hat y)=\sqrt{\mathop{\mathrm{mse}}(y,\hat y)}$, 单位与 $y$ 相同. |
+| `pmse` | penalized mean squared error(「带惩罚项的均方误差」) | 本手册用 $\mathop{\mathrm{pmse}}(\beta)=\mathop{\mathrm{mse}}(y,X\beta)+\lambda \Omega(\beta)$ 表示带系数惩罚的平方误差训练目标, 见 1.4 节 「损失与正则化」. |
 
 ### 混淆矩阵
 
-「混淆矩阵」 (`confusion matrix`) 直接用 $a\hat b$ 表示真实响应为 $a$, 预测响应为 $b$ 的样本数. 例如, $0\hat 1$ 是真实类别为 $0$, 预测类别为 $1$ 的样本数. 二分类以 $0$ 为负类, $1$ 为正类, 行对应真实类别, 列对应预测类别.
+「混淆矩阵」 (confusion matrix) 直接用 $a\hat b$ 表示真实响应为 $a$, 预测响应为 $b$ 的样本数. 例如, $0\hat 1$ 是真实类别为 $0$, 预测类别为 $1$ 的样本数. 二分类以 $0$ 为负类, $1$ 为正类, 行对应真实类别, 列对应预测类别.
 
 $$
 C=\begin{pmatrix}
@@ -384,36 +384,36 @@ $$
 
 | 真实类别 ↓ / 预测类别 → | $\hat 0$ | $\hat 1$ | 行和 |
 | :--- | :--- | :--- | :--- |
-| $0$ | $0\hat 0$(`TN`) | $0\hat 1$(`FP`) | $`n_0`$ |
-| $1$ | $1\hat 0$(`FN`) | $1\hat 1$(`TP`) | $`n_1`$ |
+| $0$ | $0\hat 0$(TN) | $0\hat 1$(FP) | $`n_0`$ |
+| $1$ | $1\hat 0$(FN) | $1\hat 1$(TP) | $`n_1`$ |
 | 列和 | $`n_{\hat 0}`$ | $`n_{\hat 1}`$ | $n$ |
 
-「边际计数」 (`marginal counts`) $`n_i=\sum_j i\hat j`$ 和 $`n_{\hat j}=\sum_i i\hat j`$ 分别是真实类别和预测类别的样本数. 总样本数为 $`n=n_0+n_1=n_{\hat 0}+n_{\hat 1}`$. 对角线计入正确分类, 非对角线计入误判.
+「边际计数」 (marginal counts) $`n_i=\sum_j i\hat j`$ 和 $`n_{\hat j}=\sum_i i\hat j`$ 分别是真实类别和预测类别的样本数. 总样本数为 $`n=n_0+n_1=n_{\hat 0}+n_{\hat 1}`$. 对角线计入正确分类, 非对角线计入误判.
 
 #### 分类指标
 
 | 指标 | 计数记号 | 概率记号 |
 | :--- | :--- | :--- |
-| 「准确率」 (`accuracy`) | $\frac{0\hat 0+1\hat 1}{n}$ | $`p_{0\hat 0}+p_{1\hat 1}`$ |
-| 「错误率」 (`error rate`) | $\frac{0\hat 1+1\hat 0}{n}$ | $`p_{0\hat 1}+p_{1\hat 0}`$ |
-| 「精确率」 或 「查准率」 (`precision`) | $`\frac{1\hat 1}{n_{\hat 1}}`$ | $`p_{1\mid\hat 1}`$ |
-| 「召回率」 或 「灵敏度」 (`recall`, `sensitivity`, `TPR`) | $`\frac{1\hat 1}{n_1}`$ | $`p_{\hat 1\mid 1}`$ |
-| 「特异度」 (`specificity`, `TNR`) | $`\frac{0\hat 0}{n_0}`$ | $`p_{\hat 0\mid 0}`$ |
-| 「假阳性率」 (`false positive rate`, `FPR`) | $`\frac{0\hat 1}{n_0}`$ | $`p_{\hat 1\mid 0}`$ |
-| 「假阴性率」 (`false negative rate`, `FNR`) | $`\frac{1\hat 0}{n_1}`$ | $`p_{\hat 0\mid 1}`$ |
-| 「阴性预测值」 (`negative predictive value`, `NPV`) | $`\frac{0\hat 0}{n_{\hat 0}}`$ | $`p_{0\mid\hat 0}`$ |
-| 「$F_1$ 分数」 (`F1 score`) | $`\frac{2(1\hat 1)}{n_1+n_{\hat 1}}`$ | $`\frac{2p_{1\hat 1}}{p_1+p_{\hat 1}}`$ |
+| 「准确率」 (accuracy) | $\frac{0\hat 0+1\hat 1}{n}$ | $`p_{0\hat 0}+p_{1\hat 1}`$ |
+| 「错误率」 (error rate) | $\frac{0\hat 1+1\hat 0}{n}$ | $`p_{0\hat 1}+p_{1\hat 0}`$ |
+| 「精确率」 或 「查准率」 (precision) | $`\frac{1\hat 1}{n_{\hat 1}}`$ | $`p_{1\mid\hat 1}`$ |
+| 「召回率」 或 「灵敏度」 (recall, sensitivity, TPR) | $`\frac{1\hat 1}{n_1}`$ | $`p_{\hat 1\mid 1}`$ |
+| 「特异度」 (specificity, TNR) | $`\frac{0\hat 0}{n_0}`$ | $`p_{\hat 0\mid 0}`$ |
+| 「假阳性率」 (false positive rate, FPR) | $`\frac{0\hat 1}{n_0}`$ | $`p_{\hat 1\mid 0}`$ |
+| 「假阴性率」 (false negative rate, FNR) | $`\frac{1\hat 0}{n_1}`$ | $`p_{\hat 0\mid 1}`$ |
+| 「阴性预测值」 (negative predictive value, NPV) | $`\frac{0\hat 0}{n_{\hat 0}}`$ | $`p_{0\mid\hat 0}`$ |
+| 「$`F_1`$ 分数」 (F1 score) | $`\frac{2(1\hat 1)}{n_1+n_{\hat 1}}`$ | $`\frac{2p_{1\hat 1}}{p_1+p_{\hat 1}}`$ |
 
 精确率和召回率的分子都是 $1\hat 1$. 精确率以预测为正类的样本为分母, 召回率以真实正类为分母. 精确率和召回率均有定义且两者之和为正时, $`F_1`$ 是两者的调和平均. 各比率仅在相应分母非零时有定义.
 
 #### 归一化与贝叶斯定理
 
-把计数矩阵 $C=(i\hat j)$ 除以 $n$, 得到 $(Y,\hat Y)$ 的 「联合经验分布」 $P=C/n$, 其中 $`p_{i\hat j}=(i\hat j)/n`$. 边际概率为 $`p_i=n_i/n`$ 和 $`p_{\hat j}=n_{\hat j}/n`$.
+把计数矩阵 $C=(i\hat j)$ 除以 $n$, 得到 $(Y,\hat Y)$ 的 「联合经验分布」 $P=\frac{C}{n}$, 其中 $`p_{i\hat j}=\frac{i\hat j}{n}`$. 边际概率为 $`p_i=\frac{n_i}{n}`$ 和 $`p_{\hat j}=\frac{n_{\hat j}}{n}`$.
 
-- 「行归一化」 (`row normalization`) 得到 $`p_{\hat j\mid i}=i\hat j/n_i`$, 即给定真实类别时的预测类别分布.
-- 「列归一化」 (`column normalization`) 得到 $`p_{i\mid\hat j}=i\hat j/n_{\hat j}`$, 即给定预测类别时的真实类别分布.
+- 「行归一化」 (row normalization) 得到 $`p_{\hat j\mid i}=\frac{i\hat j}{n_i}`$, 即给定真实类别时的预测类别分布.
+- 「列归一化」 (column normalization) 得到 $`p_{i\mid\hat j}=\frac{i\hat j}{n_{\hat j}}`$, 即给定预测类别时的真实类别分布.
 
-由 「贝叶斯定理」 (`Bayes' theorem`) 和 「全概率公式」 (`law of total probability`), 当两类均有样本且模型至少预测出一个正类时,
+由 「贝叶斯定理」 (Bayes' theorem) 和 「全概率公式」 (law of total probability), 当两类均有样本且模型至少预测出一个正类时,
 
 $$
 p_{1\mid\hat 1}
@@ -424,24 +424,24 @@ $$
 
 即使召回率和假阳性率固定, 精确率仍可能随正类比例 $`p_1`$ 改变. 例如, 若 $C$ 的两行分别为 $(85,5)$ 和 $(5,5)$, 则正类占 $10\%$, 准确率为 $90\%$, 精确率和召回率均为 $50\%$.
 
-若模型用分数和阈值生成预测, 每个阈值对应一个混淆矩阵. `ROC` 曲线以假阳性率为横轴, 召回率为纵轴, `PR` 曲线以召回率为横轴, 精确率为纵轴. 给定两类误判的代价, 可按假正例和假负例的计数计算各阈值的平均误判代价.
+若模型用分数和阈值生成预测, 每个阈值对应一个混淆矩阵. ROC 曲线以假阳性率为横轴, 召回率为纵轴, PR 曲线以召回率为横轴, 精确率为纵轴. 给定两类误判的代价, 可按假正例和假负例的计数计算各阈值的平均误判代价.
 
-#### `ROC` 曲线与 `AUC`
+#### ROC 曲线与 AUC
 
-`ROC` 是 `receiver operating characteristic` 的缩写. 「受试者工作特征曲线」 早期用于 「信号检测理论」 (`signal detection theory`), 用来表示检出率与虚警率的关系.[Fawcett (2006)](https://doi.org/10.1016/j.patrec.2005.10.010)
+ROC 是 receiver operating characteristic 的缩写. 「受试者工作特征曲线」 早期用于 「信号检测理论」 (signal detection theory), 用来表示检出率与虚警率的关系.[Fawcett (2006)](https://doi.org/10.1016/j.patrec.2005.10.010)
 
-给定 「评分函数」 $s(x)$ 和 「分类阈值」 (`classification threshold`) $\tau$, 令 $`\hat y_\tau(x)=\mathbf 1_{\lbrace s(x)\ge\tau\rbrace}`$. 分类概率估计 $\hat p(x)$ 可以作为评分. 每个阈值产生一个混淆矩阵 $C(\tau)$, 横坐标是假阳性率, 纵坐标是真阳性率 (即召回率).
+给定 「评分函数」 $s(x)$ 和 「分类阈值」 (classification threshold) $\tau$, 令 $`\hat y_\tau(x)=\mathbf 1_{\lbrace s(x)\ge\tau\rbrace}`$. 分类概率估计 $\hat p(x)$ 可以作为评分. 每个阈值产生一个混淆矩阵 $C(\tau)$, 横坐标是假阳性率, 纵坐标是真阳性率 (即召回率).
 
 $$
 \mathop{\mathrm{ROC}}(\tau)=\bigl(\mathop{\mathrm{FPR}}(\tau),\mathop{\mathrm{TPR}}(\tau)\bigr)
 =\left(\frac{(0\hat 1)(\tau)}{n_0},\frac{(1\hat 1)(\tau)}{n_1}\right).
 $$
 
-从高到低扫描阈值. 在分数互异时, 每纳入一个正类样本, 曲线向上移动 $`1/n_1`$, 每纳入一个负类样本, 曲线向右移动 $`1/n_0`$. 同分样本在同一步纳入, 作图时用线段连接该步的两个端点.
+从高到低扫描阈值. 在分数互异时, 每纳入一个正类样本, 曲线向上移动 $`\frac{1}{n_1}`$, 每纳入一个负类样本, 曲线向右移动 $`\frac{1}{n_0}`$. 同分样本在同一步纳入, 作图时用线段连接该步的两个端点.
 
 ![ROC 阶梯曲线与曲线下面积](figures/roc-auc.svg)
 
-「曲线下面积」 (`area under the curve`, `AUC`) 在这里指 `ROC-AUC`, 即 $`\int_0^1\mathop{\mathrm{TPR}}\,d(\mathop{\mathrm{FPR}})`$. 图中分数从高到低对应的真实类别依次为 $1,1,0,1,0,1,0,0$. 浅蓝区域面积为 $\frac14\cdot\frac12+\frac14\cdot\frac34+\frac12\cdot 1=\frac{13}{16}$. 完美排序沿左边界和上边界, 面积为 $1$. 完全反向排序沿下边界和右边界, 面积为 $0$. 随机排序的对角线基准面积为 $1/2$.
+「曲线下面积」 (area under the curve, AUC) 在这里指 ROC-AUC, 即 $`\int_0^1\mathop{\mathrm{TPR}}\,d(\mathop{\mathrm{FPR}})`$. 图中分数从高到低对应的真实类别依次为 $1,1,0,1,0,1,0,0$. 浅蓝区域面积为 $\frac14\cdot\frac12+\frac14\cdot\frac34+\frac12\cdot 1=\frac{13}{16}$. 完美排序沿左边界和上边界, 面积为 $1$. 完全反向排序沿下边界和右边界, 面积为 $0$. 随机排序的对角线基准面积为 $\frac{1}{2}$.
 
 独立抽取一个真实正样本 $X^+$ 和一个真实负样本 $X^-$, 则
 
@@ -451,17 +451,17 @@ $$
 +\tfrac12\mathbb P\bigl(s(X^+)=s(X^-)\bigr).
 $$
 
-在样本中, 这个概率用所有 $`n_1n_0`$ 个正负样本对估计. 正类分数较高计一分, 同分计半分, 所得总分是按正类分数较高方向计算的 「曼–惠特尼 $U$ 统计量」 (`Mann–Whitney U statistic`), 因此经验 `AUC` 为 $`U/(n_1n_0)`$. 图中 $16$ 对样本里有 $13$ 对正类分数较高, 与面积计算一致.
+在样本中, 这个概率用所有 $`n_1n_0`$ 个正负样本对估计. 正类分数较高计一分, 同分计半分, 所得总分是按正类分数较高方向计算的 「曼–惠特尼 $U$ 统计量」 (Mann–Whitney U statistic), 因此经验 AUC 为 $`\frac{U}{n_1n_0}`$. 图中 $16$ 对样本里有 $13$ 对正类分数较高, 与面积计算一致.
 
 严格递增的变换 $g$ 保留分数的大小关系和同分关系, 因此 $\mathop{\mathrm{AUC}}(g\circ s)=\mathop{\mathrm{AUC}}(s)$.
 
 | 术语 | 数学对象 |
 | :--- | :--- |
-| 「混淆矩阵」 (`confusion matrix`) | 计数矩阵 $C(\tau)$ |
-| 「精确率」 (`precision`) | 条件概率 $`p_{1\mid\hat 1}`$ |
-| 「召回率」 (`recall`) | 条件概率 $`p_{\hat 1\mid 1}`$ |
-| `ROC` | 二维参数曲线 |
-| `ROC-AUC` | 曲线下面积, 是标量, 也可由排序统计量计算 |
+| 「混淆矩阵」 (confusion matrix) | 计数矩阵 $C(\tau)$ |
+| 「精确率」 (precision) | 条件概率 $`p_{1\mid\hat 1}`$ |
+| 「召回率」 (recall) | 条件概率 $`p_{\hat 1\mid 1}`$ |
+| ROC | 二维参数曲线 |
+| ROC-AUC | 曲线下面积, 是标量, 也可由排序统计量计算 |
 
 $$
 C(\tau)
@@ -487,9 +487,9 @@ $$
 | $2$ | $2\hat 0$ | $2\hat 1$ | **$2\hat 2$** | $`n_2`$ |
 | 列和 | $`n_{\hat 0}`$ | $`n_{\hat 1}`$ | $`n_{\hat 2}`$ | $n$ |
 
-例如, $2\hat 1$ 表示真实类别为 $2$, 被预测为 $1$ 的样本数. 对类别 $1$, 沿第 $1$ 类所在列计算精确率 $`1\hat 1/n_{\hat 1}`$, 沿第 $1$ 类所在行计算召回率 $`1\hat 1/n_1`$.
+例如, $2\hat 1$ 表示真实类别为 $2$, 被预测为 $1$ 的样本数. 对类别 $1$, 沿第 $1$ 类所在列计算精确率 $`\frac{1\hat 1}{n_{\hat 1}}`$, 沿第 $1$ 类所在行计算召回率 $`\frac{1\hat 1}{n_1}`$.
 
-一般地, 对类别 $i$, 精确率为 $`i\hat i/n_{\hat i}`$, 召回率为 $`i\hat i/n_i`$. 准确率为 $\mathop{\mathrm{tr}}(C)/n$, 错误率为 $1-\mathop{\mathrm{tr}}(C)/n$.
+一般地, 对类别 $i$, 精确率为 $`\frac{i\hat i}{n_{\hat i}}`$, 召回率为 $`\frac{i\hat i}{n_i}`$. 准确率为 $\frac{\mathop{\mathrm{tr}}(C)}{n}$, 错误率为 $1-\frac{\mathop{\mathrm{tr}}(C)}{n}$.
 
 #### 知识依赖图
 
@@ -545,10 +545,10 @@ $$
 
 | 术语 | 含义 |
 | :--- | :--- |
-| 「先验」 (`prior`) | $\pi(\theta)$, 模型在看到数据 $D$ 前对参数 $\theta$ 给出的分布. |
-| 「边缘分布」 (`marginal`) | 从联合分布中对其余变量积分或求和所得的分布. 例如, 从 $p(D,\theta)=p(D\mid\theta)\pi(\theta)$ 中消去 $\theta$, 得到数据的边缘分布 $p(D)$. |
-| 「证据」 (`evidence`) | 数据边缘分布在观测 $D$ 处的值 $p(D)=\int p(D\mid\theta)\pi(\theta)\,d\theta$, 也称 「边缘似然」 (`marginal likelihood`). 若 $\theta$ 离散, 则改用求和. |
-| 「后验」 (`posterior`) | $\pi(\theta\mid D)$, 看到数据 $D$ 后更新得到的参数分布. |
+| 「先验」 (prior) | $\pi(\theta)$, 模型在看到数据 $D$ 前对参数 $\theta$ 给出的分布. |
+| 「边缘分布」 (marginal) | 从联合分布中对其余变量积分或求和所得的分布. 例如, 从 $p(D,\theta)=p(D\mid\theta)\pi(\theta)$ 中消去 $\theta$, 得到数据的边缘分布 $p(D)$. |
+| 「证据」 (evidence) | 数据边缘分布在观测 $D$ 处的值 $p(D)=\int p(D\mid\theta)\pi(\theta)\,d\theta$, 也称 「边缘似然」 (marginal likelihood). 若 $\theta$ 离散, 则改用求和. |
+| 「后验」 (posterior) | $\pi(\theta\mid D)$, 看到数据 $D$ 后更新得到的参数分布. |
 
 当 $0<p(D)<\infty$ 时, 贝叶斯公式给出
 
@@ -565,12 +565,12 @@ $$
 
 | 缩写 | 全称 | 含义 |
 | :--- | :--- | :--- |
-| `mle` | `maximum likelihood estimation`( 「最大似然估计」) | 给定观测数据 $D$, 选使似然最大的参数, $`\hat\theta^{\mathrm{mle}}\in\arg\max_\theta \mathcal L(\theta\mid D)`$. |
-| `map` | `maximum a posteriori estimation`( 「最大后验估计」) | 给定观测数据 $D$ 和先验 $\pi(\theta)$, 选使后验密度或概率质量最大的参数, $`\hat\theta^{\mathrm{map}}\in\arg\max_\theta \mathcal L(\theta\mid D)\pi(\theta)`$. |
-| `mom` | `method of moments`( 「矩估计」) | 用样本矩匹配相应的理论矩, 并求解参数. 例如, 若模型的理论均值为 $\mu$, 可令 $\hat\mu^{\mathrm{mom}}=\bar X$. |
-| `ols` | `ordinary least squares`( 「普通最小二乘」) | 选使残差平方和最小的回归系数, $`\hat\beta^{\mathrm{ols}}\in\arg\min_\beta\lVert y-X\beta\rVert_2^2`$. 在线性回归的独立同方差正态误差模型下, 若似然最大值存在, 回归系数的 `mle` 与 `ols` 一致. |
-| — | `posterior mean` (「后验均值」) | 取 $\mathbb E[\theta\mid D]$. 对二阶矩有限的标量后验, 该值使后验期望平方误差最小. |
-| — | `posterior median` (「后验中位数」) | 取标量参数后验分布的中位数. 若后验一阶绝对矩有限, 任一后验中位数都使后验期望绝对误差最小. |
+| `mle` | maximum likelihood estimation(「最大似然估计」) | 给定观测数据 $D$, 选使似然最大的参数, $`\hat\theta^{\mathrm{mle}}\in\arg\max_\theta \mathcal L(\theta\mid D)`$. |
+| `map` | maximum a posteriori estimation(「最大后验估计」) | 给定观测数据 $D$ 和先验 $\pi(\theta)$, 选使后验密度或概率质量最大的参数, $`\hat\theta^{\mathrm{map}}\in\arg\max_\theta \mathcal L(\theta\mid D)\pi(\theta)`$. |
+| `mom` | method of moments(「矩估计」) | 用样本矩匹配相应的理论矩, 并求解参数. 例如, 若模型的理论均值为 $\mu$, 可令 $\hat\mu^{\mathrm{mom}}=\bar X$. |
+| `ols` | ordinary least squares(「普通最小二乘」) | 选使残差平方和最小的回归系数, $`\hat\beta^{\mathrm{ols}}\in\arg\min_\beta\lVert y-X\beta\rVert_2^2`$. 在线性回归的独立同方差正态误差模型下, 若似然最大值存在, 回归系数的 `mle` 与 `ols` 一致. |
+| — | posterior mean (「后验均值」) | 取 $\mathbb E[\theta\mid D]$. 对二阶矩有限的标量后验, 该值使后验期望平方误差最小. |
+| — | posterior median (「后验中位数」) | 取标量参数后验分布的中位数. 若后验一阶绝对矩有限, 任一后验中位数都使后验期望绝对误差最小. |
 
 若先验在两种估计共同使用的参数空间上为正常数, 且后验可归一化, 两者的最优解集合相同.
 
@@ -580,10 +580,10 @@ $$
 
 | 简写 | 术语 | 定义 |
 | :--- | :--- | :--- |
-| `exp` | 「解释变量」 (`explanatory variable`) | 模型用来解释或预测响应的输入变量. |
-| `res` | 「响应变量」 (`response variable`) | 模型要解释或预测的变量. |
-| `lat` | 「潜变量」 (`latent variable`) | 模型中未被直接观测的变量, 其取值或分布可在模型假设下用观测数据推断. |
-| `obs` | 「观测变量」 (`observed variable`) | 在当前数据中直接记录了取值的变量. |
+| `exp` | 「解释变量」 (explanatory variable) | 模型用来解释或预测响应的输入变量. |
+| `res` | 「响应变量」 (response variable) | 模型要解释或预测的变量. |
+| `lat` | 「潜变量」 (latent variable) | 模型中未被直接观测的变量, 其取值或分布可在模型假设下用观测数据推断. |
+| `obs` | 「观测变量」 (observed variable) | 在当前数据中直接记录了取值的变量. |
 
 `exp` / `res` 描述变量在模型中的角色, `lat` / `obs` 描述变量是否被直接观测. 在股票收益率的因子模型中, 未直接观测的市场因子可以是潜在的解释变量 (`lat`, `exp`), 数据中记录的股票收益率是观测到的响应变量 (`obs`, `res`).
 
@@ -595,28 +595,28 @@ $$
 
 | 记号 | 英文 | 含义 |
 | :--- | :--- | :--- |
-| $x$ | `predictor` | 用来预测响应的输入, 也称 「解释变量」 (`explanatory variable`), 「自变量」 (`independent variable`) 或 「特征」 (`feature`). |
-| $\hat f$ | `predicting` | 将拟合得到的函数作用于输入 $x$, 得到预测值 $\hat y$. |
-| $\hat y$ | `prediction` | 拟合模型对响应给出的估计值. |
-| $y$ | `response` | 模型要解释或预测的量, 也称 「因变量」 (`dependent variable`) 或 「目标变量」 (`target variable`). 在训练样本中, $`y_i`$ 是实际观测值. |
+| $x$ | predictor | 用来预测响应的输入, 也称 「解释变量」 (explanatory variable), 「自变量」 (independent variable) 或 「特征」 (feature). |
+| $\hat f$ | predicting | 将拟合得到的函数作用于输入 $x$, 得到预测值 $\hat y$. |
+| $\hat y$ | prediction | 拟合模型对响应给出的估计值. |
+| $y$ | response | 模型要解释或预测的量, 也称 「因变量」 (dependent variable) 或 「目标变量」 (target variable). 在训练样本中, $`y_i`$ 是实际观测值. |
 
 例如, 在一元线性回归中, 第 $i$ 个训练样本的输入是 $`x_i`$, 拟合值为 $`\hat y_i=\hat\beta_0+\hat\beta_1x_i`$, 观测响应为 $`y_i`$, 两者之差 $`e_i=y_i-\hat y_i`$ 是残差.
 
 ### 估计值, 真值, 观测值与残差
 
-设 $m(x)=\mathbb E[Y\mid X=x]$ 为真实回归函数, $\hat m(x)$ 为用样本拟合得到的函数. $\mathbb E$ 表示 「期望」 (`expectation`), 这里取的是给定 $X=x$ 时 $Y$ 的总体平均值. 在同一个输入 $`x_i`$ 处, 有三个不同的量:
+设 $m(x)=\mathbb E[Y\mid X=x]$ 为真实回归函数, $\hat m(x)$ 为用样本拟合得到的函数. $\mathbb E$ 表示 「期望」 (expectation), 这里取的是给定 $X=x$ 时 $Y$ 的总体平均值. 在同一个输入 $`x_i`$ 处, 有三个不同的量:
 
 | 术语 | 回归中的记号 | 含义 |
 | :--- | :--- | :--- |
-| 「估计值」 (`estimate`) | $`\hat m(x_i)`$ | 用样本估计出的条件均值, 在这里也叫拟合值 |
-| 「真值」 (`truth`) | $`m(x_i)`$ | 总体在 $`X=x_i`$ 时的真实条件均值, 通常未知 |
-| 「观测值」 (`observation`) | $`y_i`$ | 第 $i$ 个样本实际记录的响应值 |
+| 「估计值」 (estimate) | $`\hat m(x_i)`$ | 用样本估计出的条件均值, 在这里也叫拟合值 |
+| 「真值」 (truth) | $`m(x_i)`$ | 总体在 $`X=x_i`$ 时的真实条件均值, 通常未知 |
+| 「观测值」 (observation) | $`y_i`$ | 第 $i$ 个样本实际记录的响应值 |
 
 | 记号 | 术语 | 定义 | 能否直接计算 |
 | :--- | :--- | :--- | :--- |
-| $`\varepsilon_i`$ | 「回归误差」 (`error`) | $`y_i-m(x_i)`$, 观测值减真实条件均值 | 通常不能, 因为 $m$ 未知 |
-| $`e_i`$ | 「残差」 (`residual`) | $`y_i-\hat m(x_i)`$, 观测值减拟合值 | 拟合后可以 |
-| — | 「估计误差」 (`estimation error`) | $`\hat m(x_i)-m(x_i)`$, 拟合值减真实条件均值 | 通常不能, 因为 $m$ 未知 |
+| $`\varepsilon_i`$ | 「回归误差」 (error) | $`y_i-m(x_i)`$, 观测值减真实条件均值 | 通常不能, 因为 $m$ 未知 |
+| $`e_i`$ | 「残差」 (residual) | $`y_i-\hat m(x_i)`$, 观测值减拟合值 | 拟合后可以 |
+| — | 「估计误差」 (estimation error) | $`\hat m(x_i)-m(x_i)`$, 拟合值减真实条件均值 | 通常不能, 因为 $m$ 未知 |
 
 回归误差等于残差加上估计误差, 即 $`\varepsilon_i=e_i+[\hat m(x_i)-m(x_i)]`$.
 
@@ -679,7 +679,7 @@ $X^\top X$ 是 $d\times d$ 矩阵, 两边都是 $d$ 维向量. 正规方程总�
 
 #### 伪逆解的含义
 
-记 $X^+$ 为 $X$ 的 `Moore–Penrose` 伪逆. $\hat\beta^{+}=X^+y$ 先使残差平方和 $`\lVert y-X\beta\rVert_2^2`$ 最小, 再从所有最小二乘解中选出系数欧氏范数最小的那个. 若 $y$ 可以精确拟合, 它就是满足 $X\beta=y$ 的最小范数解. 对应的拟合向量记为 $\hat y^{+}=X\hat\beta^{+}$.
+记 $X^+$ 为 $X$ 的 Moore–Penrose 伪逆. $\hat\beta^{+}=X^+y$ 先使残差平方和 $`\lVert y-X\beta\rVert_2^2`$ 最小, 再从所有最小二乘解中选出系数欧氏范数最小的那个. 若 $y$ 可以精确拟合, 它就是满足 $X\beta=y$ 的最小范数解. 对应的拟合向量记为 $\hat y^{+}=X\hat\beta^{+}$.
 
 几何上, $\hat\beta^{+}$ 位于 $X$ 的行空间, 与零空间 $\ker X$ 正交. 所有最小二乘解都可写成 $\hat\beta^{+}+v$, 其中 $Xv=0$. 加上 $v$ 后, 拟合值相同, 而系数范数的平方变为 $`\lVert\hat\beta^{+}\rVert_2^2+\lVert v\rVert_2^2`$. 因此伪逆解是解集中离原点最近的点.
 
@@ -695,26 +695,26 @@ $$
 
 ### 高维统计
 
-「高维统计」 (`high-dimensional statistics`) 研究特征数 $d$ 相对样本数 $N$ 不可忽略时的估计, 预测与推断, 尤其包括 $d$ 与 $N$ 同量级或 $d>N$ 的情形.
+「高维统计」 (high-dimensional statistics) 研究特征数 $d$ 相对样本数 $N$ 不可忽略时的估计, 预测与推断, 尤其包括 $d$ 与 $N$ 同量级或 $d>N$ 的情形.
 
 对设计矩阵 $X\in\mathbb R^{N\times d}$, 当 $d>N$ 时, $\mathop{\mathrm{rank}}(X)\le N<d$, 所以普通最小二乘的系数解有无穷多个. 若 $X$ 满行秩, 还能对任意训练响应 $y$ 实现零残差, 样本外预测误差仍需单独评估. 类似地, 列中心化后的设计矩阵 $`X_{\mathrm{ctr}}`$(`ctr` = centered) 满足 $`\mathop{\mathrm{rank}}(X_{\mathrm{ctr}})\le N-1`$, 所以当 $d\ge N$ 时, 样本协方差 $`\frac{1}{N-1}X_{\mathrm{ctr}}^\top X_{\mathrm{ctr}}`$($N\ge2$) 是奇异的.
 
 | 可利用的结构 | 常见方法 |
 | :--- | :--- |
-| 只有少数特征有实质作用, 系数向量近似稀疏 | `lasso` 用 `L1` 惩罚鼓励稀疏. 若两列特征完全相同, 单凭数据无法区分各自的系数. |
-| 很多特征可能都有贡献, 希望限制系数整体幅度 | `ridge` 用 `L2` 平方惩罚收缩系数. |
-| 数据主要沿少数方向变化, 具有近似低秩结构 | 主成分分析 (`pca`) 用少数主成分表示数据. |
+| 只有少数特征有实质作用, 系数向量近似稀疏 | lasso 用 L1 惩罚鼓励稀疏. 若两列特征完全相同, 单凭数据无法区分各自的系数. |
+| 很多特征可能都有贡献, 希望限制系数整体幅度 | ridge 用 L2 平方惩罚收缩系数. |
+| 数据主要沿少数方向变化, 具有近似低秩结构 | 主成分分析 (pca) 用少数主成分表示数据. |
 
-例如, 用 $N=100$ 个样本和 $d=1000$ 个特征拟合回归, 训练预测只约束 $X\beta$. 若有理由假设系数近似稀疏, 可以用 `lasso` 估计, 并用样本外误差评估预测, 用适当的设计条件判断系数可否可靠恢复.[Bickel, Ritov 与 Tsybakov,*Simultaneous Analysis of Lasso and Dantzig Selector*](https://arxiv.org/abs/0801.1095)
+例如, 用 $N=100$ 个样本和 $d=1000$ 个特征拟合回归, 训练预测只约束 $X\beta$. 若有理由假设系数近似稀疏, 可以用 lasso 估计, 并用样本外误差评估预测, 用适当的设计条件判断系数可否可靠恢复.[Bickel, Ritov 与 Tsybakov,*Simultaneous Analysis of Lasso and Dantzig Selector*](https://arxiv.org/abs/0801.1095)
 
 ### 相关与偏相关
 
-设 $U,V$ 是要比较的两个变量, $A$ 是要控制的变量 (`anchor`). 以下的相关均指 `Pearson` 相关.
+设 $U,V$ 是要比较的两个变量, $A$ 是要控制的变量 (anchor). 以下的相关均指 Pearson 相关.
 
 | 术语 | 计算方式 |
 | :--- | :--- |
-| 「相关」 (`correlation`) | $`\mathop{\mathrm{corr}}(U,V)=\rho_{UV}`$, 直接计算两变量的线性相关 |
-| 对 $A$ 的 「偏相关」 (`partial correlation`) | $`\mathop{\mathrm{corr}}(U,V\mid A)=\mathop{\mathrm{corr}}(R_U,R_V)`$, 计算两组回归残差的相关 |
+| 「相关」 (correlation) | $`\mathop{\mathrm{corr}}(U,V)=\rho_{UV}`$, 直接计算两变量的线性相关 |
+| 对 $A$ 的 「偏相关」 (partial correlation) | $`\mathop{\mathrm{corr}}(U,V\mid A)=\mathop{\mathrm{corr}}(R_U,R_V)`$, 计算两组回归残差的相关 |
 
 其中 $`R_U=U-\hat U^{\mathrm{ols}(A)}`$, $`R_V=V-\hat V^{\mathrm{ols}(A)}`$. 计算样本偏相关时, 用同一批观测分别将 $U$ 和 $V$ 对 $A$ 做带截距的最小二乘回归, 再计算两组残差的样本相关. 总体版本使用相应的总体线性投影.
 
@@ -730,7 +730,7 @@ $$
 
 ### 距离相关
 
-「距离相关」 (`distance correlation`, `dcor`) 衡量两个随机向量的依赖程度, 也能识别非线性依赖. 对有有限一阶矩的随机向量 $U,V$, 总体距离相关 $\mathop{\mathrm{dcor}}(U,V)\in[0,1]$, 且等于零当且仅当 $U,V$ 独立. 例如, 若 $U\sim\mathcal N(0,1)$, $V=U^2$, 则由对称性 $\mathop{\mathrm{corr}}(U,V)=0$, 而 $\mathop{\mathrm{dcor}}(U,V)>0$.
+「距离相关」 (distance correlation, `dcor`) 衡量两个随机向量的依赖程度, 也能识别非线性依赖. 对有有限一阶矩的随机向量 $U,V$, 总体距离相关 $\mathop{\mathrm{dcor}}(U,V)\in[0,1]$, 且等于零当且仅当 $U,V$ 独立. 例如, 若 $U\sim\mathcal N(0,1)$, $V=U^2$, 则由对称性 $\mathop{\mathrm{corr}}(U,V)=0$, 而 $\mathop{\mathrm{dcor}}(U,V)>0$.
 
 #### 总体定义
 
@@ -844,13 +844,13 @@ $$
 \widehat{\mathop{\mathrm{dcor}}}\approx0.562.
 $$
 
-这三对观测的 `Pearson` 相关为零, 因为 $u=-1$ 和 $u=1$ 的贡献正好抵消. 距离相关为正, 反映出样本中的非线性关系.
+这三对观测的 Pearson 相关为零, 因为 $u=-1$ 和 $u=1$ 的贡献正好抵消. 距离相关为正, 反映出样本中的非线性关系.
 
 ### 散点图矩阵
 
-「散点图矩阵」 (`pair plot`, `scatterplot matrix`) 把多个特征的两两散点图排成矩阵. 设 $X\in\mathbb R^{N\times p}$ 的第 $k$ 行是一条样本 $`x_k^\top`$. 对 $i\ne j$, 第 $(i,j)$ 格以第 $j$ 个特征为横轴, 第 $i$ 个特征为纵轴. 对角线通常用直方图展示单个特征的 「边际分布」. 上下三角展示相同的特征对, 横纵轴互换.
+「散点图矩阵」 (pair plot, scatterplot matrix) 把多个特征的两两散点图排成矩阵. 设 $X\in\mathbb R^{N\times p}$ 的第 $k$ 行是一条样本 $`x_k^\top`$. 对 $i\ne j$, 第 $(i,j)$ 格以第 $j$ 个特征为横轴, 第 $i$ 个特征为纵轴. 对角线通常用直方图展示单个特征的 「边际分布」. 上下三角展示相同的特征对, 横纵轴互换.
 
-「坐标投影」 (`coordinate projection`) 给出了生成散点图的方法. 令 $`e_i`$ 为第 $i$ 个标准基向量, 则对每个非对角格取
+「坐标投影」 (coordinate projection) 给出了生成散点图的方法. 令 $`e_i`$ 为第 $i$ 个标准基向量, 则对每个非对角格取
 
 $$
 \Pi_{ij}\colon\mathbb R^p\to\mathbb R^2,\qquad
@@ -868,23 +868,23 @@ $$
 
 ![三维样本的散点图矩阵, 非对角格为坐标投影, 对角格为直方图](figures/pair-plot.svg)
 
-第 $(2,1)$ 格的点接近一条上升直线, 提示同时用 $`x_1`$ 和 $`x_2`$ 做回归时可能出现 「多重共线性」 (`multicollinearity`). 第 $(3,1)$ 格呈抛物线, 因为 $`x_3=x_1^2`$. 散点图矩阵展示两两关系, 多变量的线性依赖还可能涉及三个或更多特征. 例如, 若 $`x_3=x_1+x_2`$, 两两散点图未必出现直线.
+第 $(2,1)$ 格的点接近一条上升直线, 提示同时用 $`x_1`$ 和 $`x_2`$ 做回归时可能出现 「多重共线性」 (multicollinearity). 第 $(3,1)$ 格呈抛物线, 因为 $`x_3=x_1^2`$. 散点图矩阵展示两两关系, 多变量的线性依赖还可能涉及三个或更多特征. 例如, 若 $`x_3=x_1+x_2`$, 两两散点图未必出现直线.
 
 投影记号参见 [Pair plot 笔记](pair-plot-notes.pdf).
 
 #### 条件数与多重共线性
 
-设设计矩阵 $X\in\mathbb R^{N\times p}$, 且 $N\ge p$. 「条件数」 (`condition number`) 衡量最小二乘问题对扰动的敏感程度. 用 $X$ 的最大和最小奇异值定义 $`\kappa_2(X)=\sigma_{\max}(X)/\sigma_{\min}(X)`$. 若列不满秩, 则 $`\sigma_{\min}(X)=0`$, 条件数为无穷大. 满列秩时, 正规方程的系数矩阵满足 $`\kappa_2(X^\top X)=\kappa_2(X)^2`$.
+设设计矩阵 $X\in\mathbb R^{N\times p}$, 且 $N\ge p$. 「条件数」 (condition number) 衡量最小二乘问题对扰动的敏感程度. 用 $X$ 的最大和最小奇异值定义 $`\kappa_2(X)=\frac{\sigma_{\max}(X)}{\sigma_{\min}(X)}`$. 若列不满秩, 则 $`\sigma_{\min}(X)=0`$, 条件数为无穷大. 满列秩时, 正规方程的系数矩阵满足 $`\kappa_2(X^\top X)=\kappa_2(X)^2`$.
 
-「多重共线性」 (`multicollinearity`) 指特征列之间存在精确或近似的线性依赖. 若某个单位向量 $v$ 满足 $Xv\approx 0$, 沿 $v$ 改变回归系数只会让拟合值发生很小的变化. 此时 $`\sigma_{\min}(X)=\min_{\lVert v\rVert_2=1}\lVert Xv\rVert_2`$ 很小, 系数难以稳定估计. 这个线性组合可以涉及多个特征, 所以两两散点图可能看不出来.
+「多重共线性」 (multicollinearity) 指特征列之间存在精确或近似的线性依赖. 若某个单位向量 $v$ 满足 $Xv\approx 0$, 沿 $v$ 改变回归系数只会让拟合值发生很小的变化. 此时 $`\sigma_{\min}(X)=\min_{\lVert v\rVert_2=1}\lVert Xv\rVert_2`$ 很小, 系数难以稳定估计. 这个线性组合可以涉及多个特征, 所以两两散点图可能看不出来.
 
 条件数也受特征尺度影响. 例如, 若两列相互正交, 列范数分别为 $1$ 和 $1000$, 则 $`\kappa_2(X)=1000`$. 把两列缩放到相同范数后, 条件数降为 $1$. 若目的是诊断特征之间的共线性, 可将非恒定特征中心化并缩放到相同尺度, 再计算特征矩阵的条件数. 模型含截距时, 精确的常量特征与截距列线性依赖.
 
 #### 多重线性
 
-「多重线性」 (`multilinearity`) 描述一个多元映射对各输入的作用. 固定其余输入后, 映射对剩下的那个输入是线性的. 两个输入的情形称为 「双线性」 (`bilinearity`).
+「多重线性」 (multilinearity) 描述一个多元映射对各输入的作用. 固定其余输入后, 映射对剩下的那个输入是线性的. 两个输入的情形称为 「双线性」 (bilinearity).
 
-例如, $`f(x_1,x_2)=x_1x_2`$ 是双线性的. 固定 $`x_2=c`$ 时, $`f(x_1,c)=cx_1`$, 所以 $`x_1`$ 的斜率随 $`x_2`$ 改变. 在回归中, 乘积项 $`x_1x_2`$ 可表示这种 「交互作用」 (`interaction`). 模型 $`f(x_1,x_2)=\beta_0+\beta_1x_1+\beta_2x_2+\beta_{12}x_1x_2`$ 对每个输入分别是 「仿射」 的, $`x_1`$ 的斜率为 $`\beta_1+\beta_{12}x_2`$.
+例如, $`f(x_1,x_2)=x_1x_2`$ 是双线性的. 固定 $`x_2=c`$ 时, $`f(x_1,c)=cx_1`$, 所以 $`x_1`$ 的斜率随 $`x_2`$ 改变. 在回归中, 乘积项 $`x_1x_2`$ 可表示这种 「交互作用」 (interaction). 模型 $`f(x_1,x_2)=\beta_0+\beta_1x_1+\beta_2x_2+\beta_{12}x_1x_2`$ 对每个输入分别是 「仿射」 的, $`x_1`$ 的斜率为 $`\beta_1+\beta_{12}x_2`$.
 
 ![双线性曲面与固定第二个输入后的三条直线截面](figures/bilinear-surface-and-sections.svg)
 
@@ -900,12 +900,12 @@ $$
 
 | 结构 | 例子 | 固定不同的 $`x_2`$ 后 |
 | :--- | :--- | :--- |
-| 「仿射可加」 (`affine additive`) | $`x_1+x_2`$ | 直线彼此平行 |
-| 「非线性可加」 (`nonlinear additive`) | $`x_1^2+x_2^2`$ | 抛物线只发生竖直平移 |
-| 「双线性交互」 (`bilinear interaction`) | $`x_1x_2`$ | 直线的斜率随 $`x_2`$ 改变 |
-| 「非线性交互」 (`nonlinear interaction`) | $`\sin(\pi x_1x_2)`$ | 正弦截面的形状随 $`x_2`$ 改变 |
+| 「仿射可加」 (affine additive) | $`x_1+x_2`$ | 直线彼此平行 |
+| 「非线性可加」 (nonlinear additive) | $`x_1^2+x_2^2`$ | 抛物线只发生竖直平移 |
+| 「双线性交互」 (bilinear interaction) | $`x_1x_2`$ | 直线的斜率随 $`x_2`$ 改变 |
+| 「非线性交互」 (nonlinear interaction) | $`\sin(\pi x_1x_2)`$ | 正弦截面的形状随 $`x_2`$ 改变 |
 
-对 「可加模型」 (`additive model`) $`f(x_1,x_2)=g_1(x_1)+g_2(x_2)`$, 改变 $`x_2`$ 只会给整条 $`x_1`$ 截面加上一个常数. 两个交互例子中, $`x_1`$ 对响应的影响随 $`x_2`$ 改变.
+对 「可加模型」 (additive model) $`f(x_1,x_2)=g_1(x_1)+g_2(x_2)`$, 改变 $`x_2`$ 只会给整条 $`x_1`$ 截面加上一个常数. 两个交互例子中, $`x_1`$ 对响应的影响随 $`x_2`$ 改变.
 
 #### 线性回归的两条推广路线
 
@@ -919,13 +919,13 @@ flowchart TD
     E --> F
 ```
 
-标准线性回归 $`f(x_1,x_2)=\beta_0+\beta_1x_1+\beta_2x_2`$ 对各特征分别是仿射的, 也具有可加性. 从上面的四联图看, 沿第一条路线可在可加模型中加入 $`x_1^2`$ 等单变量项, 或采用 「广义可加模型」 (`generalized additive model`, `GAM`) 为各特征拟合平滑函数. 沿第二条路线加入 $`x_1x_2`$, 固定任一特征后, 响应仍是另一特征的仿射函数, 但其斜率随固定值改变. 两条路线可以结合, 例如用 $`\sin(\pi x_1x_2)`$ 表示非线性交互.
+标准线性回归 $`f(x_1,x_2)=\beta_0+\beta_1x_1+\beta_2x_2`$ 对各特征分别是仿射的, 也具有可加性. 从上面的四联图看, 沿第一条路线可在可加模型中加入 $`x_1^2`$ 等单变量项, 或采用 「广义可加模型」 (generalized additive model, GAM) 为各特征拟合平滑函数. 沿第二条路线加入 $`x_1x_2`$, 固定任一特征后, 响应仍是另一特征的仿射函数, 但其斜率随固定值改变. 两条路线可以结合, 例如用 $`\sin(\pi x_1x_2)`$ 表示非线性交互.
 
 含 $`x_1x_2`$ 等交叉项的多项式回归也属于交互作用模型. 这些模型对原始特征的关系可以是非线性的, 同时仍可以对回归系数保持线性.
 
 #### 单项式的序理想
 
-按整除关系给单项式排序. 若 $u$ 整除 $v$, 就写作 $u\preceq v$. 「序理想」 (`order ideal`) 是对此偏序向下封闭的集合 $S$, 即
+按整除关系给单项式排序. 若 $u$ 整除 $v$, 就写作 $u\preceq v$. 「序理想」 (order ideal) 是对此偏序向下封闭的集合 $S$, 即
 
 $$
 v\in S,\quad u\mid v\quad\Longrightarrow\quad u\in S.
@@ -935,13 +935,13 @@ $$
 
 ### 从散点图矩阵到拓扑数据分析
 
-「拓扑数据分析」 (`topological data analysis`, `tda`) 可以保留每个样本的全部 $d$ 个坐标, 用样本之间的距离研究点云在不同尺度下的形状.
+「拓扑数据分析」 (topological data analysis, `tda`) 可以保留每个样本的全部 $d$ 个坐标, 用样本之间的距离研究点云在不同尺度下的形状.
 
-「高维点云」 (`high-dimensional point cloud`) 是一组位于高维空间中的样本点. 若每条观测有 $d$ 个特征, 设计矩阵 $X\in\mathbb R^{N\times d}$ 的第 $i$ 行 $`x_i^\top`$ 对应一个点 $`x_i\in\mathbb R^d`$, 这些点组成点云 $`\mathcal X=\lbrace x_1,\ldots,x_N\rbrace`$. 例如, 在交易日 $t$ 用 $100$ 个特征描述每只股票, 则每只股票对应一个点 $`x_{t,i}\in\mathbb R^{100}`$, 当天股票池中的所有点组成一个高维点云. 计算 `Vietoris–Rips` 滤过时, 可以用全部 $100$ 个坐标定义点间距离.
+「高维点云」 (high-dimensional point cloud) 是一组位于高维空间中的样本点. 若每条观测有 $d$ 个特征, 设计矩阵 $X\in\mathbb R^{N\times d}$ 的第 $i$ 行 $`x_i^\top`$ 对应一个点 $`x_i\in\mathbb R^d`$, 这些点组成点云 $`\mathcal X=\lbrace x_1,\ldots,x_N\rbrace`$. 例如, 在交易日 $t$ 用 $100$ 个特征描述每只股票, 则每只股票对应一个点 $`x_{t,i}\in\mathbb R^{100}`$, 当天股票池中的所有点组成一个高维点云. 计算 Vietoris–Rips 滤过时, 可以用全部 $100$ 个坐标定义点间距离.
 
-「单纯形」 (`simplex`) 由一组顶点确定. 由 $k+1$ 个顶点组成的抽象单纯形的维数是 $k$. 例如, 一个顶点是 $0$ 维单纯形, 一条边是 $1$ 维单纯形, 一个填满的三角形是 $2$ 维单纯形, 一个实心四面体是 $3$ 维单纯形. 顶点的非空子集对应它的 「面」 (`face`). 包含每个单纯形的所有面的集合称为 「单纯复形」 (`simplicial complex`).
+「单纯形」 (simplex) 由一组顶点确定. 由 $k+1$ 个顶点组成的抽象单纯形的维数是 $k$. 例如, 一个顶点是 $0$ 维单纯形, 一条边是 $1$ 维单纯形, 一个填满的三角形是 $2$ 维单纯形, 一个实心四面体是 $3$ 维单纯形. 顶点的非空子集对应它的 「面」 (face). 包含每个单纯形的所有面的集合称为 「单纯复形」 (simplicial complex).
 
-给定带距离 $\rho$ 的有限点云 $\mathcal X$, 在阈值 $r\ge 0$ 下, 「`Vietoris–Rips` 复形」 (`Vietoris–Rips complex`) 由所有两两距离不超过 $r$ 的非空顶点集合组成:
+给定带距离 $\rho$ 的有限点云 $\mathcal X$, 在阈值 $r\ge 0$ 下, 「Vietoris–Rips 复形」 (Vietoris–Rips complex) 由所有两两距离不超过 $r$ 的非空顶点集合组成:
 
 $$
 \mathop{\mathrm{VR}}_r(\mathcal X)
@@ -949,7 +949,7 @@ $$
 \rho(x,x')\le r\ \text{对所有 }x,x'\in\sigma\right\rbrace.
 $$
 
-因此, 两点距离达标就连边, 三点的三条边都出现时就填入三角形. 若 $`r_1\le r_2`$, 则 $`\mathop{\mathrm{VR}}_{r_1}(\mathcal X)\subseteq\mathop{\mathrm{VR}}_{r_2}(\mathcal X)`$. 随阈值增大得到的这一族嵌套复形称为 「`Vietoris–Rips` 滤过」 (`Vietoris–Rips filtration`). 持续同调记录连通分量和环出现, 消失的尺度, 并可用条形码表示持续区间.
+因此, 两点距离达标就连边, 三点的三条边都出现时就填入三角形. 若 $`r_1\le r_2`$, 则 $`\mathop{\mathrm{VR}}_{r_1}(\mathcal X)\subseteq\mathop{\mathrm{VR}}_{r_2}(\mathcal X)`$. 随阈值增大得到的这一族嵌套复形称为 「Vietoris–Rips 滤过」 (Vietoris–Rips filtration). 持续同调记录连通分量和环出现, 消失的尺度, 并可用条形码表示持续区间.
 
 以边长为 $1$ 的正方形四个顶点为例:
 
@@ -987,7 +987,7 @@ $$
 
 本小节用 $\ell(y,\hat p)$ 表示分类的对数损失, 其中 $y$ 是真实标签向量, $\hat p$ 是模型给出的预测概率.
 
-设第 $i$ 条观测的真实类别为 $`y_i\in\lbrace1,\ldots,C\rbrace`$, 模型为各类别分配概率 $`\hat p_{i,c}`$, 这些概率非负且加总为 $1$. 「对数损失」 (`log loss`) 对真实类别的预测概率取负自然对数, 再对样本取平均:
+设第 $i$ 条观测的真实类别为 $`y_i\in\lbrace1,\ldots,C\rbrace`$, 模型为各类别分配概率 $`\hat p_{i,c}`$, 这些概率非负且加总为 $1$. 「对数损失」 (log loss) 对真实类别的预测概率取负自然对数, 再对样本取平均:
 
 $$
 \ell(y,\hat p)
@@ -996,9 +996,9 @@ $$
 \mathbf 1_{\lbrace y_i=c\rbrace}\log\hat p_{i,c}.
 $$
 
-第二种写法是把真实标签表示为独热向量后计算 「交叉熵」 (`cross entropy`). 求和式中, 真实标签为 $0$ 的项约定贡献为零. 若模型给真实类别的概率为 $1$, 该样本损失为零. 若给真实类别的概率为 $0$, 该样本损失为 $+\infty$.
+第二种写法是把真实标签表示为独热向量后计算 「交叉熵」 (cross entropy). 求和式中, 真实标签为 $0$ 的项约定贡献为零. 若模型给真实类别的概率为 $1$, 该样本损失为零. 若给真实类别的概率为 $0$, 该样本损失为 $+\infty$.
 
-「独热向量」 (`one-hot vector`) 用 $C$ 个分量表示一个类别. 真实类别为 $y$ 时, 第 $c$ 个分量是 $`\mathbf 1_{\lbrace y=c\rbrace}`$: 第 $y$ 个分量为 $1$, 其余为 $0$. 例如, 四分类中真实类别为第 $3$ 类时, 独热向量为
+「独热向量」 (one-hot vector) 用 $C$ 个分量表示一个类别. 真实类别为 $y$ 时, 第 $c$ 个分量是 $`\mathbf 1_{\lbrace y=c\rbrace}`$: 第 $y$ 个分量为 $1$, 其余为 $0$. 例如, 四分类中真实类别为第 $3$ 类时, 独热向量为
 
 $$
 \begin{pmatrix}
@@ -1025,20 +1025,20 @@ $$
 
 #### 常见损失与惩罚的形状
 
-下表比较单个标量 $t$ 上的函数形状. 用于损失时, $t$ 可代表残差. 用于正则化时, $t$ 可代表一个模型系数. `elastic net` 惩罚对各系数的 `L1` 项与 `L2` 平方项求和, 表中取 $`\lambda_1,\lambda_2>0`$. `huber` 损失的阈值为 $\delta>0$.
+下表比较单个标量 $t$ 上的函数形状. 用于损失时, $t$ 可代表残差. 用于正则化时, $t$ 可代表一个模型系数. elastic net 惩罚对各系数的 L1 项与 L2 平方项求和, 表中取 $`\lambda_1,\lambda_2>0`$. huber 损失的阈值为 $\delta>0$.
 
 | 形式 | 公式 | 零点附近 | $\lvert t\rvert$ 很大时 |
 | :--- | :--- | :--- | :--- |
-| **`L1`** | $\lvert t\rvert$ | V 形, 有尖角 | 线性增长 |
-| **`L2` 平方** | $\frac{1}{2} t^2$ | 光滑, 零点处斜率为零 | 二次增长 |
-| **`L1` + `L2` 平方 (`elastic net`)** | $`\lambda_1\lvert t\rvert+\frac{1}{2}\lambda_2t^2`$ | `L1` 项保留尖角 | `L2` 平方项主导, 二次增长 |
-| **`L2` 平方与线性段拼接 (`huber`)** | $\lvert t\rvert\le\delta$ 时为 $\frac{1}{2}t^2$, $\lvert t\rvert>\delta$ 时为 $\delta(\lvert t\rvert-\frac{1}{2}\delta)$ | 中间为二次曲线, 零点处斜率为零 | 两端线性增长 |
+| **L1** | $\lvert t\rvert$ | V 形, 有尖角 | 线性增长 |
+| **L2 平方** | $\frac{1}{2} t^2$ | 光滑, 零点处斜率为零 | 二次增长 |
+| **L1 + L2 平方 (elastic net)** | $`\lambda_1\lvert t\rvert+\frac{1}{2}\lambda_2t^2`$ | L1 项保留尖角 | L2 平方项主导, 二次增长 |
+| **L2 平方与线性段拼接 (huber)** | $\lvert t\rvert\le\delta$ 时为 $\frac{1}{2}t^2$, $\lvert t\rvert>\delta$ 时为 $\delta(\lvert t\rvert-\frac{1}{2}\delta)$ | 中间为二次曲线, 零点处斜率为零 | 两端线性增长 |
 
-`huber` 损失的两段在 $t=\pm\delta$ 处函数值和一阶导数均相等, 二阶导数在拼接点不存在.
+huber 损失的两段在 $t=\pm\delta$ 处函数值和一阶导数均相等, 二阶导数在拼接点不存在.
 
 <p align="center"><img src="figures/loss-penalty-comparison.svg" alt="同尺度四格对照: L1, L2 平方, elastic net 和 huber"></p>
 
-四格使用相同的坐标尺度, 取 $`\lambda_1=0.65`$, $`\lambda_2=0.8`$, $\delta=1$. `L1` 和 `elastic net` 在零点有尖角. `huber` 面板中的点线是 `L2` 平方参照. 两条曲线在 $\lvert t\rvert\le 1$ 时重合, 越过拼接点后 `huber` 按直线增长.
+四格使用相同的坐标尺度, 取 $`\lambda_1=0.65`$, $`\lambda_2=0.8`$, $\delta=1$. L1 和 elastic net 在零点有尖角. huber 面板中的点线是 L2 平方参照. 两条曲线在 $\lvert t\rvert\le 1$ 时重合, 越过拼接点后 huber 按直线增长.
 
 #### 惩罚项与贝叶斯先验
 
@@ -1053,14 +1053,14 @@ $$
 
 | 系数的先验 | 负对数先验中的惩罚 | 对应的 `map` 估计 |
 | :--- | :--- | :--- |
-| `Laplace` 先验, 尺度 $b>0$, 密度与 $`\exp(-\frac{\lvert\beta_j\rvert}{b})`$ 成正比 | $`\frac{1}{b}\lVert\beta\rVert_1`$ | `lasso`(`L1` 惩罚) |
-| `Gaussian` 先验, $`\beta_j\sim\mathcal N(0,\tau^2)`$, 其中 $\tau^2>0$ | $`\frac{1}{2\tau^2}\lVert\beta\rVert_2^2`$ | `ridge`(`L2` 平方惩罚) |
+| Laplace 先验, 尺度 $b>0$, 密度与 $`\exp(-\frac{\lvert\beta_j\rvert}{b})`$ 成正比 | $`\frac{1}{b}\lVert\beta\rVert_1`$ | lasso(L1 惩罚) |
+| Gaussian 先验, $`\beta_j\sim\mathcal N(0,\tau^2)`$, 其中 $\tau^2>0$ | $`\frac{1}{2\tau^2}\lVert\beta\rVert_2^2`$ | ridge(L2 平方惩罚) |
 
-按本手册的目标 $\mathop{\mathrm{mse}}(y,X\beta)+\lambda\Omega(\beta)$, 把上述负对数后验乘以 $\frac{2\sigma^2}{N}$ 后, `lasso` 对应 $\lambda=\frac{2\sigma^2}{Nb}$, `ridge` 对应 $\lambda=\frac{\sigma^2}{N\tau^2}$. 若有截距且截距不受惩罚, 上表的范数只对其余系数计算.
+按本手册的目标 $\mathop{\mathrm{mse}}(y,X\beta)+\lambda\Omega(\beta)$, 把上述负对数后验乘以 $\frac{2\sigma^2}{N}$ 后, lasso 对应 $\lambda=\frac{2\sigma^2}{Nb}$, ridge 对应 $\lambda=\frac{\sigma^2}{N\tau^2}$. 若有截距且截距不受惩罚, 上表的范数只对其余系数计算.
 
 ### $K$ 近邻回归
 
-$K$ 近邻回归 ($K$-nearest neighbors, `knn`) 是一种非参数回归方法. 设输入属于 「度量空间」 (`metric space`) $(\mathcal X,\rho)$. 给定 $`x_0`$, 按距离 $`\rho(x_i,x_0)`$ 选出最近的 $K$ 个训练样本, 记其索引集合为 $`\mathcal N_K(x_0)`$, 再取这些样本的响应均值:
+$K$ 近邻回归 ($K$-nearest neighbors, `knn`) 是一种非参数回归方法. 设输入属于 「度量空间」 (metric space) $(\mathcal X,\rho)$. 给定 $`x_0`$, 按距离 $`\rho(x_i,x_0)`$ 选出最近的 $K$ 个训练样本, 记其索引集合为 $`\mathcal N_K(x_0)`$, 再取这些样本的响应均值:
 
 $$
 \hat m^{\mathrm{knn}}(x_0)=\frac{1}{K}\sum_{i\in\mathcal N_K(x_0)} y_i.
@@ -1070,7 +1070,7 @@ $$
 
 ### 树模型
 
-「决策树」 (`decision tree`) 是一种预测模型. 它通过一系列分裂规则 (例如 $`x_j\le s`$) 递归地划分特征空间. 预测时, 从根节点开始, 按输入满足的规则选择分支, 直到到达叶节点, 再用该叶节点给出预测. 在常见的单棵树中, 回归树用叶节点内训练样本的响应均值预测, 分类树可用各类别在叶节点内的样本比例估计类别概率.
+「决策树」 (decision tree) 是一种预测模型. 它通过一系列分裂规则 (例如 $`x_j\le s`$) 递归地划分特征空间. 预测时, 从根节点开始, 按输入满足的规则选择分支, 直到到达叶节点, 再用该叶节点给出预测. 在常见的单棵树中, 回归树用叶节点内训练样本的响应均值预测, 分类树可用各类别在叶节点内的样本比例估计类别概率.
 
 例如, 一棵房价回归树可以先按面积是否超过 80 平方米分组, 再在每组内按房龄继续分裂. 新房源走到哪个叶节点, 就用该叶节点内训练房源的平均价格作为预测.
 
@@ -1090,7 +1090,7 @@ $$
 
 #### 局部多项式回归
 
-给定一维待预测点 $`x_0`$, 「局部多项式回归」 (`local polynomial regression`) 给每个样本一个随其与 $`x_0`$ 的距离变化的权重 $`w_i(x_0)`$. 用加权最小二乘拟合一个以 $`x_0`$ 为中心的 $q$ 次多项式:
+给定一维待预测点 $`x_0`$, 「局部多项式回归」 (local polynomial regression) 给每个样本一个随其与 $`x_0`$ 的距离变化的权重 $`w_i(x_0)`$. 用加权最小二乘拟合一个以 $`x_0`$ 为中心的 $q$ 次多项式:
 
 $$
 \hat a(x_0)\in\arg\min_{a\in\mathbb R^{q+1}}
@@ -1103,7 +1103,7 @@ $q=0$ 时得到局部加权均值, $q=1$ 时得到局部线性回归. 若取 $q=
 
 #### 样条回归
 
-「样条」 (`spline`) 用结点把定义域划成若干区间, 每段用多项式表示, 并在结点处按要求衔接. 例如, 具有单重内部结点的三次样条在结点处保持函数值, 一阶导数和二阶导数连续. 用 B 样条基函数 $`B_j`$ 可写成
+「样条」 (spline) 用结点把定义域划成若干区间, 每段用多项式表示, 并在结点处按要求衔接. 例如, 具有单重内部结点的三次样条在结点处保持函数值, 一阶导数和二阶导数连续. 用 B 样条基函数 $`B_j`$ 可写成
 
 $$
 \hat m(x)=\sum_{j=1}^{M}\hat\theta_j B_j(x).
@@ -1124,11 +1124,11 @@ $$
 例如, $\hat m(1)=1$, $\hat m(2)=2$, $\hat m(3)=3+\frac{1}{4}=3.25$. 在结点 $x=2$ 处, 两段的函数值都是 $2$, 一阶导数都是 $1$, 二阶导数都是 $0$. 新增的三次项从结点右侧才开始起作用, 使曲线逐渐向上弯.
 
 
-**数据对照.** 使用 `Python` `ISLP` 的 `Credit` 数据集, 共 $400$ 条模拟客户记录. 用收入 (`Income`, 千美元) 预测平均信用卡余额 (`Balance`, 美元). 两图使用同一批数据和相同的坐标尺度.
+**数据对照.** 使用 Python ISLP 的 Credit 数据集, 共 $400$ 条模拟客户记录. 用收入 (`Income`, 千美元) 预测平均信用卡余额 (`Balance`, 美元). 两图使用同一批数据和相同的坐标尺度.
 
 <p align="center"><img src="figures/credit-local-cubic-vs-spline.svg" alt="左图是局部三次回归, 右图是带四个内部结点的三次回归样条"></p>
 
-左图的 「局部三次回归」 (`local cubic`) 在每个预测点用带宽 $40$ 千美元 的 `tricube` 权重拟合三次多项式. 右图的 「三次回归样条」 (`cubic spline`) 用全体数据联合拟合, 虚线标出四个内部结点 $25,50,75,110$ 千美元. 曲线在结点处保持函数值和前两阶导数连续.[Python `ISLP` 的 `Credit` 数据说明](https://islp.readthedocs.io/en/main/datasets/Credit.html)
+左图的 「局部三次回归」 (local cubic) 在每个预测点用带宽 $40$ 千美元 的 tricube 权重拟合三次多项式. 右图的 「三次回归样条」 (cubic spline) 用全体数据联合拟合, 虚线标出四个内部结点 $25,50,75,110$ 千美元. 曲线在结点处保持函数值和前两阶导数连续.[Python ISLP 的 Credit 数据说明](https://islp.readthedocs.io/en/main/datasets/Credit.html)
 
 
 **超参数对照.** 局部多项式用带宽控制每个预测点的邻域, 样条用结点和边界条件控制曲线的分段结构.
@@ -1137,7 +1137,7 @@ $$
 | :--- | :--- | :--- | :--- |
 | 局部多项式 | `degree` | 局部多项式的次数 $q$. $q=0$ 是局部加权均值, $q=1$ 是局部线性回归. | $q=3$ |
 | 局部多项式 | `bandwidth` | 邻域尺度 $h>0$. 也可用邻居比例或邻居数确定随预测点变化的带宽. | 固定 $h=40$ 千美元 |
-| 局部多项式 | `kernel` | 决定邻域内的样本权重如何随距离变化. | `tricube`, $`w_i(x_0)=\max\lbrace0,1-(\frac{\lvert x_i-x_0\rvert}{h})^3\rbrace^3`$ |
+| 局部多项式 | `kernel` | 决定邻域内的样本权重如何随距离变化. | tricube, $`w_i(x_0)=\max\lbrace0,1-(\frac{\lvert x_i-x_0\rvert}{h})^3\rbrace^3`$ |
 | 回归样条 | `degree` | 每段多项式的次数. | 三次 |
 | 回归样条 | `knots` | 内部结点的个数与位置. 可预先指定, 也可根据训练样本的分位数放置. | 四个内部结点, $25,50,75,110$ 千美元 |
 | 回归样条 | `boundary` | 边界条件约束两端的形状. 例如, 自然三次样条在边界结点处的二阶导数为零, 在边界结点之外线性延拓. | 普通三次回归样条, 未施加自然边界约束 |
@@ -1189,33 +1189,33 @@ $$
 
 | 子类 | 具体映射 | 表达什么 |
 | :--- | :--- | :--- |
-| 「多项式表示」 (`polynomial features`) | $`\phi(x_1,x_2)=(x_1,x_2,x_1^2,x_1x_2,x_2^2)`$ | 平方项表达曲率, 乘积项表达特征之间的交互. |
-| 「样条表示」 (`spline basis`) | 对标量 $x$, $`\phi_j(x)=B_j(x)`$, 其中 $`B_j`$ 是由次数和结点确定的 B 样条基函数 | 用局部基函数表示分段平滑的关系. |
-| 「径向基表示」 (`radial basis features`) | $`\phi_j(x)=\exp\!\left(-\frac{\lVert x-c_j\rVert_2^2}{2\sigma^2}\right)`$, 其中 $\sigma>0$ | 衡量输入与中心 $`c_j`$ 的接近程度. |
-| 「阈值表示」 (`threshold features`) | $`\phi_j(x)=\mathbf 1_{\lbrace x_{k_j}>s_j\rbrace}`$ | 记录第 $`k_j`$ 个特征是否越过阈值 $`s_j`$. 也可用叶区域的示性函数编码一棵树的分区. |
-| 「神经网络表示」 (`neural representation`) | $\phi(x)=\mathop{\mathrm{relu}}(Wx+b)$, 逐坐标取 $\mathop{\mathrm{relu}}(u)=\max(0,u)$ | 先组合输入特征, 再用非线性激活生成新特征. |
+| 「多项式表示」 (polynomial features) | $`\phi(x_1,x_2)=(x_1,x_2,x_1^2,x_1x_2,x_2^2)`$ | 平方项表达曲率, 乘积项表达特征之间的交互. |
+| 「样条表示」 (spline basis) | 对标量 $x$, $`\phi_j(x)=B_j(x)`$, 其中 $`B_j`$ 是由次数和结点确定的 B 样条基函数 | 用局部基函数表示分段平滑的关系. |
+| 「径向基表示」 (radial basis features) | $`\phi_j(x)=\exp\!\left(-\frac{\lVert x-c_j\rVert_2^2}{2\sigma^2}\right)`$, 其中 $\sigma>0$ | 衡量输入与中心 $`c_j`$ 的接近程度. |
+| 「阈值表示」 (threshold features) | $`\phi_j(x)=\mathbf 1_{\lbrace x_{k_j}>s_j\rbrace}`$ | 记录第 $`k_j`$ 个特征是否越过阈值 $`s_j`$. 也可用叶区域的示性函数编码一棵树的分区. |
+| 「神经网络表示」 (neural representation) | $\phi(x)=\mathop{\mathrm{relu}}(Wx+b)$, 逐坐标取 $\mathop{\mathrm{relu}}(u)=\max(0,u)$ | 先组合输入特征, 再用非线性激活生成新特征. |
 
 例如, 结点或中心位置可以预先指定, 神经网络的 $W,b$ 则可以从数据中学习. 固定 $\phi$ 后, 输出 $\phi(x)^\top\theta$ 对 $\theta$ 是线性的. 若把 $\phi$ 的参数和 $\theta$ 一起学习, 整体拟合通常是非线性优化问题.
 
 #### 代数几何嵌入表示
 
-下表左侧的映射使用 「射影坐标」 (`projective coordinates`). $[z]$ 表示非零向量 $z$ 在整体非零缩放下的等价类. 用于构造实数设计矩阵 $\Phi(X)$ 时, 每条观测需要有确定的数值坐标, 可以使用固定的仿射坐标片或预先约定的归一化.
+下表左侧的映射使用 「射影坐标」 (projective coordinates). $[z]$ 表示非零向量 $z$ 在整体非零缩放下的等价类. 用于构造实数设计矩阵 $\Phi(X)$ 时, 每条观测需要有确定的数值坐标, 可以使用固定的仿射坐标片或预先约定的归一化.
 
 | 嵌入 | 代数几何中的映射 | 如何构造实数特征 |
 | :--- | :--- | :--- |
-| 「`Veronese` 嵌入」 (`Veronese embedding`) | $`[z_0:\cdots:z_d]\mapsto[z^\gamma]_{\lvert\gamma\rvert=m}`$, 取全部 $m$ 次齐次单项式. | 用 $`[1:x_1:\cdots:x_d]`$ 作为输入, 取首坐标为 $1$ 的表示. 所得坐标包含次数不超过 $m$ 的多项式特征, 包括常数项. 例如 $m=2$, $d=2$ 时得到 $`1,x_1,x_2,x_1^2,x_1x_2,x_2^2`$. |
-| 「`Segre` 嵌入」 (`Segre embedding`) | $([u],[v])\mapsto[u\otimes v]$, 坐标为所有 $`u_i v_j`$. | 对两组实数特征 $u,v$, 把外积 $uv^\top$ 展平, 得到所有跨组乘积项. 若将两组特征分别加上常数 $1$, 还会保留各组的原始特征. 外积矩阵的秩至多为 $1$, 与代数统计中的独立模型相呼应. |
-| 「`Plücker` 嵌入」 (`Plücker embedding`) | 对 $k$ 维子空间, 取其基矩阵 $B\in\mathbb R^{d\times k}$ 的全部 $k\times k$ 行子式 $`p_I=\det B_I`$, 输出射影坐标 $`[p_I]_I`$. | 当一条观测本身是子空间时, 可固定一个非零子式 $`p_{I_0}`$, 用 $`\frac{p_I}{p_{I_0}}`$ 编码. 换基使所有子式乘以同一个非零因子, 因此这些比值保持不变. 这个坐标片仅适用于 $`p_{I_0}\ne0`$ 的观测. |
+| 「Veronese 嵌入」 (Veronese embedding) | $`[z_0:\cdots:z_d]\mapsto[z^\gamma]_{\lvert\gamma\rvert=m}`$, 取全部 $m$ 次齐次单项式. | 用 $`[1:x_1:\cdots:x_d]`$ 作为输入, 取首坐标为 $1$ 的表示. 所得坐标包含次数不超过 $m$ 的多项式特征, 包括常数项. 例如 $m=2$, $d=2$ 时得到 $`1,x_1,x_2,x_1^2,x_1x_2,x_2^2`$. |
+| 「Segre 嵌入」 (Segre embedding) | $([u],[v])\mapsto[u\otimes v]$, 坐标为所有 $`u_i v_j`$. | 对两组实数特征 $u,v$, 把外积 $uv^\top$ 展平, 得到所有跨组乘积项. 若将两组特征分别加上常数 $1$, 还会保留各组的原始特征. 外积矩阵的秩至多为 $1$, 与代数统计中的独立模型相呼应. |
+| 「Plücker 嵌入」 (Plücker embedding) | 对 $k$ 维子空间, 取其基矩阵 $B\in\mathbb R^{d\times k}$ 的全部 $k\times k$ 行子式 $`p_I=\det B_I`$, 输出射影坐标 $`[p_I]_I`$. | 当一条观测本身是子空间时, 可固定一个非零子式 $`p_{I_0}`$, 用 $`\frac{p_I}{p_{I_0}}`$ 编码. 换基使所有子式乘以同一个非零因子, 因此这些比值保持不变. 这个坐标片仅适用于 $`p_{I_0}\ne0`$ 的观测. |
 
 这三种构造分别适用于多项式特征, 跨组交互和子空间数据. 选定实数表示 $\phi$ 后, 仍可将各条观测的 $`\phi(x_i)^\top`$ 按行堆成 $\Phi(X)$.[代数几何讲义中的三种嵌入](https://pi.math.cornell.edu/~allenk/courses/11fall/7670/notes.pdf)
 
 ##### 计算例子
 
-1. **`Veronese` 嵌入.** 对输入 $x=(2,3)$, 先写成射影点 $[1:2:3]$. 取二次单项式, 得到
+1. **Veronese 嵌入.** 对输入 $x=(2,3)$, 先写成射影点 $[1:2:3]$. 取二次单项式, 得到
 
    $\displaystyle \phi(x)=(1,2,3,2^2,2\cdot3,3^2)=(1,2,3,4,6,9).$
 
-2. **`Segre` 嵌入.** 取两组特征 $u=(2,3)^\top$, $v=(4,5)^\top$. 计算外积并按行展开, 得到
+2. **Segre 嵌入.** 取两组特征 $u=(2,3)^\top$, $v=(4,5)^\top$. 计算外积并按行展开, 得到
 
    $$
    uv^\top=\begin{pmatrix}
@@ -1224,7 +1224,7 @@ $$
    \end{pmatrix}, \qquad \phi(u,v)=(8,10,12,15).
    $$
 
-3. **`Plücker` 嵌入.** 设 $\mathbb R^4$ 中一个二维子空间由下列矩阵的两列张成:
+3. **Plücker 嵌入.** 设 $\mathbb R^4$ 中一个二维子空间由下列矩阵的两列张成:
 
    $$
    B=\begin{pmatrix}
@@ -1247,13 +1247,13 @@ $$
 X_t=c+\sum_{k=1}^d\phi_kX_{t-k}+\varepsilon_t,\qquad t=d+1,\ldots,T.
 $$
 
-模型用过去 $d$ 期的值的线性组合加上截距来描述当前值, $`\varepsilon_t`$ 是当期随机扰动. 定义 「滞后算子」 (`lag operator`) $L$, 使 $`LX_t=X_{t-1}`$, 则 $`L^kX_t=X_{t-k}`$, 所以模型也可写成
+模型用过去 $d$ 期的值的线性组合加上截距来描述当前值, $`\varepsilon_t`$ 是当期随机扰动. 定义 「滞后算子」 (lag operator) $L$, 使 $`LX_t=X_{t-1}`$, 则 $`L^kX_t=X_{t-k}`$, 所以模型也可写成
 
 $$
 (1-\phi_1L-\cdots-\phi_d L^d)X_t=c+\varepsilon_t.
 $$
 
-对观测值 $`x_1,\ldots,x_T`$, 用 $`(L^k x)_t=x_{t-k}`$ 表示第 $t$ 期的 $k$ 阶滞后值. 将 $t=d+1,\ldots,T$ 的截距项和滞后值按行堆成 「设计矩阵」 (`design matrix`).
+对观测值 $`x_1,\ldots,x_T`$, 用 $`(L^k x)_t=x_{t-k}`$ 表示第 $t$ 期的 $k$ 阶滞后值. 将 $t=d+1,\ldots,T$ 的截距项和滞后值按行堆成 「设计矩阵」 (design matrix).
 
 $$
 Z=
@@ -1290,35 +1290,35 @@ $$
 
 ### 统计量, $p$ 值与显著性水平
 
-「统计量」 (`statistic`) 是由样本与已知常数确定的量, 例如样本均值 $\bar X$. 检验统计量用于衡量数据与零假设的相容程度.
+「统计量」 (statistic) 是由样本与已知常数确定的量, 例如样本均值 $\bar X$. 检验统计量用于衡量数据与零假设的相容程度.
 
 设 $`H_0`$ 为零假设. 检验统计量由样本计算, 零分布是 $`H_0`$ 成立时该统计量的分布. 标准误是估计量抽样分布的标准差, 通常用样本估计. 例如, 对独立同分布的样本, 样本均值的标准误可用 $\frac{s}{\sqrt n}$ 估计.
 
 | 术语 | 典型统计量与用途 |
 | :--- | :--- |
-| $z$ 统计量 (`z-statistic`) | 对独立同分布的正态样本, 若总体标准差 $\sigma$ 已知, 检验 $`H_0:\mu=\mu_0`$ 时用 $`z=\frac{\bar x-\mu_0}{\frac{\sigma}{\sqrt n}}`$, 零分布为 $\mathcal N(0,1)$. 若 $\sigma$ 未知, 改用样本标准差 $s$, 对应下行的 $t$ 检验. |
-| $t$ 统计量 (`t-statistic`) | $`t=\frac{\hat\theta-\theta_0}{\mathop{\mathrm{se}}(\hat\theta)}`$, 衡量估计值离零假设值有几个标准误. 对独立同分布的正态样本做单样本均值检验时, $`t=\frac{\bar x-\mu_0}{\frac{s}{\sqrt n}}`$ 在 $`H_0`$ 下服从自由度为 $n-1$ 的 $t$ 分布. |
-| $\chi^2$ 「统计量」 (`chi-square statistic`) | `Pearson` 卡方检验用 $`\chi^2=\sum_j \frac{(O_j-E_j)^2}{E_j}`$ 比较观测频数 $`O_j`$ 和零假设下的期望频数 $`E_j`$. 例如, 独立性检验在常规大样本条件下, 零分布近似为自由度为 $(r-1)(c-1)$ 的卡方分布, 其中 $r,c$ 是列联表的行数和列数. |
-| $F$ 统计量 (`F-statistic`) | 常写成两个均方之比. 比较两个嵌套线性回归模型时, $`F=\frac{\frac{\mathop{\mathrm{rss}}_0-\mathop{\mathrm{rss}}_1}{d}}{\frac{\mathop{\mathrm{rss}}_1}{N-p_1}}`$. $`\mathop{\mathrm{rss}}_0,\mathop{\mathrm{rss}}_1`$ 分别是受限和完整模型的残差平方和, $`p_1`$ 是完整模型的参数个数, $d$ 是两模型的参数个数之差. 在固定设计, 满列秩及独立同方差正态误差的假设下, 零分布为 $`F_{d,N-p_1}`$, 其中 $`N>p_1`$. |
-| $p$ 值 (`p-value`) | 当零假设指定唯一零分布时, 在该分布下得到与观测结果同样极端或更极端的统计量的概率. 何为极端由检验规则定义, 通常由备择假设确定尾部方向. 若复合零假设对应多个零分布, 可对相应尾概率取上确界. |
-| $`\alpha_{\mathrm{sig}}`$( 「显著性水平」, `significance level`) | 事先选定的第一类错误率上限, 即 $`H_0`$ 为真时误拒绝它的概率上限. 当 $`p\le\alpha_{\mathrm{sig}}`$ 时拒绝 $`H_0`$, 否则不拒绝. |
+| $z$ 统计量 (z-statistic) | 对独立同分布的正态样本, 若总体标准差 $\sigma$ 已知, 检验 $`H_0:\mu=\mu_0`$ 时用 $`z=\frac{\bar x-\mu_0}{\frac{\sigma}{\sqrt n}}`$, 零分布为 $\mathcal N(0,1)$. 若 $\sigma$ 未知, 改用样本标准差 $s$, 对应下行的 $t$ 检验. |
+| $t$ 统计量 (t-statistic) | $`t=\frac{\hat\theta-\theta_0}{\mathop{\mathrm{se}}(\hat\theta)}`$, 衡量估计值离零假设值有几个标准误. 对独立同分布的正态样本做单样本均值检验时, $`t=\frac{\bar x-\mu_0}{\frac{s}{\sqrt n}}`$ 在 $`H_0`$ 下服从自由度为 $n-1$ 的 $t$ 分布. |
+| $\chi^2$ 「统计量」 (chi-square statistic) | Pearson 卡方检验用 $`\chi^2=\sum_j \frac{(O_j-E_j)^2}{E_j}`$ 比较观测频数 $`O_j`$ 和零假设下的期望频数 $`E_j`$. 例如, 独立性检验在常规大样本条件下, 零分布近似为自由度为 $(r-1)(c-1)$ 的卡方分布, 其中 $r,c$ 是列联表的行数和列数. |
+| $F$ 统计量 (F-statistic) | 常写成两个均方之比. 比较两个嵌套线性回归模型时, $`F=\frac{\frac{\mathop{\mathrm{rss}}_0-\mathop{\mathrm{rss}}_1}{d}}{\frac{\mathop{\mathrm{rss}}_1}{N-p_1}}`$. $`\mathop{\mathrm{rss}}_0,\mathop{\mathrm{rss}}_1`$ 分别是受限和完整模型的残差平方和, $`p_1`$ 是完整模型的参数个数, $d$ 是两模型的参数个数之差. 在固定设计, 满列秩及独立同方差正态误差的假设下, 零分布为 $`F_{d,N-p_1}`$, 其中 $`N>p_1`$. |
+| $p$ 值 (p-value) | 当零假设指定唯一零分布时, 在该分布下得到与观测结果同样极端或更极端的统计量的概率. 何为极端由检验规则定义, 通常由备择假设确定尾部方向. 若复合零假设对应多个零分布, 可对相应尾概率取上确界. |
+| $`\alpha_{\mathrm{sig}}`$(「显著性水平」, significance level) | 事先选定的第一类错误率上限, 即 $`H_0`$ 为真时误拒绝它的概率上限. 当 $`p\le\alpha_{\mathrm{sig}}`$ 时拒绝 $`H_0`$, 否则不拒绝. |
 
-例如, 对双侧 $t$ 检验, 若观测统计量为 $`t_{\mathrm{obs}}`$, 零分布为 $`T\sim t_\nu`$, 则 $`p=\mathbb P(\lvert T\rvert\ge\lvert t_{\mathrm{obs}}\rvert)`$. 上表中的 `Pearson` 卡方检验和嵌套模型 $F$ 检验用右尾. 这里的 $\alpha$ 是显著性水平, 风险价值一节的 $\alpha$ 则是损失分位数的概率水平.
+例如, 对双侧 $t$ 检验, 若观测统计量为 $`t_{\mathrm{obs}}`$, 零分布为 $`T\sim t_\nu`$, 则 $`p=\mathbb P(\lvert T\rvert\ge\lvert t_{\mathrm{obs}}\rvert)`$. 上表中的 Pearson 卡方检验和嵌套模型 $F$ 检验用右尾. 这里的 $\alpha$ 是显著性水平, 风险价值一节的 $\alpha$ 则是损失分位数的概率水平.
 
-「显著性水平」 (`significance level`) $`\alpha_{\mathrm{sig}}`$ 是事先设定的决策阈值, $p$ 值由数据和零分布算出. 按本节的约定, $`p\le\alpha_{\mathrm{sig}}`$ 时拒绝 $`H_0`$.
+「显著性水平」 (significance level) $`\alpha_{\mathrm{sig}}`$ 是事先设定的决策阈值, $p$ 值由数据和零分布算出. 按本节的约定, $`p\le\alpha_{\mathrm{sig}}`$ 时拒绝 $`H_0`$.
 
 > The p-value is compared with a prespecified significance level.
 
 例如, 同一个 $p=0.03$, 在 $`\alpha_{\mathrm{sig}}=0.05`$ 的门槛下拒绝 $`H_0`$, 在 $`\alpha_{\mathrm{sig}}=0.01`$ 的门槛下不拒绝 $`H_0`$.
 
-### 似然比, `Wald` 与 `score` 检验
+### 似然比, Wald 与 `score` 检验
 
-以单个未知参数 $\theta$ 和零假设 $`H_0:\theta=\theta_0`$ 为例. 设 $\hat\theta^{\mathrm{mle}}$ 为完整模型的最大似然估计, $S(\theta)=\frac{\partial}{\partial\theta}\log\mathcal L(\theta\mid D)$ 为 `score` (对数似然的导数), $\mathcal I(\theta)=\mathbb E[S(\theta)^2]$ 为整份样本的 `Fisher` 信息, 期望按参数 $\theta$ 对数据取.
+以单个未知参数 $\theta$ 和零假设 $`H_0:\theta=\theta_0`$ 为例. 设 $\hat\theta^{\mathrm{mle}}$ 为完整模型的最大似然估计, $S(\theta)=\frac{\partial}{\partial\theta}\log\mathcal L(\theta\mid D)$ 为 `score` (对数似然的导数), $\mathcal I(\theta)=\mathbb E[S(\theta)^2]$ 为整份样本的 Fisher 信息, 期望按参数 $\theta$ 对数据取.
 
 | 检验 | 统计量 | 衡量什么 |
 | :--- | :--- | :--- |
 | 似然比 (`lr`) | $`2[\log\mathcal L(\hat\theta^{\mathrm{mle}}\mid D)-\log\mathcal L(\theta_0\mid D)]`$ | 解除零假设的约束后, 最大对数似然增加多少. |
-| `Wald` | $`\frac{(\hat\theta^{\mathrm{mle}}-\theta_0)^2}{\widehat{\mathop{\mathrm{se}}}(\hat\theta^{\mathrm{mle}})^2}`$ | 完整模型的估计值与零假设值相差几个估计标准误, 再取平方. |
+| Wald | $`\frac{(\hat\theta^{\mathrm{mle}}-\theta_0)^2}{\widehat{\mathop{\mathrm{se}}}(\hat\theta^{\mathrm{mle}})^2}`$ | 完整模型的估计值与零假设值相差几个估计标准误, 再取平方. |
 | `score` | $`\frac{S(\theta_0)^2}{\mathcal I(\theta_0)}`$ | 零假设处的对数似然斜率有多大, 用信息量标准化. |
 
 在常规正则条件下, 上表的三个统计量在 $`H_0`$ 下渐近服从 $`\chi_1^2`$, 用右尾计算 $p$ 值. 对正则的嵌套模型, 似然比统计量的渐近卡方自由度等于独立约束的个数.
@@ -1333,7 +1333,7 @@ $$
 \mathrm{ss}_{\mathrm{wth}}=\sum_{j=1}^g\sum_{i=1}^{n_j}(y_{ji}-\bar y_j)^2.
 $$
 
-`ss` 是 「平方和」 (`sum of squares`). 下标 `btw`, `wth`, `tot` 分别表示组间, 组内和总计. 总平方和可分解为
+`ss` 是 「平方和」 (sum of squares). 下标 `btw`, `wth`, `tot` 分别表示组间, 组内和总计. 总平方和可分解为
 
 $$
 \mathrm{ss}_{\mathrm{tot}}
@@ -1341,7 +1341,7 @@ $$
 =\mathrm{ss}_{\mathrm{btw}}+\mathrm{ss}_{\mathrm{wth}}.
 $$
 
-`ms` 是 「均方」 (`mean square`), 即平方和除以对应的自由度. 组间自由度为 $g-1$, 组内自由度为 $n-g$. $F$ 统计量用组内均方作为比较组间差异的参照.
+`ms` 是 「均方」 (mean square), 即平方和除以对应的自由度. 组间自由度为 $g-1$, 组内自由度为 $n-g$. $F$ 统计量用组内均方作为比较组间差异的参照.
 
 $$
 \mathrm{ms}_{\mathrm{btw}}=\frac{\mathrm{ss}_{\mathrm{btw}}}{g-1},
@@ -1357,7 +1357,7 @@ $$
 
 **问题: 一枚硬币独立抛 10 次, 观察到 9 次正面. 这个结果是否提供了硬币有偏的证据?**
 
-#### 1. 「假设」 (`Hypothesis`)
+#### 1. 「假设」 (Hypothesis)
 
 设 $\theta$ 是每次抛出正面的真实概率. 因为硬币可能偏向正面, 也可能偏向反面, 我们做双侧检验.
 
@@ -1367,7 +1367,7 @@ H_0:\theta=\frac{1}{2} \quad\text{（硬币公平）},
 H_1:\theta\ne\frac{1}{2} \quad\text{（硬币有偏）}.
 $$
 
-#### 2. 「概率测度」 (`Probability measure`)
+#### 2. 「概率测度」 (Probability measure)
 
 在 $`H_0`$ 下, 每次抛掷正反面各占一半, 且各次独立. 因此, $2^{10}=1024$ 条可能的抛掷序列各有 $\frac{1}{1024}$ 的概率. 对任意一组序列 $A$, 零假设下的概率是
 
@@ -1375,7 +1375,7 @@ $$
 \mathbb P_0(A)=\frac{\#A}{1024}.
 $$
 
-#### 3. 「计算」 (`Computation`)
+#### 3. 「计算」 (Computation)
 
 用正面次数离 $5$ 有多远来衡量结果的极端程度. 记随机的正面次数为 $K$, 则检验统计量是 $\lvert K-5\rvert$. 实际观察到 $9$ 次正面, 所以观测到的极端程度是 $\lvert9-5\rvert=4$.
 
@@ -1391,7 +1391,7 @@ p_{\mathrm{obs}}
 \end{aligned}
 $$
 
-#### 4. 「结论」 (`Conclusion`)
+#### 4. 「结论」 (Conclusion)
 
 **如果硬币公平, 重复做 「抛 10 次」 的实验, 约有 $2.15\%$ 的实验会得到至少和 「9 正 1 反」 一样偏的结果.** 若事先选定显著性水平 $\alpha=0.05$, 由于 $0.0215<0.05$, 我们**拒绝公平硬币的零假设**. 这批数据为硬币有偏提供了统计证据.
 
@@ -1435,12 +1435,12 @@ $$
 
 | 记号 | 全称 | 含义 |
 | :--- | :--- | :--- |
-| $\mathop{\mathrm{pnl}}$ | `profit and loss`( 「盈亏」) | 给定期间内的净盈亏, 盈利为正, 亏损为负. 若没有外部资金流且收益与费用已计入组合价值, 则 $`\mathop{\mathrm{pnl}}=V_{\mathrm{end}}-V_{\mathrm{start}}`$. |
-| $`\mathop{\mathrm{var}}_\alpha`$ | `value at risk`( 「风险价值」) | 给定持有期和置信水平 $\alpha$, 取损失 $L=-\mathop{\mathrm{pnl}}$ 的 $\alpha$ 分位数, 即 $`\mathop{\mathrm{var}}_\alpha(L)=q_\alpha(L)`$. |
+| $\mathop{\mathrm{pnl}}$ | profit and loss(「盈亏」) | 给定期间内的净盈亏, 盈利为正, 亏损为负. 若没有外部资金流且收益与费用已计入组合价值, 则 $`\mathop{\mathrm{pnl}}=V_{\mathrm{end}}-V_{\mathrm{start}}`$. |
+| $`\mathop{\mathrm{var}}_\alpha`$ | value at risk(「风险价值」) | 给定持有期和置信水平 $\alpha$, 取损失 $L=-\mathop{\mathrm{pnl}}$ 的 $\alpha$ 分位数, 即 $`\mathop{\mathrm{var}}_\alpha(L)=q_\alpha(L)`$. |
 
 例如, 一日 $`\mathop{\mathrm{var}}_{0.95}`$ 为 100 元, 表示按所用的损失分布, 一日亏损超过 100 元的概率至多为 5%. $`\mathop{\mathrm{var}}_\alpha(L)`$ 表示风险价值, 「误差指标」 中的 $\mathop{\mathrm{var}}(\hat\theta)$ 表示方差.
 
-### 「阿尔法研究」 (`alpha research`)
+### 「阿尔法研究」 (alpha research)
 
 阿尔法研究提出收益预测假设, 在样本外验证预测, 再检验按预测构建的组合在扣除交易成本和调整风险暴露后, 是否仍有正的平均超额收益. 研究有两个评估对象: 预测分数用 `ic` 或 `rank_ic` 衡量, 策略收益用净 `alpha` 等指标衡量.
 
@@ -1448,44 +1448,44 @@ $$
 
 | 字段 | 英文 | 含义 |
 | :--- | :--- | :--- |
-| `signal_discovery` | `signal discovery` | 信号发现. 从数据或经济假设提出候选预测指标, 并用样本外数据检验其对未来收益的预测力. 产出是通过预设验证标准的信号. |
+| `signal_discovery` | signal discovery | 信号发现. 从数据或经济假设提出候选预测指标, 并用样本外数据检验其对未来收益的预测力. 产出是通过预设验证标准的信号. |
 | `score` | `score` | 评分. 预测规则在时点 $t$ 给资产 $i$ 的数值 $`\hat y_{t,i}`$, 可用于资产排序. 本手册把达到预设样本外指标门槛的预测规则称为信号, 例如平均 `rank_ic` 达到 $0.5$ 的规则. |
-| `alpha_modeling` | `alpha modeling` | 阿尔法建模. 将一个或多个信号转换成综合预测分数或预期收益, 可包括标准化, 去除指定暴露与信号组合. |
-| `portfolio_construction` | `portfolio construction` | 组合构建. 将预测分数或预期收益转换成可执行的持仓权重, 同时处理风险暴露, 换手和交易约束. |
+| `alpha_modeling` | alpha modeling | 阿尔法建模. 将一个或多个信号转换成综合预测分数或预期收益, 可包括标准化, 去除指定暴露与信号组合. |
+| `portfolio_construction` | portfolio construction | 组合构建. 将预测分数或预期收益转换成可执行的持仓权重, 同时处理风险暴露, 换手和交易约束. |
 | `metrics` | `metrics` | 评估指标. 用计算得到的数值衡量预测或策略表现, 例如用 `rmse` 衡量预测误差. 阈值是事先为指标设定的门槛. |
-| `ic` | `information coefficient` | 信息系数. 本手册指同一时点, 同一组资产的预测分数与随后实际收益的 `Pearson` 相关. |
-| `rank_ic` | `rank information coefficient` | 秩信息系数. 同一组资产的预测分数排名与随后实际收益排名的 Spearman 秩相关. |
+| `ic` | information coefficient | 信息系数. 本手册指同一时点, 同一组资产的预测分数与随后实际收益的 Pearson 相关. |
+| `rank_ic` | rank information coefficient | 秩信息系数. 同一组资产的预测分数排名与随后实际收益排名的 Spearman 秩相关. |
 | `alpha` | `alpha` | 风险调整后的平均超额收益. 在下文的单因子模型中, 它是组合超额收益对市场超额收益回归的截距. |
 
-#### `CRSP` 股票数据基础字段
+#### CRSP 股票数据基础字段
 
-以下使用 `CRSP` 2.0 (`CIZ`) 官方字段名. 旧版一栏列的是常见日频提取字段. 不同接口可能把列名转成小写.
+以下使用 CRSP 2.0 (CIZ) 官方字段名. 旧版一栏列的是常见日频提取字段. 不同接口可能把列名转成小写.
 
-| `CIZ` 字段 | 旧版常见字段 | 含义 |
+| CIZ 字段 | 旧版常见字段 | 含义 |
 | :--- | :--- | :--- |
 | `PERMNO` | `permno` | 证券级永久标识. 同一家公司可以有多个证券. |
 | `PERMCO` | `permco` | 公司级永久标识. |
 | `Ticker` | `ticker` | 股票代码, 可能随时间变更. 历史匹配用 `PERMNO` 和日期. |
 | `DlyCalDt` | `date` | 日频记录日期. 月频对应 `MthCalDt`. |
 | `DlyPrc`, `DlyPrcFlg` | `prc` | 日价格及其类型标记. 日价格可能取收盘成交价, 也可能取买卖报价均值. |
-| `DlyRet` | `ret` | 日总收益率, 包含适用的分配. 月频用 `MthRet`, 按 `CIZ` 口径由日收益复合. |
+| `DlyRet` | `ret` | 日总收益率, 包含适用的分配. 月频用 `MthRet`, 按 CIZ 口径由日收益复合. |
 | `DlyRetx` | `retx` | 日价格收益率, 剔除股息分配的影响. 月频对应 `MthRetx`. |
 | `DlyVol` | `vol` | 日成交股数. 月频对应 `MthVol`. |
 | `ShrOut` | `shrout` | 在外股数, 以千股为单位. 计算时按股数记录的有效日期匹配. |
 | `DlyCap` | — | 日末证券市值. 月频对应 `MthCap`. |
 | `ShareType`, `PrimaryExch` | `shrcd`, `exchcd` | 股份类型和主要上市交易所, 可用于定义股票池. 新版分类与旧版筛选规则需按官方映射核对. |
 
-构造预测标签时, 先确定是用总收益率还是价格收益率, 再按预测时点对齐未来收益. 若用 `DlyVol` 除以在外股数构造换手指标, 须先将 `ShrOut` 从千股换成股. 旧版 `prc` 的负值标记报价均价口径, 计算价格绝对额时取绝对值. `CIZ` 可查看 `DlyPrcFlg` 识别价格来源.[CRSP CIZ 数据库指南](https://www.crsp.org/wp-content/uploads/guides/CRSP_US_Stock_%26_Indexes_Database_Guide_Flat_File_Format_2.0.pdf) · [CRSP 新旧字段对照](https://www.crsp.org/wp-content/uploads/guides/CRSP_Cross_Reference_Guide_1.0_to_2.0.pdf)
+构造预测标签时, 先确定是用总收益率还是价格收益率, 再按预测时点对齐未来收益. 若用 `DlyVol` 除以在外股数构造换手指标, 须先将 `ShrOut` 从千股换成股. 旧版 `prc` 的负值标记报价均价口径, 计算价格绝对额时取绝对值. CIZ 可查看 `DlyPrcFlg` 识别价格来源.[CRSP CIZ 数据库指南](https://www.crsp.org/wp-content/uploads/guides/CRSP_US_Stock_%26_Indexes_Database_Guide_Flat_File_Format_2.0.pdf) · [CRSP 新旧字段对照](https://www.crsp.org/wp-content/uploads/guides/CRSP_Cross_Reference_Guide_1.0_to_2.0.pdf)
 
-#### `TAQ` 逐笔成交与报价基础字段
+#### TAQ 逐笔成交与报价基础字段
 
-`TAQ` (`Trades and Quotes`) 记录日内的成交与报价更新. 下表以 `NYSE Daily TAQ` 官方规范为准, `field` 是讲义使用的小写字段名, 具体提取接口的列名可能不同.
+TAQ (Trades and Quotes) 记录日内的成交与报价更新. 下表以 NYSE Daily TAQ 官方规范为准, `field` 是讲义使用的小写字段名, 具体提取接口的列名可能不同.
 
 | `field` | 官方字段 | 含义 |
 | :--- | :--- | :--- |
-| `symbol` | `Symbol` | 证券代码, 可能含后缀. 与 `CRSP` 连接时, 用日期有效的证券映射匹配 `PERMNO`. |
-| `sip_time` | `Time` | 「证券信息处理器」 (`SIP`) 发布消息的时间. 用于按当时可见信息排序. |
-| `participant_time` | `Participant Timestamp` | 市场参与方提供的时间戳. 与 `SIP` 发布时间表示不同环节. |
+| `symbol` | `Symbol` | 证券代码, 可能含后缀. 与 CRSP 连接时, 用日期有效的证券映射匹配 `PERMNO`. |
+| `sip_time` | `Time` | 「证券信息处理器」 (SIP) 发布消息的时间. 用于按当时可见信息排序. |
+| `participant_time` | `Participant Timestamp` | 市场参与方提供的时间戳. 与 SIP 发布时间表示不同环节. |
 | `exchange` | `Exchange` | 成交场所或发布报价的市场参与方代码. |
 | `seq` | `Sequence Number` | 消息序号. 用于同一数据流内区分同时间戳的记录. |
 | `trade_price`, `trade_size` | `Trade Price`, `Trade Volume` | 实际成交的每股价格和成交股数. |
@@ -1493,26 +1493,26 @@ $$
 | `bid`, `ask` | `Bid Price`, `Offer Price` | 单个市场的买入报价和卖出报价. |
 | `bid_size`, `ask_size` | `Bid Size`, `Offer Size` | 对应报价的挂单量. 按数据版本核对数量单位. |
 | `quote_cond` | `Quote Condition` | 报价状态, 可用于判断该报价是否符合最优报价计算条件. |
-| `best_bid`, `best_ask` | `Best Bid Price`, `Best Offer Price` | `NBBO` 文件中的全国最优买入价和卖出价. |
+| `best_bid`, `best_ask` | `Best Bid Price`, `Best Offer Price` | NBBO 文件中的全国最优买入价和卖出价. |
 | `best_bid_size`, `best_ask_size` | `Best Bid Size`, `Best Offer Size` | 全国最优两侧报价各自对应的挂单量. |
 
 用有效的最优买卖报价可构造中间价 `mid` $`=\frac{\mathrm{best\_bid}+\mathrm{best\_ask}}{2}`$ 和买卖价差 `spread` $`=\mathrm{best\_ask}-\mathrm{best\_bid}`$. 把成交与报价配对时, 应使用成交前已发布的有效报价, 并按研究口径处理成交更正和报价状态.[NYSE Daily TAQ Client Specification, 成交, 报价与 NBBO 文件](https://beta.nyse.com/publicdocs/nyse/data/Daily_TAQ_Client_Spec_v3.3b.pdf)
 
 #### 有金融含义的特征
 
-原始字段记录价格, 收益和成交. 特征是由这些字段构造的模型输入. 以下用 `CRSP` 构造日频特征, 用 `TAQ` 构造日内特征. 记 $`R_s`$ 为第 $s$ 日的总收益率, $`P_s`$ 为日价格, $`Q_s`$ 为成交股数, $`S_s`$ 为在外股数 (已换成股). 记 $`W_t`$ 为截至预测时点 $t$ 已可获得的回看窗口.
+原始字段记录价格, 收益和成交. 特征是由这些字段构造的模型输入. 以下用 CRSP 构造日频特征, 用 TAQ 构造日内特征. 记 $`R_s`$ 为第 $s$ 日的总收益率, $`P_s`$ 为日价格, $`Q_s`$ 为成交股数, $`S_s`$ 为在外股数 (已换成股). 记 $`W_t`$ 为截至预测时点 $t$ 已可获得的回看窗口.
 
 | `field` | 数据 | 计算方式 | 金融含义 |
 | :--- | :--- | :--- | :--- |
-| `mom_12_1` | `CRSP` 月频 | $`\prod_{k=2}^{12}(1+R_{t+1-k})-1`$, 其中 $t$ 是最近一个已完成月, $R$ 为月度总收益率 | 跳过最近一个月的中期历史表现, 用于研究动量. |
-| `rev_5d` | `CRSP` 日频 | 最近 5 个已完成交易日的累计总收益取负 | 高分对应近期下跌, 用于检验短期反转. |
-| `vol_20d` | `CRSP` 日频 | 最近 20 个已完成交易日收益率的样本标准差 | 近期价格波动程度. |
-| `log_mktcap` | `CRSP` 日频 | 对同一货币单位的正市值 `DlyCap` 取自然对数 | 证券规模, 常用作规模特征或控制变量. |
-| `turnover` | `CRSP` 日频 | $`\frac{Q_s}{S_s}`$ | 当日成交量占在外股数的比例, 衡量交易活跃度. |
-| `amihud_20d` | `CRSP` 日频 | 在最近 20 日内, 对有效且成交额为正的日期取 $`\frac{\lvert R_s\rvert}{P_sQ_s}`$ 的平均 | 每单位近似成交额对应的绝对收益率. 数值高通常表示流动性较低. |
-| `rel_spread` | `TAQ` 报价 | $\frac{a-b}{\frac{a+b}{2}}$, 其中 $b,a$ 为有效的全国最优买价和卖价 | 以中间价为基准的报价价差, 可反映交易成本. |
-| `quote_imbalance` | `TAQ` 报价 | $`\frac{Q_{\mathrm{bid}}-Q_{\mathrm{ask}}}{Q_{\mathrm{bid}}+Q_{\mathrm{ask}}}`$, 使用同一数量单位且分母为正 | 最优买卖价位的挂单量不平衡. 正值表示买侧显示的数量较多. |
-| `vwap` | `TAQ` 成交 | $`\frac{\sum_{j\in W_t}p_j q_j}{\sum_{j\in W_t}q_j}`$, 其中 $`p_j,q_j`$ 是有效成交的价格和股数 | 窗口内的成交量加权平均价, 常用作成交价格参照. |
+| `mom_12_1` | CRSP 月频 | $`\prod_{k=2}^{12}(1+R_{t+1-k})-1`$, 其中 $t$ 是最近一个已完成月, $R$ 为月度总收益率 | 跳过最近一个月的中期历史表现, 用于研究动量. |
+| `rev_5d` | CRSP 日频 | 最近 5 个已完成交易日的累计总收益取负 | 高分对应近期下跌, 用于检验短期反转. |
+| `vol_20d` | CRSP 日频 | 最近 20 个已完成交易日收益率的样本标准差 | 近期价格波动程度. |
+| `log_mktcap` | CRSP 日频 | 对同一货币单位的正市值 `DlyCap` 取自然对数 | 证券规模, 常用作规模特征或控制变量. |
+| `turnover` | CRSP 日频 | $`\frac{Q_s}{S_s}`$ | 当日成交量占在外股数的比例, 衡量交易活跃度. |
+| `amihud_20d` | CRSP 日频 | 在最近 20 日内, 对有效且成交额为正的日期取 $`\frac{\lvert R_s\rvert}{P_sQ_s}`$ 的平均 | 每单位近似成交额对应的绝对收益率. 数值高通常表示流动性较低. |
+| `rel_spread` | TAQ 报价 | $\frac{a-b}{\frac{a+b}{2}}$, 其中 $b,a$ 为有效的全国最优买价和卖价 | 以中间价为基准的报价价差, 可反映交易成本. |
+| `quote_imbalance` | TAQ 报价 | $`\frac{Q_{\mathrm{bid}}-Q_{\mathrm{ask}}}{Q_{\mathrm{bid}}+Q_{\mathrm{ask}}}`$, 使用同一数量单位且分母为正 | 最优买卖价位的挂单量不平衡. 正值表示买侧显示的数量较多. |
+| `vwap` | TAQ 成交 | $`\frac{\sum_{j\in W_t}p_j q_j}{\sum_{j\in W_t}q_j}`$, 其中 $`p_j,q_j`$ 是有效成交的价格和股数 | 窗口内的成交量加权平均价, 常用作成交价格参照. |
 
 例如, 用收盘价和全天成交量构造的特征, 应从这些字段实际可用后开始预测. 盘中预测则只使用预测时点前已发布的报价和成交. 预先确定回看窗口, 缺失值规则与未来收益标签, 再用样本外 `ic` 或 `rank_ic` 检验特征的预测力.[Amihud 的流动性指标](https://www.cis.upenn.edu/~mkearns/finread/amihud.pdf)
 
@@ -1542,11 +1542,11 @@ $$
 | `var_filter` | 方差与覆盖率过滤 | 去掉近似常数的列, 有效观测过少的列, 以及完全重复的列. 时点横截面越小, 越需要同时检查每个日期的覆盖率. |
 | `rank_ic_filter` | 单列预测力过滤 | 在训练窗口内部按日期计算各列对未来收益的 `rank_ic`, 按预设规则比较平均值, 方向和跨期稳定性. |
 | `corr_filter` | 冗余过滤 | 对高度相关的一组表示, 按覆盖率或训练期验证表现保留代表列. 可用来处理同一特征的不同变换或高度重叠的回看窗口. |
-| `lasso` | 稀疏模型筛选 | 先按训练数据统一量纲, 再用 `L1` 惩罚拟合模型. 以非零系数对应的列作为候选, 正则化强度用时间顺序验证选择. |
+| lasso | 稀疏模型筛选 | 先按训练数据统一量纲, 再用 L1 惩罚拟合模型. 以非零系数对应的列作为候选, 正则化强度用时间顺序验证选择. |
 | `forward_selection` | 前向筛选 | 从空特征集或固定基准模型出发, 每轮加入使验证指标改善最多的一列. 达到停止门槛或特征数上限时结束. |
 | `stability_selection` | 稳定性筛选 | 在多个子样本上重复筛选, 统计各列被选中的频率, 再保留超过预定频率门槛的列. 对时间相关数据, 可按日期分块检查稳定性.[Meinshausen 与 Bühlmann, Stability Selection](https://arxiv.org/abs/0809.2932) |
 
-时间序列或股票面板中, 每次滚动评估都应在当时的训练窗口内重新拟合表示和筛选规则. 阈值与超参数用内部的时间顺序验证确定, 最终测试窗口用于评估筛选后的模型. 筛选保留原来的列及其含义. 若需要用少数新坐标概括许多列, 可另用 `pca` 等降维方法.
+时间序列或股票面板中, 每次滚动评估都应在当时的训练窗口内重新拟合表示和筛选规则. 阈值与超参数用内部的时间顺序验证确定, 最终测试窗口用于评估筛选后的模型. 筛选保留原来的列及其含义. 若需要用少数新坐标概括许多列, 可另用 pca 等降维方法.
 
 
 #### 预测信号与阈值
@@ -1565,7 +1565,7 @@ $$
 \mathop{\mathrm{rank}}_i(y_{t+h,i})\bigr).
 $$
 
-先确定预测期限, 样本外评估窗口, 汇总方式和阈值 $\tau$, 再评估. 例如, 若规则要求样本外各日期的平均 `IC` 至少为 $0.5$, 则 $\overline{\mathop{\mathrm{ic}}}\ge0.5$ 时通过. $0.5$ 是示例门槛, 通过门槛描述的是预测表现.[Alphalens 的 rank IC 定义](https://quantopian.github.io/alphalens/alphalens.html)
+先确定预测期限, 样本外评估窗口, 汇总方式和阈值 $\tau$, 再评估. 例如, 若规则要求样本外各日期的平均 IC 至少为 $0.5$, 则 $\overline{\mathop{\mathrm{ic}}}\ge0.5$ 时通过. $0.5$ 是示例门槛, 通过门槛描述的是预测表现.[Alphalens 的 rank IC 定义](https://quantopian.github.io/alphalens/alphalens.html)
 
 若预先规定样本外各日期的平均 `rank_ic` 至少为 $0.05$, 达到门槛的预测规则即可称为 「信号」. 这个门槛衡量预测分数与实际收益的排序一致性.
 
@@ -1580,15 +1580,15 @@ $$
 
 | 关键字 | 含义 |
 | --- | --- |
-| `port` | `portfolio`, 组合收益率 $`R_{\mathrm{port},t}`$. |
-| `mkt` | `market`, 市场收益率 $`R_{\mathrm{mkt},t}`$. |
-| `rf` | `risk-free`, 无风险收益率 $`R_{\mathrm{rf},t}`$. |
-| `gross` | `gross return`, 扣除交易成本前的组合收益率 $`R_{\mathrm{gross},t}`$. |
-| `net` | `net return`, 扣除交易成本后的组合收益率 $`R_{\mathrm{net},t}`$. |
+| `port` | portfolio, 组合收益率 $`R_{\mathrm{port},t}`$. |
+| `mkt` | market, 市场收益率 $`R_{\mathrm{mkt},t}`$. |
+| `rf` | risk-free, 无风险收益率 $`R_{\mathrm{rf},t}`$. |
+| `gross` | gross return, 扣除交易成本前的组合收益率 $`R_{\mathrm{gross},t}`$. |
+| `net` | net return, 扣除交易成本后的组合收益率 $`R_{\mathrm{net},t}`$. |
 | `alpha`($\alpha$) | 「市场调整后的平均超额收益」, 即扣除市场暴露对应的收益后, 组合超额收益的期望. 在单因子市场回归中是截距. |
 | `beta`($`\beta_{\mathrm{mkt}}`$) | 「市场暴露」, 即单因子市场回归的斜率. 市场超额收益每增加 1 个百分点, 模型给出的组合超额收益变化 $`\beta_{\mathrm{mkt}}`$ 个百分点. |
 
-这里 $t$ 是时间索引. $`R_{\mathrm{port},t}-R_{\mathrm{rf},t}`$ 是相对无风险收益的超额收益. 扣除市场暴露后的 「詹森阿尔法」 (`Jensen's alpha`) 可用单因子回归定义.
+这里 $t$ 是时间索引. $`R_{\mathrm{port},t}-R_{\mathrm{rf},t}`$ 是相对无风险收益的超额收益. 扣除市场暴露后的 「詹森阿尔法」 (Jensen's alpha) 可用单因子回归定义.
 
 $$
 R_{\mathrm{port},t}-R_{\mathrm{rf},t}=\alpha+\beta_{\mathrm{mkt}}(R_{\mathrm{mkt},t}-R_{\mathrm{rf},t})+\varepsilon_t.
@@ -1613,9 +1613,9 @@ $$
 
 | 关键字 | 含义 |
 | --- | --- |
-| 「夏普比率」 (`Sharpe ratio`) | 每单位超额收益波动对应的平均超额收益. |
-| `port` | `portfolio`, 组合收益率 $`R_{\mathrm{port}}`$. |
-| `rf` | `risk-free`, 同期无风险收益率 $`R_{\mathrm{rf}}`$. |
+| 「夏普比率」 (Sharpe ratio) | 每单位超额收益波动对应的平均超额收益. |
+| `port` | portfolio, 组合收益率 $`R_{\mathrm{port}}`$. |
+| `rf` | risk-free, 同期无风险收益率 $`R_{\mathrm{rf}}`$. |
 | `exc` | `excess`, 超额收益率 $`R_{\mathrm{exc}}=R_{\mathrm{port}}-R_{\mathrm{rf}}`$. |
 
 当 $`\mathop{\mathrm{std}}(R_{\mathrm{exc}})>0`$ 时, 夏普比率定义如下.
@@ -1645,7 +1645,7 @@ $$
 
 ## 1.9 优化
 
-### 向量范数, 矩阵范数与 `Schatten` 范数
+### 向量范数, 矩阵范数与 Schatten 范数
 
 对向量 $x\in\mathbb R^d$, $p$-范数对坐标的绝对值计算:
 
@@ -1655,16 +1655,16 @@ $$
 \lVert x\rVert_\infty=\max_j\lvert x_j\rvert.
 $$
 
-对矩阵 $A\in\mathbb R^{m\times n}$, 记其奇异值向量为 $`\sigma(A)=(\sigma_1,\ldots,\sigma_{\min(m,n)})`$, 按降序排列.**`Schatten` $p$-范数**是奇异值向量的 $p$-范数:
+对矩阵 $A\in\mathbb R^{m\times n}$, 记其奇异值向量为 $`\sigma(A)=(\sigma_1,\ldots,\sigma_{\min(m,n)})`$, 按降序排列.**Schatten $p$-范数**是奇异值向量的 $p$-范数:
 
 $$
 \lVert A\rVert_{S_p}=\lVert\sigma(A)\rVert_p,\qquad 1\le p\le\infty.
 $$
 
-| $p$ | 向量 $p$-范数 | 矩阵 `Schatten` $p$-范数 |
+| $p$ | 向量 $p$-范数 | 矩阵 Schatten $p$-范数 |
 | :--- | :--- | :--- |
 | $1$ | $`\sum_j\lvert x_j\rvert`$ | 核范数 $`\lVert A\rVert_{S_1}=\sum_i\sigma_i`$ |
-| $2$ | 欧氏范数 $`\sqrt{\sum_j x_j^2}`$ | `Frobenius` 范数 $`\lVert A\rVert_{S_2}=\lVert A\rVert_{\mathrm{frob}}=\sqrt{\sum_i\sigma_i^2}`$ |
+| $2$ | 欧氏范数 $`\sqrt{\sum_j x_j^2}`$ | Frobenius 范数 $`\lVert A\rVert_{S_2}=\lVert A\rVert_{\mathrm{frob}}=\sqrt{\sum_i\sigma_i^2}`$ |
 | $\infty$ | $`\max_j\lvert x_j\rvert`$ | 谱范数 $`\lVert A\rVert_{S_\infty}=\sigma_1`$ |
 
 #### 矩阵范数与诱导范数
@@ -1691,7 +1691,7 @@ $$
 | $`\lVert A\rVert_{2\to 2}`$ | 最大奇异值 $`\sigma_1`$, 即谱范数 |
 | $`\lVert A\rVert_{\infty\to\infty}`$ | 最大绝对行和 $`\max_i\sum_j\lvert a_{ij}\rvert`$ |
 
-诱导范数满足次乘性, 即对可相乘的矩阵有 $`\lVert AB\rVert_{p\to p}\le\lVert A\rVert_{p\to p}\lVert B\rVert_{p\to p}`$. 逐元素 $2$-范数就是 `Frobenius` 范数.
+诱导范数满足次乘性, 即对可相乘的矩阵有 $`\lVert AB\rVert_{p\to p}\le\lVert A\rVert_{p\to p}\lVert B\rVert_{p\to p}`$. 逐元素 $2$-范数就是 Frobenius 范数.
 
 例如, 取
 
@@ -1702,17 +1702,17 @@ A=\begin{bmatrix}
 \end{bmatrix}
 $$
 
-该矩阵的奇异值为 $4,3$, 因此核范数为 $7$, `Frobenius` 范数为 $5$, 谱范数为 $4$. 在正则化中, 逐元素 $1$-范数可鼓励矩阵元素稀疏, 核范数可鼓励矩阵低秩.
+该矩阵的奇异值为 $4,3$, 因此核范数为 $7$, Frobenius 范数为 $5$, 谱范数为 $4$. 在正则化中, 逐元素 $1$-范数可鼓励矩阵元素稀疏, 核范数可鼓励矩阵低秩.
 
 ### 矩阵微分: 切空间, 余切空间与梯度
 
-把矩阵空间 $\mathcal M=\mathbb R^{m\times n}$ 看成欧氏流形. 取 $X\in\mathcal M$ 为微分的 「基点」 (`anchor point`), 切向量 $`H\in T_X\mathcal M`$ 是与 $X$ 同形状的扰动. 对可微的标量损失 $L:\mathcal M\to\mathbb R$, 微分 $`\mathrm dL_X`$ 是作用于切向量的线性泛函, 属于余切空间:
+把矩阵空间 $\mathcal M=\mathbb R^{m\times n}$ 看成欧氏流形. 取 $X\in\mathcal M$ 为微分的 「基点」 (anchor point), 切向量 $`H\in T_X\mathcal M`$ 是与 $X$ 同形状的扰动. 对可微的标量损失 $L:\mathcal M\to\mathbb R$, 微分 $`\mathrm dL_X`$ 是作用于切向量的线性泛函, 属于余切空间:
 
 $$
 \mathrm dL_X[H]=\left.\frac{\mathrm d}{\mathrm dt}L(X+tH)\right|_{t=0}.
 $$
 
-本手册用偏导数记号表示梯度. 对向量参数, $\frac{\partial J}{\partial\beta}$ 是由各坐标偏导数组成的列向量. 给定 `Frobenius` 内积 $`\langle U,V\rangle_{\mathrm{frob}}=\mathop{\mathrm{tr}}(U^\top V)`$, 矩阵梯度 $\frac{\partial L}{\partial X}$ 由下式唯一确定:
+本手册用偏导数记号表示梯度. 对向量参数, $\frac{\partial J}{\partial\beta}$ 是由各坐标偏导数组成的列向量. 给定 Frobenius 内积 $`\langle U,V\rangle_{\mathrm{frob}}=\mathop{\mathrm{tr}}(U^\top V)`$, 矩阵梯度 $\frac{\partial L}{\partial X}$ 由下式唯一确定:
 
 $$
 \mathrm dL_X[H]=\left\langle\frac{\partial L}{\partial X},H\right\rangle_{\mathrm{frob}}
@@ -1751,11 +1751,11 @@ $$
 \frac{\partial L}{\partial A}=X^\top(XA-Y).
 $$
 
-梯度再微分得到 `Hessian` 算子 $H\mapsto X^\top XH$. 令梯度为零得到正规方程 $X^\top XA=X^\top Y$. 当 $p=1$ 时, 这就回到 1.4 节的向量参数正规方程.
+梯度再微分得到 Hessian 算子 $H\mapsto X^\top XH$. 令梯度为零得到正规方程 $X^\top XA=X^\top Y$. 当 $p=1$ 时, 这就回到 1.4 节的向量参数正规方程.
 
 #### 伴随矩阵与行列式微分
 
-方阵 $X$ 的 「伴随矩阵」 (`adjugate matrix`) 是代数余子式矩阵的转置 $\mathop{\mathrm{adj}}(X)=C^\top$, 其中 $`C_{ij}=(-1)^{i+j}\det X_{\widehat i,\widehat j}`$, $`X_{\widehat i,\widehat j}`$ 表示删去第 $i$ 行和第 $j$ 列所得的子矩阵.
+方阵 $X$ 的 「伴随矩阵」 (adjugate matrix) 是代数余子式矩阵的转置 $\mathop{\mathrm{adj}}(X)=C^\top$, 其中 $`C_{ij}=(-1)^{i+j}\det X_{\widehat i,\widehat j}`$, $`X_{\widehat i,\widehat j}`$ 表示删去第 $i$ 行和第 $j$ 列所得的子矩阵.
 
 $$
 \begin{aligned}
@@ -1800,19 +1800,19 @@ $$
 | :--- | :--- | :--- |
 | `sgd` | 随机梯度下降 | 用随机抽取的小批量估计全量梯度, 降低每步计算成本. |
 | `momentum_gd` | 动量法 | 累积近期梯度来确定更新方向, 减轻某些方向上的来回震荡. |
-| `adam` | `Adam` | 用梯度的一阶矩和二阶原点矩的移动平均, 调整更新方向和各坐标的步幅. |
-| `precond_gd` | 预条件梯度法 | 用正定矩阵 $`B_k`$ 调整方向, 写成 $`\beta_{k+1}=\beta_k-\eta_k B_k\frac{\partial J}{\partial\beta}(\beta_k)`$. 牛顿法在 `Hessian` 正定时可取 $`B_k=[\frac{\partial^2 J}{\partial\beta\,\partial\beta^\top}(\beta_k)]^{-1}`$. |
+| `adam` | Adam | 用梯度的一阶矩和二阶原点矩的移动平均, 调整更新方向和各坐标的步幅. |
+| `precond_gd` | 预条件梯度法 | 用正定矩阵 $`B_k`$ 调整方向, 写成 $`\beta_{k+1}=\beta_k-\eta_k B_k\frac{\partial J}{\partial\beta}(\beta_k)`$. 牛顿法在 Hessian 正定时可取 $`B_k=[\frac{\partial^2 J}{\partial\beta\,\partial\beta^\top}(\beta_k)]^{-1}`$. |
 
 #### `adam` 与 `adamw`
 
-`adam` 得名于 `adaptive moment estimation`( 「自适应矩估计」). 它逐坐标估计梯度的一阶矩和二阶原点矩, 并据此调整每个参数坐标的有效步长.[Kingma 与 Ba 的 Adam 原论文](https://arxiv.org/abs/1412.6980)
+`adam` 得名于 adaptive moment estimation(「自适应矩估计」). 它逐坐标估计梯度的一阶矩和二阶原点矩, 并据此调整每个参数坐标的有效步长.[Kingma 与 Ba 的 Adam 原论文](https://arxiv.org/abs/1412.6980)
 
 | 关键字 | 含义 |
 | --- | --- |
-| `first moment`( 「一阶矩」) | 用梯度的指数移动平均估计, 提供更新方向. |
-| `second raw moment`( 「二阶原点矩」) | 用梯度逐坐标平方的指数移动平均估计. 校正后取平方根, 用于缩放各坐标的更新. |
+| first moment(「一阶矩」) | 用梯度的指数移动平均估计, 提供更新方向. |
+| second raw moment(「二阶原点矩」) | 用梯度逐坐标平方的指数移动平均估计. 校正后取平方根, 用于缩放各坐标的更新. |
 
-`adamw` = `adam` with `decoupled weight decay`( 「解耦权重衰减」). `w` 指 `weight decay`. 「解耦」 指权重衰减直接作用于参数, 两个矩的估计只使用损失的梯度.
+`adamw` = `adam` with decoupled weight decay(「解耦权重衰减」). `w` 指 weight decay. 「解耦」 指权重衰减直接作用于参数, 两个矩的估计只使用损失的梯度.
 
 设 $`g_k`$ 为第 $k$ 步 ($k\ge1$) 在当前参数 $`\beta_k`$ 处计算的全量或小批量梯度. 令 $`m_0=v_0=0`$, 取 $`0\le\rho_1,\rho_2<1`$. 两种方法都计算梯度的一阶与二阶原点矩的指数移动平均, 并校正零初始化带来的偏差:
 
@@ -1847,9 +1847,9 @@ $$
 J(u)\ge J(\beta)+g^\top(u-\beta),
 $$
 
-则 $g$ 是 $J$ 在 $\beta$ 处的 「次梯度」 (`subgradient`), 所有次梯度组成集合 $\partial J(\beta)$. 例如, $\lvert t\rvert$ 在 $t=0$ 处的次梯度集合为 $[-1,1]$. 凸优化中, $0\in\partial J(\beta)$ 当且仅当 $\beta$ 是全局最优解.
+则 $g$ 是 $J$ 在 $\beta$ 处的 「次梯度」 (subgradient), 所有次梯度组成集合 $\partial J(\beta)$. 例如, $\lvert t\rvert$ 在 $t=0$ 处的次梯度集合为 $[-1,1]$. 凸优化中, $0\in\partial J(\beta)$ 当且仅当 $\beta$ 是全局最优解.
 
-「次梯度法」 (`subgradient`) 取 $`g_k\in\partial J(\beta_k)`$, 再令 $`\beta_{k+1}=\beta_k-\eta_k g_k`$. 目标值可能在某一步上升, 实践中常配合递减步长.
+「次梯度法」 (subgradient) 取 $`g_k\in\partial J(\beta_k)`$, 再令 $`\beta_{k+1}=\beta_k-\eta_k g_k`$. 目标值可能在某一步上升, 实践中常配合递减步长.
 
 ### 凸几何
 
@@ -1863,7 +1863,7 @@ $$
 
 例如, 二维的 $`\lVert\beta\rVert_1\le1`$ 是菱形, 等于四个顶点 $(\pm1,0)$, $(0,\pm1)$ 的凸包. $`\lVert\beta\rVert_2\le1`$ 则是圆盘. 菱形的顶点落在坐标轴上, 这给出了稀疏回归的几何直觉: 若损失的最低可达等值线在顶点接触菱形, 对应解就有一个零系数.
 
-函数 $J$ 的 「上图」 (`epigraph`) 是 $\mathop{\mathrm{epi}}(J)=\lbrace(\beta,s):s\ge J(\beta)\rbrace$. $J$ 是凸函数当且仅当它的上图是凸集. 若 $g\in\partial J(\beta)$, 超平面
+函数 $J$ 的 「上图」 (epigraph) 是 $\mathop{\mathrm{epi}}(J)=\lbrace(\beta,s):s\ge J(\beta)\rbrace$. $J$ 是凸函数当且仅当它的上图是凸集. 若 $g\in\partial J(\beta)$, 超平面
 
 $$
 s=J(\beta)+g^\top(u-\beta)
@@ -1873,7 +1873,7 @@ $$
 
 ### 凸松弛
 
-「凸松弛」 (`convex relaxation`) 把难解的非凸优化问题换成凸问题. 若目标 $J$ 在松弛后的可行集上是凸函数, 原可行集 $\mathcal C$ 可以用一个包含它的凸集 $`\mathcal C_{\mathrm{rel}}`$(`rel` = relaxation) 代替. 对最小化问题,
+「凸松弛」 (convex relaxation) 把难解的非凸优化问题换成凸问题. 若目标 $J$ 在松弛后的可行集上是凸函数, 原可行集 $\mathcal C$ 可以用一个包含它的凸集 $`\mathcal C_{\mathrm{rel}}`$(`rel` = relaxation) 代替. 对最小化问题,
 
 $$
 \inf_{\beta\in\mathcal C_{\mathrm{rel}}}J(\beta)
@@ -1890,20 +1890,20 @@ $$
 \lbrace\beta\in[-1,1]^d:\lVert\beta\rVert_1\le k\rbrace.
 $$
 
-右侧是凸集, 可以用它替代原来的稀疏约束. `lasso` 使用同样的 `L1` 范数, 以惩罚形式最小化 $`L(\beta)+\lambda\lVert\beta\rVert_1`$. 松弛解的非零系数个数仍可能超过 $k$.
+右侧是凸集, 可以用它替代原来的稀疏约束. lasso 使用同样的 L1 范数, 以惩罚形式最小化 $`L(\beta)+\lambda\lVert\beta\rVert_1`$. 松弛解的非零系数个数仍可能超过 $k$.
 
-#### `soft` 与 `relaxation`
+#### `soft` 与 relaxation
 
 | 关键字 | 改哪里 | 例子 |
 | --- | --- | --- |
-| `soft`( 「软化」) | 把硬操作换成连续或光滑的近似. | `softmax` 把分数转换为概率权重. 最大分数唯一时, 温度趋于零, 权重趋于最大分数对应的独热向量. |
-| `relaxation`( 「松弛」) | 修改优化问题, 使其更容易求解. 例如, 扩大可行域. | 把 $`z_i\in\lbrace0,1\rbrace`$ 放宽为 $`z_i\in[0,1]`$. 保持目标不变时, 松弛问题的最优值是原最小化问题最优值的下界. |
+| `soft`(「软化」) | 把硬操作换成连续或光滑的近似. | softmax 把分数转换为概率权重. 最大分数唯一时, 温度趋于零, 权重趋于最大分数对应的独热向量. |
+| relaxation(「松弛」) | 修改优化问题, 使其更容易求解. 例如, 扩大可行域. | 把 $`z_i\in\lbrace0,1\rbrace`$ 放宽为 $`z_i\in[0,1]`$. 保持目标不变时, 松弛问题的最优值是原最小化问题最优值的下界. |
 
-同一个问题可以用到两者. 把独热向量的可行集扩大到整个概率单纯形, 是对可行域做 「松弛」. 用 `softmax` 从分数生成单纯形上的概率权重, 是对硬选择做 「软化」.
+同一个问题可以用到两者. 把独热向量的可行集扩大到整个概率单纯形, 是对可行域做 「松弛」. 用 softmax 从分数生成单纯形上的概率权重, 是对硬选择做 「软化」.
 
 ### 软性
 
-设 $`x=(x_1,\ldots,x_d)`$, 温度 $\tau>0$. 「软最大值」 (`soft_max`) 是一个标量, 用对数和指数 (`log-sum-exp`) 平滑近似最大值:
+设 $`x=(x_1,\ldots,x_d)`$, 温度 $\tau>0$. 「软最大值」 (`soft_max`) 是一个标量, 用对数和指数 (log-sum-exp) 平滑近似最大值:
 
 $$
 s_\tau(x)=\tau\log\sum_{i=1}^d\exp\left(\frac{x_i}{\tau}\right),
@@ -1913,7 +1913,7 @@ $$
 
 软最小值 (`soft_min`) 可写为 $`-s_\tau(-x)`$. 当 $\tau\downarrow0$ 时, 两者分别趋于最大值和最小值.
 
-`softmax` 输出的是一组权重. 这些权重是软最大值的各坐标偏导数, 均为正且加总为 $1$:
+softmax 输出的是一组权重. 这些权重是软最大值的各坐标偏导数, 均为正且加总为 $1$:
 
 $$
 \bigl[\mathop{\mathrm{softmax}}_\tau(x)\bigr]_i
@@ -1925,7 +1925,7 @@ $$
 
 #### 软索引与加权选择
 
-设 $`x_i`$ 是第 $i$ 个候选项的分数, $`w_i=[\mathop{\mathrm{softmax}}_\tau(x)]_i`$. 硬选择返回最大分数所在的索引 $`i^{\ast}\in\arg\max_i x_i`$. 若索引 $1,\ldots,d$ 具有数值含义, 可用 「软索引」 (`softargmax`) 返回加权平均:
+设 $`x_i`$ 是第 $i$ 个候选项的分数, $`w_i=[\mathop{\mathrm{softmax}}_\tau(x)]_i`$. 硬选择返回最大分数所在的索引 $`i^{\ast}\in\arg\max_i x_i`$. 若索引 $1,\ldots,d$ 具有数值含义, 可用 「软索引」 (softargmax) 返回加权平均:
 
 $$
 \mathop{\mathrm{softargmax}}_\tau(x)=\sum_{i=1}^d i\,w_i.
@@ -1978,11 +1978,11 @@ $$
 
 | 目标的结构 | `field` | 可用方法 |
 | :--- | :--- | :--- |
-| 普通最小二乘或 `ridge` | `qr`, `svd` | `qr` 是 「QR 分解」. 对满列秩的 $X=QR$, 用回代求解 $R\hat\beta=Q^\top y$. `svd` 是 「奇异值分解」, 也适用于秩亏. `ridge` 可把平方惩罚写入增广最小二乘系统, 再用同类分解求解. |
-| 光滑目标, 例如 `huber` 回归 | `gd`, `lbfgs` | 可用梯度下降. 能负担全量梯度, 又希望利用曲率信息时, 可用 `L-BFGS`. |
+| 普通最小二乘或 ridge | `qr`, `svd` | `qr` 是 「QR 分解」. 对满列秩的 $X=QR$, 用回代求解 $R\hat\beta=Q^\top y$. `svd` 是 「奇异值分解」, 也适用于秩亏. ridge 可把平方惩罚写入增广最小二乘系统, 再用同类分解求解. |
+| 光滑目标, 例如 huber 回归 | `gd`, `lbfgs` | 可用梯度下降. 能负担全量梯度, 又希望利用曲率信息时, 可用 L-BFGS. |
 | 样本量大, 每次计算全量梯度代价高 | `sgd`, `momentum_gd`, `adam`, `adamw` | 用小批量 `sgd`, 动量法, `adam` 或 `adamw`. |
-| 光滑损失加非光滑惩罚, 例如 `lasso` | `prox_gd`, `coordinate_descent` | 用近端梯度法或坐标下降. |
-| 一般非光滑凸目标, 有易计算的次梯度 | `subgradient` | 可用次梯度法. |
+| 光滑损失加非光滑惩罚, 例如 lasso | `prox_gd`, `coordinate_descent` | 用近端梯度法或坐标下降. |
+| 一般非光滑凸目标, 有易计算的次梯度 | subgradient | 可用次梯度法. |
 
 对于 1.4 节定义的正则化目标 $J$, 若数据损失 $L$ 可微, 近端梯度法先计算 $`v_k=\beta_k-\eta_k\frac{\partial L}{\partial\beta}(\beta_k)`$, 再解
 

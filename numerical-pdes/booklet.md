@@ -1,10 +1,10 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.2\
-**Last Updated:** 2026-11-28 22:10:15
+**Version:** 1.0.3\
+**Last Updated:** 2026-11-28 22:17:07
 
 # Numerical PDEs
 
-状态为 「提纲」.
+状态为「提纲」.
 
 本册通过典型偏微分方程的离散化与数值实验, 研究格式的一致性, 稳定性和收敛性.
 

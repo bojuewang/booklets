@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.2\
-**Last Updated:** 2026-11-28 22:10:15
+**Version:** 1.0.3\
+**Last Updated:** 2026-11-28 22:17:07
 
 # Fake Projective Planes 记号规范
 
@@ -21,4 +21,4 @@
 
 ## 术语
 
-- 以人名命名的数学术语在正文, 标题和表格中使用标准英文全称, 并用行内代码格式标示, 例如 `Betti number`, `Picard number`, `Euler characteristic` 和 `Riemann–Roch theorem`.
+- 以人名命名的数学术语在正文, 标题和表格中使用标准英文全称, 例如 Betti number, Picard number, Euler characteristic 和 Riemann–Roch theorem.
