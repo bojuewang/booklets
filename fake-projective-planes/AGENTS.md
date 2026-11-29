@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.1\
-**Last Updated:** 2026-11-28 18:50:21
+**Version:** 1.0.2\
+**Last Updated:** 2026-11-28 22:10:15
 
 # Fake Projective Planes 记号规范
 

@@ -1,10 +1,10 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.2\
-**Last Updated:** 2026-11-28 18:52:14
+**Version:** 1.0.3\
+**Last Updated:** 2026-11-28 22:10:15
 
 # Programming
 
-状态为 "提纲".
+状态为 「提纲」.
 
 本册以 `Python` 为主线, 覆盖语言基础, 数据结构与算法, 测试和计算复现.
 

@@ -1,10 +1,10 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.1\
-**Last Updated:** 2026-11-28 18:50:21
+**Version:** 1.0.2\
+**Last Updated:** 2026-11-28 22:10:15
 
 # Computational Topology
 
-状态为 "提纲".
+状态为 「提纲」.
 
 本册从单纯复形及其链复形出发, 通过滤过和 `GUDHI` 实验学习持续同调.
 

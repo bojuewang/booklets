@@ -1,10 +1,10 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.1\
-**Last Updated:** 2026-11-28 18:50:21
+**Version:** 1.0.2\
+**Last Updated:** 2026-11-28 22:10:15
 
 # Terminal Benchmarks with Harbor
 
-状态为 "提纲".
+状态为 「提纲」.
 
 本册讨论如何用 `Harbor` 定义, 运行和验证可复现的终端基准任务.
 
