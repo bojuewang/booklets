@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.1.6\
-**Last Updated:** 2026-11-28 22:17:07
+**Version:** 1.1.9\
+**Last Updated:** 2026-11-29 12:32:59
 
 # Booklet 编辑规范
 
@@ -10,6 +10,13 @@
 
 - 本文件适用于整个仓库. 进入有独立指令的主题目录前, 先查阅该目录的 `AGENTS.md`.
 - 编辑前查阅根目录 [README.md](README.md), 确认相关手册的正文入口和内容状态. [文档架构协议](https://github.com/bojuewang/engineering-dictionary/blob/main/protocols/documentation-architecture.md)
+
+### 工程词典
+
+- 本仓库采用「工程词典」的文档架构, 文件与目录命名, 文档页首与修订版本, 中文写作与术语格式, 以及 GitHub Markdown 与数学公式规范. 开始相关工作时先查阅「外部项目使用」, 再按任务读取对应协议. [外部项目使用](https://github.com/bojuewang/engineering-dictionary/blob/main/README__agents.md#外部项目使用)
+- 优先读取本地副本 `$env:USERPROFILE\engineering-dictionary`, 不可用时读取 GitHub 上的对应文档. 同一任务使用同一修订版的规则. 本文件及主题目录的 `AGENTS.md` 记录 `booklets` 的目录约定和适用例外.
+- 收到「根据工程字典更新」时, 以 `booklets` 为目标仓库, 按外部项目指南确认交付与验收, 更新获授权的目标文档, 并报告规则来源与检查结果. 如任务明确要求维护工程词典本身, 从词典仓库的 `AGENTS.md` 进入其维护流程. [工作命令](https://github.com/bojuewang/engineering-dictionary/blob/main/README.md#工作命令) · [词典维护入口](https://github.com/bojuewang/engineering-dictionary/blob/main/AGENTS.md)
+- 修改中文正文, Markdown 或公式时, 查阅规范中的对应章节. [中文写作与术语格式](https://github.com/bojuewang/engineering-dictionary/blob/main/SPECIFICATION.md#中文写作与术语格式) · [GitHub Markdown 与数学公式](https://github.com/bojuewang/engineering-dictionary/blob/main/SPECIFICATION.md#github-markdown-与数学公式)
 
 ### 目录结构
 
@@ -90,16 +97,18 @@
 
 ### 微分算子与微分方程记号
 
+本节的记号示例统一使用 `$...$` 定界.
+
 - gradient $\nabla$
 - Hessian $\nabla^2$
 - Laplacian $\Delta$
-- differential $`df_p[v]`$
-- derivative $\frac{\partial F}{\partial x}$, 满足 $`\langle\frac{\partial F}{\partial x},dh\rangle = dF_x[h]`$.
+- differential $df_p[v]$
+- derivative $\frac{\partial F}{\partial x}$, 满足 $\langle\frac{\partial F}{\partial x},dh\rangle = dF_x[h]$.
 - time variable $t$
-- space variable $`x = (x_1,...,x_n)`$
-- partial derivative $`u_t`$, $`u_{xx}`$
+- space variable $x = (x_1,...,x_n)$
+- partial derivative $u_t$, $u_{xx}$
 - curvature $\kappa$
-- fundamental form $`d^n f_p[h_1,...,h_n]`$
+- fundamental form $d^n f_p[h_1,...,h_n]$
 
 ## 技术插图与图注
 

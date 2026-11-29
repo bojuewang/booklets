@@ -1,10 +1,22 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.4\
-**Last Updated:** 2026-11-28 22:17:07
+**Version:** 1.0.5\
+**Last Updated:** 2026-11-29 12:30:45
 
 # Booklets
 
 这里收录数学, 统计学习和工程计算的手册和提纲. 下方索引标注各册的内容状态, 并列出已有的阅读指南. 编辑约定见 [AGENTS.md](AGENTS.md).
+
+```mermaid
+flowchart LR
+    reader["读者"] --> readme["README.md"]
+    readme --> index["手册索引"]
+    index --> booklet["各主题的 booklet.md"]
+    agent["智能体"] --> agents["AGENTS.md"]
+    agents --> readme
+    agents --> dictionary["工程词典的外部项目指南"]
+```
+
+[仓库编辑规范](AGENTS.md) · [工程词典的外部项目指南](https://github.com/bojuewang/engineering-dictionary/blob/main/README__agents.md#外部项目使用)
 
 - [Statistical Learning](statistical-learning/booklet.md) (已有正文) | [阅读指南](statistical-learning/reading-guide.md)
 - [Algebraic Geometry](algebraic-geometry/booklet.md) (已有正文)

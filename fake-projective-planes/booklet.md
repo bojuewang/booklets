@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.4\
-**Last Updated:** 2026-11-28 22:17:07
+**Version:** 1.0.8\
+**Last Updated:** 2026-11-29 12:32:59
 
 # Fake Projective Planes
 
@@ -215,6 +215,101 @@ $$
 由 Hodge decomposition 和 Hodge symmetry, $`q(X)=h^{0,1}(X)=h^{1,0}(X)=h^0(X,\mathscr{\Omega}_X^1)`$, 且第一 Betti number 满足 $`b_1(X)=2q(X)`$. 因此 $q$ 数线性无关的全局全纯 $1$-形式, $`p_g`$ 则数全局全纯 $2$-形式. $q$ 也是 $X$ 的 Albanese variety 的维数.
 
 $q=0$ 的曲面称为 「规则曲面」 (regular surface), $q>0$ 的称为 「不规则曲面」 (irregular surface). 两类曲面都可以是光滑的. 例如, 设 $E$ 是椭圆曲线. 光滑曲面 $E\times\mathbb{P}^1$ 的全局全纯 $1$-形式都由 $E$ 上的全纯 $1$-形式沿投影拉回, 因为 $\mathbb{P}^1$ 没有非零的全局全纯 $1$-形式. 因此 $q(E\times\mathbb{P}^1)=1$.
+
+### Hodge 菱形与数值不变量
+
+对光滑复射影曲面, Hodge number $`\,h^{p,q}(X)=\dim_{\mathbb C}H^q(X,\mathscr{\Omega}^p_X)`$ 按总次数 $p+q$ 排成 Hodge diamond. 假射影平面的 Betti number 依次为 $(1,0,1,0,1)$. 每行之和等于相应的 Betti number. 由 Hodge symmetry 和射影性给出的非零超平面类, 得到
+
+$$
+\begin{array}{ccccc}
+&&h^{0,0}=1&& \\
+&h^{1,0}=0&&h^{0,1}=0& \\
+h^{2,0}=0&&h^{1,1}=1&&h^{0,2}=0 \\
+&h^{2,1}=0&&h^{1,2}=0& \\
+&&h^{2,2}=1&&
+\end{array}
+$$
+
+由图读出 $q(X)=h^{0,1}=0$ 和 $`p_g(X)=h^{2,0}=0`$. 取 $p=0$ 的三项作交错和, 得到 holomorphic Euler characteristic. 对各行之和作交错和, 则得到 topological Euler characteristic.
+
+$$
+\begin{aligned}
+\chi(X,\mathscr{O}_X)&=h^{0,0}-h^{0,1}+h^{0,2}=1-q+p_g=1, \\
+e(X)&=\sum_{i=0}^4(-1)^i b_i(X)=1-0+1-0+1=3.
+\end{aligned}
+$$
+
+「第二 Chern 数」 $`c_2(X)=\int_X c_2(T_X)`$ 由切丛的第二 Chern 类积分得到. 由 Chern–Gauss–Bonnet theorem, $`c_2(X)=e(X)=3`$. Noether formula 给出
+
+$$
+12\chi(X,\mathscr{O}_X)=K_X^2+c_2(X),
+\qquad K_X^2=12-3=9.
+$$
+
+这里 $`K_X^2=K_X\cdot K_X`$ 是典范除子的自交数. 若 $`|2K_X|`$ 给出嵌入, 超平面类为 $`2K_X`$, 所以曲面次数为 $`(2K_X)^2=36`$. 普通射影平面有相同的 Hodge diamond, 而双典范截面维数不同.
+
+#### Néron–Severi 群与 Picard number
+
+Néron–Severi 群由除子模「代数等价」得到. 用线丛表示时, $\mathrm{Pic}(X)$ 是线丛的同构类在张量积下组成的群, $`\mathrm{Pic}^0(X)`$ 是与平凡线丛代数等价的线丛组成的子群.
+
+$$
+\mathrm{NS}(X)=\frac{\mathrm{Pic}(X)}{\mathrm{Pic}^0(X)},
+\qquad \rho(X)=\mathrm{rk}\,\mathrm{NS}(X).
+$$
+
+例如, $`\mathrm{NS}(\mathbb P^2)=\mathbb Z\cdot[H]`$, 其中 $H$ 是一条直线. 对假射影平面, $q(X)=0$ 使 $`\mathrm{Pic}^0(X)`$ 平凡. 由于 $`b_2(X)=1`$, Picard number 至多为 $1$, 而充足除子类提供一个非零的数值类, 因此 $`\rho(X)=1`$. 任意除子类在实数值除子空间中都与充足类成比例. 这个秩只计自由部分, 群中仍可能有「挠元」.
+
+#### 线性等价与数值等价
+
+设 $D,E$ 是光滑射影曲面 $X$ 上的除子.
+
+- 「线性等价」 (linear equivalence) 记作 $D\sim E$. 这表示存在非零有理函数 $f$, 使 $D-E=\mathop{\mathrm{div}}(f)$. 等价地, 两个除子对应的线丛同构, 即 $`\mathscr{O}_X(D)\cong\mathscr{O}_X(E)`$.
+- 「数值等价」 (numerical equivalence) 记作 $D\equiv E$. 这表示对 $X$ 上每条不可约曲线 $C$, 都有 $D\cdot C=E\cdot C$.
+
+线性等价推出代数等价, 进而推出数值等价. 例如, 若 $D$ 对应一个非平凡「挠线丛」 (torsion line bundle), 则存在正整数 $n$ 使 $nD\sim 0$. 对任意不可约曲线 $C$, 有
+
+$$
+n(D\cdot C)=(nD)\cdot C=0.
+$$
+
+因此 $D\equiv 0$, 而该线丛的非平凡性给出 $D\not\sim 0$. 前面的「完全线性系」 $`|D|`$ 由与 $D$ 线性等价的有效除子组成. 假射影平面的 Picard number 为 $1$, 表示实数值除子空间为一维. 因此, 具有相同交数的两个除子仍可能对应不同的线丛.
+
+### 复球度量与典范线丛的正曲率
+
+复球一致化给出 $`X=\mathbb B^2/\Pi`$, 其中 $\mathbb B^2$ 是 $\mathbb C^2$ 中的开单位球. 无挠余紧格子 $\Pi$ 的作用自由且适当不连续, 因此商是紧致光滑复曲面. 复球的标准 Kähler 度量下降到商, 其 Ricci 形式满足 $\mathrm{Ric}(\omega)=-\lambda\omega$, 其中 $\lambda>0$. [Prasad–Yeung](https://arxiv.org/abs/math/0512115)
+
+#### 从对偶度量到 Chern 曲率
+
+说「$`K_X`$ 的曲率」时, 指典范除子所对应的典范线丛 $`\mathcal{K}_X=\bigwedge^2 T_X^\vee`$ 在给定 Hermitian 度量下的 Chern 曲率. 在局部复坐标 $`z_1,z_2`$ 中, 设切丛度量矩阵为 $`g=(g_{j\bar k})`$, 典范线丛的局部全纯生成元为 $`\sigma=dz_1\wedge dz_2`$. 余切丛使用对偶度量, 所以其度量行列式是切丛度量行列式的倒数. 取最高外幂便得到
+
+$$
+\lVert\sigma\rVert^2=\frac{1}{\det g},
+\qquad
+\log\lVert\sigma\rVert^2=-\log\det g.
+$$
+
+在此曲率约定下, Ricci 形式为 $`\mathrm{Ric}(\omega)=-i\,\partial\bar\partial\log\det g`$. 代入线丛的 Chern 曲率公式, 得到
+
+$$
+\begin{aligned}
+i\Theta_{\mathcal K_X}
+&=-i\,\partial\bar\partial\log\lVert\sigma\rVert^2 \\
+&=i\,\partial\bar\partial\log\det g \\
+&=-\mathrm{Ric}(\omega).
+\end{aligned}
+$$
+
+换局部全纯生成元时, 长度平方乘上某个处处非零的全纯函数的模平方. 这个因子的对数经 $\partial\bar\partial$ 后为零, 因此上式给出全局曲率形式. [Demailly, *Structure Theorems for Compact Kähler Manifolds*](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/kscv10.pdf)
+
+#### 从复球度量到充足性
+
+对复球商的度量, $`\mathrm{Ric}(\omega)=-\lambda\omega`$, 因而
+
+$$
+i\Theta_{\mathcal{K}_X}=\lambda\omega>0.
+$$
+
+正性表示这张曲率形式在每个非零复切方向上都给出正值. 在紧致的 $X$ 上, Kodaira embedding theorem 于是保证 $`\mathcal{K}_X`$ 的充分高次张量幂给出射影嵌入, 从而 $X$ 是射影曲面且 $`K_X`$ 充足. 上一节的数值等式 $`K_X^2=3c_2(X)`$ 与复球商相符. [Demailly, *Analytic Methods in Algebraic Geometry*](https://www-fourier.ujf-grenoble.fr/~demailly/manuscripts/analmeth.pdf)
 
 ### 假射影平面上的典范倍数
 

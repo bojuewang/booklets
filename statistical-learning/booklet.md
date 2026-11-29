@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.4\
-**Last Updated:** 2026-11-28 22:17:07
+**Version:** 1.0.5\
+**Last Updated:** 2026-11-29 12:32:59
 
 # Statistical Learning
 
@@ -869,8 +869,6 @@ $$
 ![三维样本的散点图矩阵, 非对角格为坐标投影, 对角格为直方图](figures/pair-plot.svg)
 
 第 $(2,1)$ 格的点接近一条上升直线, 提示同时用 $`x_1`$ 和 $`x_2`$ 做回归时可能出现 「多重共线性」 (multicollinearity). 第 $(3,1)$ 格呈抛物线, 因为 $`x_3=x_1^2`$. 散点图矩阵展示两两关系, 多变量的线性依赖还可能涉及三个或更多特征. 例如, 若 $`x_3=x_1+x_2`$, 两两散点图未必出现直线.
-
-投影记号参见 [Pair plot 笔记](pair-plot-notes.pdf).
 
 #### 条件数与多重共线性
 
