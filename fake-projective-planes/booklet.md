@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.1\
-**Last Updated:** 2026-11-28 18:50:21
+**Version:** 1.0.2\
+**Last Updated:** 2026-11-28 18:59:15
 
 # Fake Projective Planes
 
@@ -34,15 +34,15 @@ $$
 
 因此, 已知覆盖空间的双典范截面及覆盖变换在截面上的作用时, 求群作用的 "不变子空间" 就能得到 $X$ 的双典范截面.
 
-若存在 $g\in\mathrm{PU}(2,1)$, 使 $H=\Pi_a\cap g\Pi_bg^{-1}$ 在两侧都有有限指数, 就称 $\Pi_a$ 和 $\Pi_b$ 在 $\mathrm{PU}(2,1)$ 中 "可公度" (`commensurable`, 允许共轭). 此时 $U(H)$ 是 $X_a$ 与 $X_b$ 的 "公共有限 étale 覆盖". 反过来, 把公共覆盖的两个映射提升到万有覆盖, 可用球自同构对齐两套格子, 使它们包含同一个有限指数子群.
+若存在 $g\in\mathrm{PU}(2,1)$, 使 $H=\Pi_a\cap g\Pi_bg^{-1}$ 在两侧都有有限指数, 就称 $\Pi_a$ 和 $\Pi_b$ 在 $\mathrm{PU}(2,1)$ 中 "可公度" (`commensurable`, 允许共轭). 此时 $U(H)$ 是 $X_a$ 与 $X_b$ 的 "公共有限 `étale` 覆盖". 反过来, 把公共覆盖的两个映射提升到万有覆盖, 可用球自同构对齐两套格子, 使它们包含同一个有限指数子群.
 
 公共覆盖证书记录单射 $\iota_a\colon H\hookrightarrow\Pi_a$, $\iota_b\colon H\hookrightarrow\Pi_b$ 及两侧次数 $d_a=[\Pi_a:\iota_a(H)]$, $d_b=[\Pi_b:\iota_b(H)]$. 当两侧位于同一离散母格子 $\Lambda$ 且 $H$ 在 $\Lambda$ 中指数有限时, 取 $H$ 在 $\Lambda$ 中的 "正规核", 再取球商, 可得到两侧的公共 `Galois cover`. [commensurability-technique.md](https://github.com/bojuewang/fake-projective-planes/blob/main/commensurability-technique.md)
 
 ## 代数基本群与手算例子
 
-选定几何基点 $\bar x$ 后, 每个 "有限 étale 覆盖" $Y\to X$ 都给出一个有限集合, 即 $\bar x$ 上方的纤维 $Y_{\bar x}$. 把覆盖映到纤维的规则称为 "纤维函子" (`fiber functor`). "代数基本群" (`algebraic fundamental group`) $\pi_1^{\mathrm{alg}}(X,\bar x)$ 是该函子的自同构群. 一个元素是在每个纤维上选一个置换, 并且所有置换都与覆盖之间的映射相容.
+选定几何基点 $\bar x$ 后, 每个 "有限 `étale` 覆盖" $Y\to X$ 都给出一个有限集合, 即 $\bar x$ 上方的纤维 $Y_{\bar x}$. 把覆盖映到纤维的规则称为 "纤维函子" (`fiber functor`). "代数基本群" (`algebraic fundamental group`) $\pi_1^{\mathrm{alg}}(X,\bar x)$ 是该函子的自同构群. 一个元素是在每个纤维上选一个置换, 并且所有置换都与覆盖之间的映射相容.
 
-在 $\mathbb{C}$ 上, `Riemann existence theorem` 将有限 étale 覆盖与解析空间的有限拓扑覆盖对应起来. 对于 $\Pi=\pi_1(X,x)$, 连通 `Galois cover` 的覆盖变换群是有限商 $\Pi/N$. 覆盖之间的因子分解给出有限商之间的映射, 取 "逆极限" 得到 "预有限完备化" (`profinite completion`)
+在 $\mathbb{C}$ 上, `Riemann existence theorem` 将有限 `étale` 覆盖与解析空间的有限拓扑覆盖对应起来. 对于 $\Pi=\pi_1(X,x)$, 连通 `Galois cover` 的覆盖变换群是有限商 $\Pi/N$. 覆盖之间的因子分解给出有限商之间的映射, 取 "逆极限" 得到 "预有限完备化" (`profinite completion`)
 
 $$
 \pi_1^{\mathrm{alg}}(X,\bar x)\cong\widehat\Pi
@@ -61,7 +61,7 @@ $$
 
 设 $X$ 有定义在数域 $K$ 上的模型. 将嵌入 $K\hookrightarrow\mathbb{C}$ 与域自同构 $\sigma\in\operatorname{Aut}(\mathbb{C})$ 复合, 再做基变换, 就得到 `Galois conjugate` 曲面 $X^\sigma$. 对显式模型而言, 这一步就是对方程的系数施加 $\sigma$. 取通常的复共轭时, 坐标复共轭给出底层拓扑空间的同胚, 因而拓扑基本群同构.
 
-对一般的 $\sigma$, 把曲面和覆盖映射一起做基变换, 会给出两边有限 étale 覆盖范畴的等价. 因此 $\pi_1^{\mathrm{alg}}(X)\cong\pi_1^{\mathrm{alg}}(X^\sigma)$.
+对一般的 $\sigma$, 把曲面和覆盖映射一起做基变换, 会给出两边有限 `étale` 覆盖范畴的等价. 因此 $\pi_1^{\mathrm{alg}}(X)\cong\pi_1^{\mathrm{alg}}(X^\sigma)$.
 
 `CS` 分类给出 100 个双全纯同构类, 组成 50 对复共轭曲面. `Mostow rigidity` 保证不同复共轭对的拓扑基本群不同构. Stover 证明, 其中恰有四组各包含两个复共轭对, 而每组内两对的代数基本群同构. 因此有 50 个拓扑基本群同构类和 $50-4=46$ 个代数基本群同构类. 下表按论文附录与 `CS` 登记的 `Fields`, `Class` 和 `Label` 对照. [Stover, 定理 1.1 与附录](https://ems.press/journals/jems/articles/14298108) · [logbook.md](https://github.com/bojuewang/fake-projective-planes/blob/main/logbook.md)
 
@@ -524,9 +524,9 @@ $$
 
 #### 方向一: 以行最简阶梯形选择标准代表
 
-固定数域, 十个双典范截面的顺序和 $220$ 列单项式顺序. 对三次关系矩阵做精确高斯消元, 输出 $\operatorname{RREF}_k(A)$. 两个输入在这一坐标协议下逐项得到相同输出, 当且仅当它们的三次关系空间相同. 复现时可登记一个参考坐标系和相应的 RREF. 其他坐标系下提交的矩阵 $B$ 可凭 $T\in\operatorname{GL}_{10}(k)$ 转入参考坐标, 再比较 $\operatorname{RREF}_k(BC_3(T))$.
+固定数域, 十个双典范截面的顺序和 $220$ 列单项式顺序. 对三次关系矩阵做精确高斯消元, 输出 $\operatorname{RREF}_k(A)$. 两个输入在这一坐标协议下逐项得到相同输出, 当且仅当它们的三次关系空间相同. 复现时可登记一个参考坐标系和相应的 `RREF`. 其他坐标系下提交的矩阵 $B$ 可凭 $T\in\operatorname{GL}_{10}(k)$ 转入参考坐标, 再比较 $\operatorname{RREF}_k(BC_3(T))$.
 
-如果输入只有 $A$, 而目标是在任意等价坐标下独立算出同一个矩阵, 则用上一节的全轨道枚举. 每个允许的 $T$ 给出一个行空间, 先用 RREF 消去该空间的选基自由, 再按固定的系数编码和顺序选择轨道中最小的 RREF. 此时标准型的唯一性对应于 $k$ 上的射影坐标等价. 验证最小性还需排除所有排序在前的候选.
+如果输入只有 $A$, 而目标是在任意等价坐标下独立算出同一个矩阵, 则用上一节的全轨道枚举. 每个允许的 $T$ 给出一个行空间, 先用 `RREF` 消去该空间的选基自由, 再按固定的系数编码和顺序选择轨道中最小的 `RREF`. 此时标准型的唯一性对应于 $k$ 上的射影坐标等价. 验证最小性还需排除所有排序在前的候选.
 
 #### 方向二: 低成本表示
 
@@ -547,7 +547,7 @@ $$
 | 成本阈值 | 精确计算整数平方和, 并检查 $\operatorname{cost}(A)\le M$. |
 | 全局最小与唯一性 | 排除所有成本更低的合法矩阵, 以及同成本而字典序更靠前的合法矩阵, 或给出能核验这些结论的证明. |
 
-若要用枚举计算唯一最优代表, 按成本再按字典序枚举整数系数矩阵. 先检查秩与格基, 再对候选的 RREF 使用前文 "在数域上判定两个矩阵是否属于同一轨道" 的判定方法. 第一个通过的候选就是最优代表, 已知合法样例的成本给出有限搜索上界. 用于自动评分的任务可以只要求阈值, 格基检查和等价证书. 若题目用共轭对编号 (`pair index`), 须写明优化指定的一个 $k$-模型, 还是允许对两个明确给出的参考模型共同取最小值. 共同优化时, 证书须注明它对应哪个参考模型.
+若要用枚举计算唯一最优代表, 按成本再按字典序枚举整数系数矩阵. 先检查秩与格基, 再对候选的 `RREF` 使用前文 "在数域上判定两个矩阵是否属于同一轨道" 的判定方法. 第一个通过的候选就是最优代表, 已知合法样例的成本给出有限搜索上界. 用于自动评分的任务可以只要求阈值, 格基检查和等价证书. 若题目用共轭对编号 (`pair index`), 须写明优化指定的一个 $k$-模型, 还是允许对两个明确给出的参考模型共同取最小值. 共同优化时, 证书须注明它对应哪个参考模型.
 
 ##### 低成本表示基准题
 

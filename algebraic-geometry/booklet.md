@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.1\
-**Last Updated:** 2026-11-28 18:50:21
+**Version:** 1.0.2\
+**Last Updated:** 2026-11-28 18:59:15
 
 # Algebraic Geometry
 
@@ -21,9 +21,9 @@
 
 设 $k$ 为域, $X\subseteq\mathbb A_k^n$ 为 $d$ 维整仿射簇, 参数空间取为 $\mathbb A_k^d$ 或其非空开子集.
 
-- **"正则参数化"**(`regular parametrization`) 是支配的 $k$-态射 $\phi:U\to X$. 对每个 $u\in U$, 每个坐标函数 $f_i$ 都属于局部环 $\mathcal O_{U,u}$, 即在 $u$ 的某个邻域可写成分母可逆的分式. 坐标函数须满足 $X$ 的定义方程. "支配" (`dominant`) 指像在 $X$ 中 "扎里斯基稠密" (`Zariski dense`).
-- **"有理参数化"**(`rational parametrization`) 在本节指支配的有理映射 $\phi:\mathbb A_k^d\dashrightarrow X$. 它由某个稠密开集上的态射表示, 两个代表在共同的稠密开集上相同就定义同一个有理映射. 对仿射目标, 坐标 $f_i$ 属于 $k(t_1,\ldots,t_d)$. 有些作者在 "有理参数化" 一词中还要求双有理性.
-- **"双有理参数化"**(`birational parametrization`) 要求源和目标各有一个稠密开集, 使限制后的映射成为同构. 对支配有理映射, 等价条件是 $k(f_1,\ldots,f_n)=k(t_1,\ldots,t_d)$, 即每个参数都能从像点的坐标有理地恢复.
+- **"正则参数化"** (`regular parametrization`) 是支配的 $k$-态射 $\phi:U\to X$. 对每个 $u\in U$, 每个坐标函数 $f_i$ 都属于局部环 $\mathcal O_{U,u}$, 即在 $u$ 的某个邻域可写成分母可逆的分式. 坐标函数须满足 $X$ 的定义方程. "支配" (`dominant`) 指像在 $X$ 中 "扎里斯基稠密" (`Zariski dense`).
+- **"有理参数化"** (`rational parametrization`) 在本节指支配的有理映射 $\phi:\mathbb A_k^d\dashrightarrow X$. 它由某个稠密开集上的态射表示, 两个代表在共同的稠密开集上相同就定义同一个有理映射. 对仿射目标, 坐标 $f_i$ 属于 $k(t_1,\ldots,t_d)$. 有些作者在 "有理参数化" 一词中还要求双有理性.
+- **"双有理参数化"** (`birational parametrization`) 要求源和目标各有一个稠密开集, 使限制后的映射成为同构. 对支配有理映射, 等价条件是 $k(f_1,\ldots,f_n)=k(t_1,\ldots,t_d)$, 即每个参数都能从像点的坐标有理地恢复.
 
 因此同一个公式可以给出 $\mathbb A_k^d$ 上的有理参数化, 以及某个指定开集 $U$ 上的正则参数化. 若 $U=\mathbb A_k^d$, 坐标函数必须是多项式, 因为 $\Gamma(\mathbb A_k^d,\mathcal O)=k[t_1,\ldots,t_d]$. 有理映射, 定义域与支配性的概形定义见 [The Stacks Project · Rational maps](https://stacks.math.columbia.edu/tag/01RR).
 

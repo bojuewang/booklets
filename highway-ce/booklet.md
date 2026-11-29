@@ -1,6 +1,6 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.1\
-**Last Updated:** 2026-11-28 18:50:21
+**Version:** 1.0.2\
+**Last Updated:** 2026-11-28 18:59:15
 
 # Highway CE
 
@@ -172,7 +172,7 @@ $$
 
 ### 可旋转的三维路面: 笛卡尔坐标与极坐标
 
-在浏览器中[打开交互式三维路面](figures/road-surfaces.html). 切换 "直道" 和 "超高过渡圆弯", 拖动旋转, 用两个位置滑块选点, 即可读取高程和两个方向的坡度. 坐标网格显示模型怎样采样, 两种模型共用高程色标. 也可以在 Wolfram 桌面应用中打开[原生三维笔记本](figures/road-surfaces.nb), 直接拖动已保存的两幅曲面.
+在浏览器中[打开交互式三维路面](figures/road-surfaces.html). 切换 "直道" 和 "超高过渡圆弯", 拖动旋转, 用两个位置滑块选点, 即可读取高程和两个方向的坡度. 坐标网格显示模型怎样采样, 两种模型共用高程色标. 也可以在 `Wolfram` 桌面应用中打开[原生三维笔记本](figures/road-surfaces.nb), 直接拖动已保存的两幅曲面.
 
 图的竖轴标作 $H$, 正文用 $\mathcal H$ 表示这项**路面高程**, 即前文的 $b$. 排水模型中的 $H=b+h$ 继续表示**自由水面高程**. 本节的 $X,Y$ 是水平面上两个标量坐标.
 
@@ -252,7 +252,7 @@ $$
 
 直道的两类截面是平面上的直线, 用笛卡尔网格容易对齐. 圆弯的纵向网格是同心圆弧, 径向切线直接给出横断面, 用极坐标容易对齐. 若道路由多个半径, 缓和曲线或反向弯组成, 可分段用局部极坐标, 也可以沿中线使用本节前面定义的里程–偏距映射 $\Phi(s,y)$. 图中的两个算例有不同的路面高程函数, 用来比较这两类网格; 旋转和竖向放大只改变观察方式, 图下读出的高程和坡度使用原单位.
 
-[Wolfram Language 生成脚本](figures/road-surfaces.wls)用 `Plot3D` 画直道, 用 `ParametricPlot3D` 画圆弯, 并用 `D` 计算偏导后导出交互图所用的采样. 网页可离线使用, 保留同目录下的 `road-surfaces-data.js` 即可.[Wolfram 的三维绘图说明](https://reference.wolfram.com/language/howto/Create3DGraphics)
+[`Wolfram Language` 生成脚本](figures/road-surfaces.wls)用 `Plot3D` 画直道, 用 `ParametricPlot3D` 画圆弯, 并用 `D` 计算偏导后导出交互图所用的采样. 网页可离线使用, 保留同目录下的 `road-surfaces-data.js` 即可.[Wolfram 的三维绘图说明](https://reference.wolfram.com/language/howto/Create3DGraphics)
 
 ### 路面的度量, 法向与曲率
 
