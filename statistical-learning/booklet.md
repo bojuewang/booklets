@@ -1,10 +1,14 @@
 **Email:** bojue.math@gmail.com\
-**Version:** 1.0.5\
-**Last Updated:** 2026-11-29 12:32:59
+**Version:** 1.0.8\
+**Last Updated:** 2026-11-30 02:48:18
 
 # Statistical Learning
 
-> Predictors predict prediction of response.
+> `pppr` = predictor predicting prediction response.
+
+外部调用方通过 [`pppr(x)`](#pppr) 获得响应 $y$ 的预测值 $\hat y$.
+
+其他项目可使用[量化模型实验表](README__agents.md#量化模型实验表), 将 `pppr` 的四个量与实验的时间范围, 资产范围和综合评分记录在同一行.
 
 | Term | Notation |
 | :--- | :--- |
@@ -601,6 +605,12 @@ $$
 | $y$ | response | 模型要解释或预测的量, 也称 「因变量」 (dependent variable) 或 「目标变量」 (target variable). 在训练样本中, $`y_i`$ 是实际观测值. |
 
 例如, 在一元线性回归中, 第 $i$ 个训练样本的输入是 $`x_i`$, 拟合值为 $`\hat y_i=\hat\beta_0+\hat\beta_1x_i`$, 观测响应为 $`y_i`$, 两者之差 $`e_i=y_i-\hat y_i`$ 是残差.
+
+#### `pppr`
+
+`pppr` (predictor predicting prediction response) 是已拟合模型对外提供的预测接口. 调用方传入模型支持的预测变量 $x$ (predictor), 接口调用已拟合的预测函数 $\hat f$ (predicting), 并返回目标响应 $y$ (response) 的预测值 $\hat y$ (prediction).
+
+调用形式为 `pppr(x) -> y_hat`, 其中 `y_hat` 对应 $\hat y=\hat f(x)$. 例如, 若已拟合的一元线性回归模型为 $\hat f(x)=2+3x$, 则 `pppr(4)` 返回 `14`.
 
 ### 估计值, 真值, 观测值与残差
 
